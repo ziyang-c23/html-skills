@@ -1,0 +1,23 @@
+/* html-style — single CSS entry point.
+   Link only this file. Layer order is declared once here; every imported file
+   wraps itself in exactly one named layer. Page-local CSS goes in @layer page.
+   One flat level of @import (no nested imports). */
+@layer tokens, reset, base, layout, components, patterns, motion, page, utilities, print;
+
+@import url("tokens.css");
+@import url("base/reset.css");
+@import url("base/fonts.css");
+@import url("base/base.css");
+@import url("layout/layout.css");
+@import url("components/navigation.css");
+@import url("components/editorial.css");
+@import url("components/research.css");
+@import url("components/technical.css");
+@import url("components/data.css");
+@import url("components/media.css");
+@import url("components/feedback.css");
+@import url("components/spatial.css");
+@import url("patterns/patterns.css");
+@import url("motion/motion.css");
+@import url("utilities.css");
+@import url("print.css");

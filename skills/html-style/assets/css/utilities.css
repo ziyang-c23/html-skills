@@ -1,0 +1,35 @@
+/* html-style · utilities — few, explicit, last in the cascade (before print). */
+@layer utilities {
+  .hs-visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .hs-nowrap { white-space: nowrap; }
+  .hs-tabular { font-variant-numeric: tabular-nums; }
+  .hs-muted { color: var(--color-text-muted); }
+  .hs-strong { color: var(--color-text-strong); }
+  .hs-accent { color: var(--color-accent); }
+  .hs-serif { font-family: var(--font-serif); }
+  .hs-sans { font-family: var(--font-sans); }
+  .hs-mono { font-family: var(--font-mono); }
+  .hs-small { font-size: var(--text-sm); line-height: var(--leading-snug); }
+  .hs-text-center { text-align: center; }
+  .hs-text-end { text-align: end; }
+  .hs-mt-0 { margin-top: 0 !important; }
+  .hs-mt-flow { margin-top: var(--space-flow) !important; }
+  .hs-mt-block { margin-top: var(--space-block) !important; }
+  .hs-mt-section { margin-top: var(--space-section) !important; }
+  .hs-measure { max-inline-size: var(--measure); }
+  /* screen-only hiding: an !important rule in this layer would beat print.css (important
+     declarations reverse layer order), so the rule simply does not exist in print */
+  @media not print { .hs-only-print { display: none !important; } }
+  .hs-scroll-x { overflow-x: auto; scrollbar-width: thin; }
+  .hs-full-height { min-block-size: 100dvh; }
+}

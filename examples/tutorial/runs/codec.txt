@@ -1,0 +1,9 @@
+$ python3 run_steps.py codec
+text = '面包店七点开门，sourdough 九点出炉。'
+encode(text) = [455, 454, 407, 457, 168, 263, 115, 461, 32, 290, 157, 406, 344, 367, 137, 266]
+49 字节 -> 16 个 token，逐个看（hex 表示不完整的 UTF-8）：
+  '面包店' | '七点' | '开' | e9 97 | a8 | '，' | 's' | 'ourdough'
+  ' ' | e4 b9 | 9d | '点' | '出' | e7 82 | 89 | '。'
+decode(encode(text)) == text：True
+逐个 decode 再拼接：'面包店七点开��，sourdough ��点出��。'，等于 text：False
+encode 与按顺序重放全部合并的结果一致（corpus.txt 和 6 个例句）：True

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>从零写一个字节级 BPE 分词器 · html-style</title>
+<meta name="description" content="教程：只用 Python 标准库写一个字节级 BPE 分词器——训练、编码、解码、往返测试与命令行，每一步都附真实运行的输出，并复现一个会吞掉句点的 bug。">
+<script>(function(d){try{var s=localStorage,t=s.getItem('html-style:theme'),m=s.getItem('html-style:motion'),a=s.getItem('html-style:ambient');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(m==='reduce'||m==='full')d.setAttribute('data-motion',m);if(a==='paused')d.setAttribute('data-ambient','paused')}catch(e){}var o=d.getAttribute('data-motion'),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-motion-state',o==='reduce'||o==='full'?o:(r?'reduce':'full'))})(document.documentElement)</script>
+<link rel="stylesheet" href="../../skills/html-style/assets/css/html-style.css">
+<style>
+@layer page {
+  /* ---- Opening: document head, then straight into the one lit instrument. */
+  .tut-head { padding-top: 0; padding-bottom: var(--space-7); }
+  .tut-head .hs-title { max-width: 15em; }
+
+  /* ---- The instrument: the page's single place of boldness (lit plate, large chips). */
+  .tut-lab { display: grid; gap: var(--space-5); }
+  .tut-lab .hs-plate__head { margin-bottom: 0; }
+  .tut-lab__controls { display: grid; gap: var(--space-4) var(--space-7); }
+  @media (min-width: 768px) {
+    .tut-lab__controls { grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.46fr); align-items: start; }
+  }
+  .tut-lab .hs-textarea { min-block-size: 0; font-size: var(--text-lg); }
+  .tut-lab .tok-list { font-size: var(--text-2xl); }
+  .tut-lab__ids { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+  .tut-lab__ids samp { color: var(--color-text); overflow-wrap: anywhere; }
+  .tut-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); }
+  .tut-legend > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .tut-swatch { inline-size: 1.1em; block-size: 1.1em; border-radius: var(--radius-xs); background: var(--color-accent-container); box-shadow: 0.55em 0 0 var(--color-rose-container); margin-inline-end: 0.55em; }
+  .tut-swatch--bytes { background: transparent; box-shadow: none; margin-inline-end: 0; outline: var(--border-hairline) dashed var(--color-line-strong); outline-offset: calc(-1 * var(--border-hairline)); }
+  .tut-lab figcaption { margin-top: 0; max-width: none; }
+  .tut-lab [data-lab-check] { color: var(--color-success); }
+  .tut-lab [data-lab-check][data-state="bad"] { color: var(--color-danger); }
+
+  /* ---- Token chips. Same markup from build.py (static) and the page script (live). */
+  .tok-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-1); }
+  .tok-list > li { margin: 0; padding: 0; }
+  .tok { display: inline-grid; grid-template-rows: 1.6em auto; min-inline-size: 0; }
+  .tok__t {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.26em;
+    border-radius: var(--radius-sm);
+    background: var(--hs-tok-bg, transparent);
+    color: var(--hs-tok-ink, var(--color-text-strong));
+    line-height: 1;
+    white-space: pre;
+  }
+  .tok--a { --hs-tok-bg: var(--color-accent-container); --hs-tok-ink: var(--color-on-accent-container); }
+  .tok--b { --hs-tok-bg: var(--color-rose-container); --hs-tok-ink: var(--color-on-rose-container); }
+  .tok--bytes .tok__t { outline: var(--border-hairline) dashed var(--color-line-strong); outline-offset: calc(-1 * var(--border-hairline)); color: var(--color-text-muted); font-family: var(--font-mono); font-size: max(var(--text-2xs), 0.5em); padding-inline: 0.6em; }
+  .tok__ws { color: color-mix(in oklab, var(--hs-tok-ink, var(--color-text)) 55%, transparent); }
+  .tok__id { justify-self: center; padding-top: 0.2rem; color: var(--color-text-muted); font-size: var(--text-2xs); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tut-more { align-self: center; padding-inline: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  /* ---- Print: the reader's progress controls are screen-only. */
+  @media print { .tut-done, .tut-progress { display: none !important; } }
+
+  /* ---- L4 procedure: the step spine runs in the wide lane. Prose keeps the reading
+     measure; code, terminals and diffs take the full width of the step body. */
+  .tut-steps .hs-step__body > :is(p, ul, ol, dl, .hs-checkpoint, .hs-callout, .tut-done) { max-inline-size: var(--hs-measure); }
+  .tut-steps .hs-step__body > .hs-callout { margin-top: var(--space-5); }
+  .tut-done { color: var(--color-text-muted); }
+  .tut-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (max-width: 767.98px) {
+    /* Narrow screens: number and title share a row; the body gets the full column. */
+    .tut-steps > li { display: block; }
+    .tut-steps > li::before { float: left; margin-inline-end: var(--space-3); }
+    .tut-steps > li::after { display: none; }
+    .tut-steps .hs-step__body { padding-top: 0; }
+    .tut-steps .hs-step__title { display: flex; align-items: center; min-block-size: 2.75rem; }
+  }
+
+  /* ---- Debugging example: four parts, prose at the reading measure. */
+  .tut-debug > section > p:not(.hs-debug__label) { max-inline-size: var(--hs-measure); }
+  .tut-debug [data-part="test"] .hs-debug__label { color: var(--color-info); }
+
+  /* ---- Tables: byte values and Python reprs are code. */
+  .tut-hex, .tut-repr { font-family: var(--font-mono); font-size: 0.92em; }
+  .tut-hex { color: var(--color-text-muted); white-space: nowrap; }
+  .tut-repr { color: var(--color-text-strong); white-space: pre; }
+  .tut-partial { color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap; }
+  .tut-cli-group th { padding-top: var(--space-5); font-weight: var(--weight-regular); }
+  .tut-cli-group code { color: var(--color-text-strong); }
+  .tut-cli-group__doc { display: block; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-xs); }
+  .tut-api .hs-api__sig { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* ---- Unseen sentences: static evidence on paper. */
+  .tut-samples__plate { display: grid; padding-block: var(--space-2); }
+  .tut-sample { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
+  .tut-sample + .tut-sample { border-top: var(--border-hairline) solid var(--color-line-subtle); }
+  .tut-sample__text { color: var(--color-text-strong); }
+  .tut-sample__meta { color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .tut-samples .tok-list { font-size: var(--text-lg); }
+  .tut-samples .tok { grid-template-rows: 1.6em; }
+  .tut-samples .tok__id { display: none; }
+
+  /* ---- Reproduction */
+  .repro-files { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) { .repro-files { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+}
+</style>
+<script src="../../skills/html-style/assets/js/html-style.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-navigation.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-reading.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-code.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-data.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="../index.html"><span class="hs-brand__mark" aria-hidden="true">✦</span>html-style<span class="hs-brand__sub">design system</span></a>
+    <nav class="hs-nav" aria-label="示例">
+      <a href="../flagship/index.html">温度</a>
+      <a href="../essay/index.html">随笔</a>
+      <a href="../paper-notes/index.html">论文笔记</a>
+      <a href="index.html" aria-current="page">教程</a>
+      <a href="../motion-lab/index.html">动效</a>
+      <a href="../interaction-lab/index.html">交互</a>
+    </nav>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="hs-main">
+<div class="hs-shell hs-shell--longform">
+  <nav class="hs-rail hs-rail--sticky" aria-label="本文目录">
+    <p class="hs-rail__title">目录</p>
+    <div class="hs-toc" data-hs="toc">
+      <ol>
+        <li><a href="#result">先看结果</a></li>
+        <li><a href="#idea">BPE 在做什么</a></li>
+        <li><a href="#before">开始之前</a></li>
+        <li><a href="#steps">动手：七步写完 bpe.py</a>
+          <ol>
+            <li><a href="#step-1">第 1 步：文字变成字节</a></li>
+            <li><a href="#step-2">第 2 步：数出相邻的对</a></li>
+            <li><a href="#step-3">第 3 步：合并一对</a></li>
+            <li><a href="#step-4">第 4 步：训练</a></li>
+            <li><a href="#step-5">第 5 步：编码与解码</a></li>
+            <li><a href="#step-6">第 6 步：往返测试</a></li>
+            <li><a href="#step-7">第 7 步：保存与命令行</a></li>
+          </ol>
+        </li>
+        <li><a href="#debug">调试：消失的句点</a></li>
+        <li><a href="#learned">训练学到了什么</a></li>
+        <li><a href="#reference">参考：命令行与接口</a></li>
+        <li><a href="#faq">排错与常见问题</a></li>
+        <li><a href="#full-code">完整代码</a></li>
+        <li><a href="#repro">复现这一页</a></li>
+      </ol>
+    </div>
+    <p class="hs-toc__meta">按 <kbd>/</kbd> 或 <kbd>⌘K</kbd> 查找章节、代码与表格</p>
+  </nav>
+
+  <article class="hs-article" data-hs-anchors>
+    <header class="hs-doc-head hs-lane-page tut-head">
+      <p class="hs-kicker"><span>教程</span><span>分词器</span></p>
+      <h1 class="hs-title"><span class="hs-nowrap">从零写一个</span><wbr><span class="hs-nowrap">字节级 BPE 分词器</span></h1>
+      <p class="hs-dek">只用 Python 标准库，分七步写出训练、编码与解码。它在一篇 {{corpus.bytes|int}} 字节的中英文笔记上学到 {{n_merges}} 条合并，把这篇笔记压成 {{final_len|int}} 个 token；第一版代码里一个会吞掉句点的 bug，也会被往返测试当场抓住。</p>
+      <dl class="hs-meta">
+        <div><dt>读者</dt><dd>会写 Python 函数和类，不必懂分词器</dd></div>
+        <div><dt>环境</dt><dd>Python 3，只用标准库</dd></div>
+        <div><dt>你会写</dt><dd>bpe.py {{lines.bpe_py}} 行，test_bpe.py {{lines.test_bpe_py}} 行</dd></div>
+        <div><dt>更新</dt><dd><time datetime="{{date}}">{{date}}</time></dd></div>
+      </dl>
+    </header>
+
+    <details class="hs-toc hs-toc--inline hs-rail--inline-only">
+      <summary>目录</summary>
+      <ol>
+        <li><a href="#result">先看结果</a></li>
+        <li><a href="#idea">BPE 在做什么</a></li>
+        <li><a href="#before">开始之前</a></li>
+        <li><a href="#steps">动手：七步写完 bpe.py</a></li>
+        <li><a href="#debug">调试：消失的句点</a></li>
+        <li><a href="#learned">训练学到了什么</a></li>
+        <li><a href="#reference">参考：命令行与接口</a></li>
+        <li><a href="#faq">排错与常见问题</a></li>
+        <li><a href="#full-code">完整代码</a></li>
+        <li><a href="#repro">复现这一页</a></li>
+      </ol>
+    </details>
+
+    <!-- ============================================================ the instrument -->
+    <figure class="hs-plate hs-plate--lit hs-lane-wide hs-explorable tut-lab" aria-labelledby="result">
+      <div class="hs-plate__head">
+        <p class="hs-plate__title" id="result">先看结果：用学到的合并切分任意文字</p>
+        <p class="hs-plate__hint">输入或粘贴文字，拖动滑块改变词表大小</p>
+      </div>
+      <div class="tut-lab__controls">
+        <div class="hs-field">
+          <label class="hs-field__label" for="lab-text">要切分的文字</label>
+          <textarea class="hs-textarea" id="lab-text" name="text" rows="2" spellcheck="false" autocomplete="off">{{s.6.text}}</textarea>
+        </div>
+        <div class="hs-slider">
+          <label for="lab-vocab">词表大小 vocab_size</label>
+          <input class="hs-range" id="lab-vocab" name="vocab" type="range" min="256" max="{{vocab_size}}" step="1" value="{{vocab_size}}" data-format="int" style="--hs-fill: 100%">
+          <output for="lab-vocab" data-hs-out="vocab" data-format="int">{{vocab_size}}</output>
+        </div>
+      </div>
+      <ol class="tok-list" id="lab-chips" aria-label="切分结果：{{s.6.tokens}} 个 token"><!--@chips:6--></ol>
+      <p class="tut-legend"><span><span class="tut-swatch" aria-hidden="true"></span>一个 token，相邻的交替着色</span><span><span class="tut-swatch tut-swatch--bytes" aria-hidden="true"></span>不完整的 UTF-8 字节，用十六进制表示</span><span>色块下方的数字是 token id</span></p>
+      <p class="hs-explorable__readout">
+        <span><b data-hs-out="bytes" data-format="int">{{s.6.bytes}}</b> 字节</span>
+        <span><b data-hs-out="tokens" data-format="int">{{s.6.tokens}}</b> 个 token</span>
+        <span>平均 <b data-hs-out="ratio" data-format="0.00">{{s.6.ratio|f2}}</b> 字节 / token</span>
+        <span>用到前 <b data-hs-out="merges" data-format="int">{{n_merges}}</b> 条合并</span>
+      </p>
+      <p class="tut-lab__ids"><span>encode() 的结果</span><samp data-hs-out="idsText">{{s.6.ids|ids}}</samp></p>
+      <p class="hs-explorable__presets">没见过的句子
+        <button class="hs-chip" type="button" data-hs-preset='{"text":{{s.1.text|json}}}'>中英混排</button>
+        <button class="hs-chip" type="button" data-hs-preset='{"text":{{s.2.text|json}}}'>三个句点</button>
+        <button class="hs-chip" type="button" data-hs-preset='{"text":{{s.4.text|json}}}'>组合 emoji</button>
+        <button class="hs-chip" type="button" data-hs-preset='{"text":{{s.5.text|json}}}'>两种 é</button>
+        <button class="hs-chip" type="button" data-hs-reset>恢复默认</button>
+      </p>
+      <figcaption>合并表就是第 7 步训练出的 bpe-512.json，{{n_merges}} 条，嵌在页面里；切分由页面脚本按 encode() 的同一规则重做。词表大小为 V 时只用前 V − 256 条合并，这与用 --vocab-size V 重新训练得到的结果相同：run_steps.py 在 {{checks.sizes}} 种词表大小上实际训练过，学到的合并都是 512 版本的前缀。<span data-lab-check hidden></span></figcaption>
+    </figure>
+
+    <p>默认那句话由训练文本里反复出现的词拼成：“面包店”“七点”“ourdough”在合并时各出现了 {{t.面包店.count}} 次，于是各自压成了一个 token。点“没见过的句子”下面几个按钮，压缩比会明显下降。读完第 5 步，你会写出这块面板背后的 encode()。</p>
+
+    <!-- ============================================================ concept -->
+    <h2 id="idea">BPE 在做什么</h2>
+    <div class="hs-annotated">
+      <div>
+        <p>语言模型只读得懂整数。分词器负责把文字变成一串整数，并且要能原样变回来。字节级 BPE（byte pair encoding，字节对编码）分成两半：</p>
+        <dl class="hs-deflist hs-deflist--inline">
+          <dt>训练</dt>
+          <dd>先把文本写成 UTF-8 字节，每个字节是 0–255 之间的整数。数一数哪两个相邻的整数一起出现得最多，给这一对分配一个新编号（256、257……），并在文本里把它们全部替换掉。重复，直到编号用完。按顺序记下的合并规则就是模型。</dd>
+          <dt>编码与解码</dt>
+          <dd>编码：把同样的合并按学到的顺序用到新文本上。解码：把每个编号查表还原成字节，拼起来，再按 UTF-8 读回文字。</dd>
+        </dl>
+      </div>
+      <aside class="hs-sidenote" id="sn-history">BPE 最早是 Gage 在 1994 年发表的一种数据压缩算法 <a class="hs-cite" href="#ref-gage">1</a>；Sennrich 等人在 2016 年用它把机器翻译的词切成子词 <a class="hs-cite" href="#ref-sennrich">2</a>；GPT-2 把它直接用在 UTF-8 字节上 <a class="hs-cite" href="#ref-gpt2">3</a>。<span class="hs-claim" data-claim="cited">引述</span></aside>
+    </div>
+    <p>以“一个”为例。它的 UTF-8 是 {{t.一个.nbytes}} 个字节 {{t.一个.hex}}；在 corpus.txt 上训练时，这两个字是经过下面 {{chain.一个}} 次合并拼起来的：</p>
+    <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-chain-cap">
+      <table class="hs-table hs-table--dense" id="tab-chain">
+        <caption id="tab-chain-cap"><span class="hs-label">表 1</span>“一个”由哪几次合并拼成，按学习顺序</caption>
+        <thead><tr><th scope="col" class="hs-num">第几次</th><th scope="col">合并</th><th scope="col">得到的字节</th><th scope="col">内容</th></tr></thead>
+        <tbody><!--@chain:一个--></tbody>
+      </table>
+    </div>
+    <p>第 1 次合并得到的 e4 b8 不是一个完整的字。UTF-8 里，从 {{pre.0.first}} 到 {{pre.0.last}} 的 {{pre.0.n}} 个汉字都以这两个字节开头；训练文本里属于这一段的有 {{pre.0.chars|chars}}，合计出现 {{m.1.count}} 次，比任何其他相邻对都多，所以它最先被合并。BPE 不知道什么是“字”，它只数频率。</p>
+
+    <!-- ============================================================ setup -->
+    <h2 id="before">开始之前</h2>
+    <p>你需要 Python 3 和一个终端，不需要安装任何第三方库：bpe.py 只用到标准库里的 argparse 和 json。本页的所有输出都在这个版本上实际运行得到：</p>
+    <!--@term:version|hs-lane-wide-->
+    <p>新建一个文件夹，放进随教程提供的三个文件，然后按步骤写出另外两个：</p>
+    <div class="hs-tree" role="group" aria-label="你的工作文件夹（示例）">
+      <ul>
+        <li data-type="dir"><span>bpe-tutorial</span>
+          <ul>
+            <li><span><a href="corpus.txt">corpus.txt</a></span><span class="hs-tree__note">训练文本，随教程提供</span></li>
+            <li><span><a href="run_steps.py">run_steps.py</a></span><span class="hs-tree__note">每一步的检查命令，随教程提供</span></li>
+            <li><span><a href="buggy_merge.py">buggy_merge.py</a></span><span class="hs-tree__note">调试一节用，随教程提供</span></li>
+            <li data-state="new"><span>bpe.py</span><span class="hs-tree__note">新增：第 1–5 步与第 7 步</span></li>
+            <li data-state="new"><span>test_bpe.py</span><span class="hs-tree__note">新增：第 6 步</span></li>
+            <li data-state="new"><span>bpe-512.json</span><span class="hs-tree__note">新增：第 7 步训练后生成</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="hs-annotated">
+      <div>
+        <p>corpus.txt 是为这篇教程写的一篇周末笔记（示例文本），中英文混排：{{corpus.paragraphs}} 段，{{corpus.chars|int}} 个字符，{{corpus.bytes|int}} 个字节。它很小，所以学到的合并会明显带着这篇笔记的用词，第 4 步的输出里就能看到。</p>
+      </div>
+      <aside class="hs-sidenote" id="sn-runsteps">run_steps.py 的每个子命令只调用到对应步骤为止写好的函数：写完第 1 步就能运行 <code>python3 run_steps.py bytes</code>。</aside>
+    </div>
+
+    <!-- ============================================================ procedure -->
+    <h2 id="steps">动手：七步写完 bpe.py</h2>
+    <p>每一步都是同样的节奏：写一段代码，运行一条检查命令，对照检查点确认输出。代码块的行号就是它在最终 bpe.py 里的行号。从第 2 步起，高亮的行是这一步新加的，最上面没高亮的那行是上一步的结尾，告诉你新代码接在哪里。</p>
+    <p class="tut-progress" hidden><span data-progress-text>已完成 0 / 7 步</span><span>进度只保存在这个浏览器里。</span><button class="hs-button hs-button--ghost hs-button--small" type="button" data-progress-reset hidden>清除进度</button></p>
+
+    <ol class="hs-steps hs-lane-wide tut-steps">
+      <li data-step="1" aria-current="step">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-1"><span class="hs-visually-hidden">第 1 步：</span>文字变成字节</h3>
+          <p>新建 bpe.py，写第一个函数。<code>str.encode("utf-8")</code> 得到 bytes，<code>list()</code> 再把它变成 0–255 的整数列表。用列表而不是 bytes，是因为后面合并时，列表里会出现 256 以上的新编号，bytes 装不下。</p>
+          <!--@code:s1-->
+          <p>运行这一步的检查命令：</p>
+          <!--@term:t1-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong>英文字母各占 {{u8.ascii}} 个字节，“分”占 {{u8.han}} 个，🙂 占 {{u8.emoji}} 个；最后一行是“corpus.txt：{{corpus.chars}} 个字符，{{corpus.bytes}} 个字节”。字节比字符多，因为汉字和中文标点各占 {{u8.han}} 个字节。</p></div>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="1"> 我得到了同样的输出，标记第 1 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="2">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-2"><span class="hs-visually-hidden">第 2 步：</span>数出相邻的对</h3>
+          <p>BPE 每一轮都在问同一个问题：哪两个相邻的编号一起出现得最多？<code>zip(ids, ids[1:])</code> 依次给出每一对相邻元素，用字典计数即可。</p>
+          <!--@code:s2-->
+          <!--@term:t2-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong>corpus.txt 有 {{pairs.total}} 个相邻对，其中不同的对只有 {{pairs.distinct}} 种；排第一的是 {{m.1.pair|pair}}，出现 {{m.1.count}} 次。</p></div>
+          <aside class="hs-callout" data-kind="info">
+            <p class="hs-callout__title"><span class="hs-callout__kind">技术说明</span>排在前面的常常是半个字</p>
+            <p>{{m.1.pair|pair}} 就是上一节说过的 e4 b8。{{m.3.pair|pair}} 即 {{pre.1.hex}}，是全角标点 {{pre.1.first}}–{{pre.1.last}} 共同的前两个字节，训练文本里的 {{pre.1.chars|chars}} 都以它开头；输出里的 b8 80 则是“一”的后两个字节。所以下一步学到的第一批合并里，会有不少单独显示不出来的 token。</p>
+          </aside>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="2"> 我得到了同样的输出，标记第 2 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="3">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-3"><span class="hs-visually-hidden">第 3 步：</span>合并一对</h3>
+          <p>找到出现最多的一对以后，要在整个列表里把它换成新编号。从左往右扫：遇到这一对，写入新编号并跳过两格；否则原样抄下一个。</p>
+          <p>唯一要想清楚的是重叠。“aaa”里有两个“aa”，它们共用中间那个 a，只能换掉一个。从左往右、匹配后跳两格，得到的是 [aa, a]；Python 的 <code>'aaa'.replace('aa', 'X')</code> 得到 <code>'Xa'</code>，也是同一个规则。</p>
+          <!--@code:s3-->
+          <!--@term:t3-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong><code>merge([97, 97, 97], (97, 97), 256)</code> 返回 [256, 97]；把 {{m.1.pair|pair}} 合并成 256 之后，id 从 {{corpus.bytes}} 个变成 {{m.1.len_after}} 个，少了 {{drop_first}} 个：每替换一处，列表就短一格。</p></div>
+          <aside class="hs-callout" data-kind="warning">
+            <p class="hs-callout__title"><span class="hs-callout__kind">注意</span>这里最容易写错</p>
+            <p>本教程的第一版 merge() 先收集所有匹配位置，再从右往左替换。它在“aaa”上返回 [256]，训练时会悄悄吞掉字节。完整的排查过程见<a href="#debug">调试：消失的句点</a>。</p>
+          </aside>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="3"> 我得到了同样的输出，标记第 3 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="4">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-4"><span class="hs-visually-hidden">第 4 步：</span>训练：反复合并</h3>
+          <p>现在把三个函数串起来。BPETokenizer 有两张表：merges 记录“哪一对 → 哪个新编号”，字典的插入顺序就是学习顺序；vocab 记录每个编号代表哪些字节，一开始只有 256 个单字节。</p>
+          <p>train() 的循环每轮做四件事：数对、取出现最多的一对、合并、记账。编号用完（达到 vocab_size），或者最常见的一对只出现一次时停止。on_merge 是可选的回调，检查命令用它打印每一次合并。</p>
+          <!--@code:s4-->
+          <!--@term:t4-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong>学到 {{n_merges}} 条合并，词表共 {{vocab_len}} 个 id；{{corpus.bytes}} 字节压成 {{final_len}} 个 token，平均每个 token {{ratio|f2}} 字节。</p></div>
+          <aside class="hs-callout" data-kind="info">
+            <p class="hs-callout__title"><span class="hs-callout__kind">技术说明</span>次数相同时选谁</p>
+            <p><code>max(counts, key=counts.get)</code> 遇到并列时，返回最先插入字典的那一对，也就是在当前文本里最先出现的那一对。从 Python 3.7 起，字典保持插入顺序是语言规定，所以同一份文本每次训练的结果都完全相同。第 {{tie.rank}} 轮就遇到了并列：{{tie.pairs.0|pair}} 和 {{tie.pairs.1|pair}} 都出现了 {{tie.count}} 次，先出现的 {{tie.chosen|pair}} 成了第 {{tie.rank}} 次合并。</p>
+          </aside>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="4"> 我得到了同样的输出，标记第 4 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="5">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-5"><span class="hs-visually-hidden">第 5 步：</span>编码与解码</h3>
+          <p>encode() 把同样的合并用到新文本上，顺序必须和学习时一致：每一轮在当前所有相邻对里，找学得最早（编号最小）的那一对来合并；没有任何一对学过时停止。decode() 简单得多：查表还原成字节，拼起来，按 UTF-8 解码。</p>
+          <!--@code:s5-->
+          <!--@term:t5-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong><code>decode(encode(text)) == text</code> 一行输出 True；这句话的 {{s.6.bytes}} 个字节变成了 {{s.6.tokens}} 个 token。最后一行也是 True：这个循环与“按学习顺序把每条合并重放一遍”的结果相同。</p></div>
+          <aside class="hs-callout" data-kind="warning">
+            <p class="hs-callout__title"><span class="hs-callout__kind">注意</span>不要逐个 token 解码</p>
+            <p>输出倒数第二行是 False。“门”的三个字节被切进了 e9 97 和 a8 两个 token，各自单独解码时都只能给出替换字符 �。要么一次解码整串 id，要么攒够完整的字节再解码。decode() 默认 <code>errors="replace"</code>，所以这里不会报错，只会悄悄出现 �；传 <code>errors="strict"</code> 会让它直接报错，见<a href="#faq-strict">排错</a>。</p>
+          </aside>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="5"> 我得到了同样的输出，标记第 5 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="6">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-6"><span class="hs-visually-hidden">第 6 步：</span>往返测试</h3>
+          <p>分词器最重要的性质是往返：任何文本 encode 再 decode，都应该原样回来。新建 test_bpe.py，在训练好的分词器上检查 {{n_samples}} 个句子：空字符串，中英混排加 emoji，连续句点与重复字母，带肤色修饰和零宽连接符的 emoji，以及 é 的两种写法（一个码位，或 e 加组合重音符）。其余几个测试分别检查重叠合并、合并确实缩短了文本，以及 vocab_size 的校验。</p>
+          <!--@code:s6-->
+          <!--@term:t6-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong>{{n_tests}} 个测试都是 ok，最后一行是“{{n_samples}}/{{n_samples}} 条往返一致”。</p></div>
+          <p>这个文件整个都是新的，高亮的两行另有用意：第 {{assert_line}} 行是往返断言本身；第 {{regress_line}} 行 "Hmm..." 不是随手挑的，它是一个真实 bug 的回归测试，<a href="#debug">调试一节</a>讲的就是这个 bug。</p>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="6"> 我得到了同样的输出，标记第 6 步完成</label>
+        </div>
+      </li>
+
+      <li data-step="7">
+        <div class="hs-step__body">
+          <h3 class="hs-step__title" id="step-7"><span class="hs-visually-hidden">第 7 步：</span>保存、加载与命令行</h3>
+          <p>训练一次的结果要能存下来。只需要保存 merges：vocab 可以按合并顺序重建。save() 把合并列表写成 JSON；load() 依次重放，新编号从 256 开始。这一步还要在文件开头补上 <code>import argparse</code> 与 <code>import json</code>（第 {{imports}} 行）。</p>
+          <!--@code:s7-->
+          <p>最后在文件末尾加上 main()，把训练、编码和解码接到命令行上（参数说明见<a href="#cli">参考</a>）：</p>
+          <!--@code:cli-->
+          <!--@term:cli_train-->
+          <!--@term:cli_codec-->
+          <div class="hs-checkpoint"><p><strong>检查点：</strong>encode 打印的 {{s.6.tokens}} 个 id 与第 5 步相同，decode 把它们还原成原句；文件夹里多了 bpe-512.json。</p></div>
+          <label class="hs-check tut-done" hidden><input type="checkbox" data-done="7"> 我得到了同样的输出，标记第 7 步完成</label>
+        </div>
+      </li>
+    </ol>
+
+    <!-- ============================================================ debugging -->
+    <h2 id="debug">调试：消失的句点</h2>
+    <p>第 3 步的 merge() 是第二版。第一版看上去更聪明：先找出所有匹配位置，再从右往左替换，这样前面的下标不会因为替换而移位。它原样保存在 buggy_merge.py 里。下面按症状、原因、修复和回归测试的顺序，重走一遍排查。</p>
+    <div class="hs-debug hs-lane-wide tut-debug">
+      <section data-part="symptom">
+        <p class="hs-debug__label">症状</p>
+        <p>把第一版换进 bpe.py，再跑第 6 步的测试：两项失败。用它训练出来的分词器，“Hmm...”往返之后少了一个句点；同样带着三个句点的“Wait... 1000 个 aaa”却完全正确。</p>
+        <!--@term:debug-->
+      </section>
+      <section data-part="cause">
+        <p class="hs-debug__label">原因</p>
+        <p>看第一版怎样处理三个连续的句点（46 是“.”的字节值）：</p>
+        <!--@term:trace-->
+        <p>positions 同时记下了位置 0 和 1，这两处匹配共用中间那个句点。从右往左替换时，先把位置 1–2 换成 {{dots.dotdot.id}}；这时从位置 0 开始的已经是 (46, {{dots.dotdot.id}})，却仍按 (46, 46) 被换掉，中间那个句点就这样被吞了。</p>
+        <p>“Wait... ”躲过一劫，是因为句点加空格 {{dots.dotspace.pair|pair}} 在第 {{dots.dotspace.rank}} 次就合并了，比 (46, 46) 的第 {{dots.dotdot.rank}} 次早：第三个句点先和空格结成一对，剩下的两个句点不再重叠。训练文本里的“quickly... too”没这么幸运：它后面的空格先和 t 合成了 {{dots.space_t.text|repr}}（第 {{dots.space_t.rank}} 次合并），三个句点原样留到第 {{dots.dotdot.rank}} 次，于是少了一个。训练文本一共被吞掉 {{debug.lost_bytes}} 个字节，从第 {{debug.diverge}} 次合并起，两次训练学到的规则就不一样了。</p>
+      </section>
+      <section data-part="fix">
+        <p class="hs-debug__label">修复</p>
+        <p>不要先收集位置。从左往右扫描，匹配后立刻跳过两格，让每个元素至多属于一处匹配：</p>
+        <!--@diff:merge-->
+      </section>
+      <section data-part="test">
+        <p class="hs-debug__label">回归测试</p>
+        <p>两条测试把这个 bug 钉住。test_merge_overlapping_run 直接检查重叠的情形；SAMPLES 里的 "Hmm..."（test_bpe.py 第 {{regress_line}} 行）检查它在完整流程里的后果。第 6 步的输出里两者都通过；换回第一版，它们正是症状里失败的那两项。</p>
+        <!--@code:regress-->
+      </section>
+    </div>
+
+    <!-- ============================================================ what was learned -->
+    <h2 id="learned">训练学到了什么</h2>
+    <p>{{n_merges}} 次合并把训练文本从 {{corpus.bytes|int}} 个 token（每个字节一个）压到 {{final_len|int}} 个，少了 {{saved|int}} 个。省下的大部分来自最早的几十次合并：</p>
+    <figure class="hs-figure hs-figure--wide" id="fig-curve">
+      <div class="hs-figure__frame"><!--@svg:curve--></div>
+      <figcaption><span class="hs-label">图 1</span>训练文本平均每个 token 的字节数随合并次数的变化。前 {{knee}} 次合并完成了全部缩减的 {{knee_share}}；第 1 次合并让 token 数减少 {{drop_first}} 个，最后一次只减少 {{drop_last}} 个。<span class="hs-source">数据：run_steps.py stats 记录的每次合并后的 token 数，即表 2 的最后一列。</span></figcaption>
+    </figure>
+
+    <h3 id="merge-table">全部 {{n_merges}} 条合并</h3>
+    <p>表 2 按学习顺序列出每一条合并。可以点列名排序，也可以在搜索框里输入字符或十六进制字节查找，比如“一”或“e4 b8”。</p>
+    <div class="hs-lane-wide hs-mt-block" data-hs-table-scope>
+      <div class="hs-table-tools">
+        <label class="hs-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span class="hs-visually-hidden">筛选表 2</span>
+          <input type="search" id="merge-filter" placeholder="输入字符或字节，如 e4 b8" data-hs-table-filter>
+        </label>
+        <span class="hs-table-count" data-hs-table-count aria-hidden="true"></span>
+      </div>
+      <div class="hs-table-wrap" data-hs="table" data-max role="region" tabindex="0" aria-labelledby="tab-merges-cap" style="--hs-table-min: 46rem">
+        <table class="hs-table hs-table--dense" id="tab-merges">
+          <caption id="tab-merges-cap"><span class="hs-label">表 2</span>corpus.txt 上学到的全部合并（vocab_size = {{vocab_size}}）。“次数”是合并那一刻这一对的计数，“合并后”是合并后训练文本的 token 数。</caption>
+          <thead><tr>
+            <th scope="col" class="hs-num" data-sort="num">次序</th>
+            <th scope="col" class="hs-num" data-sort="num">新 id</th>
+            <th scope="col">合并的一对</th>
+            <th scope="col">字节</th>
+            <th scope="col">内容</th>
+            <th scope="col" class="hs-num" data-sort="num">次数</th>
+            <th scope="col" class="hs-num" data-sort="num">字节数</th>
+            <th scope="col" class="hs-num" data-sort="num">合并后</th>
+          </tr></thead>
+          <tbody><!--@rows:merges--></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="hs-annotated">
+      <div>
+        <p>翻一翻这张表能看出几件事。{{n_merges}} 条合并里有 {{partial}} 条（{{partial_share|pct}}）是半个字，内容一栏标着“不完整”。最长的 token 是第 {{longest.rank}} 次合并得到的 <span class="tut-repr">{{longest.text|repr}}</span>，{{longest.nbytes}} 个字节，横跨一个汉字、一个英文词和两个空格。训练文本里那 {{four_byte.n}} 个 4 字节的 emoji，编码后每个字节仍是单独的 token：它们共同的前两个字节 f0 9f 只出现了 {{emoji_pair}} 次，而第 {{n_merges}} 次合并的那一对还有 {{m.256.count}} 次，词表在轮到它之前就满了。</p>
+      </div>
+      <aside class="hs-sidenote" id="sn-count">“次数”包括重叠：三个连续的句点里有两个 (46, 46)，但只能合并一处。所以第 {{dots.dotdot.rank}} 次合并的 (46, 46) 记了 {{dots.dotdot.count}} 次，token 数却只减少了 {{dots.dotdot_drop}} 个。</aside>
+    </div>
+
+    <aside class="hs-callout" data-kind="info">
+      <p class="hs-callout__title"><span class="hs-callout__kind">技术说明</span>真实的分词器会先预切分</p>
+      <p>表里有 {{spaced_n}} 个 token 跨过了词与词之间的空格，比如 <span class="tut-repr">{{spaced.1.text|repr}}</span>。GPT-2 的分词器不让合并跨越不同类别的字符（字母、数字、标点），对空格另有例外规则 <a class="hs-cite" href="#ref-gpt2">3</a>。<span class="hs-claim" data-claim="cited">引述</span>本教程省掉了这一步，所以会学到横跨句子边界的 token；想加上它，可以先用正则表达式把文本切成片段，再对每个片段分别做 BPE。</p>
+    </aside>
+
+    <h3 id="unseen">没见过的句子</h3>
+    <p>训练文本之外的句子会被切成什么样？下面是第 6 步测试用的 {{n_nonempty}} 个非空句子，它们都没有在 corpus.txt 里出现过；最后一行是第 5 步的例句，作为对照。</p>
+    <figure class="hs-figure hs-figure--wide tut-samples" id="fig-samples">
+      <div class="hs-plate tut-samples__plate">
+        <div class="tut-sample"><p class="tut-sample__text">{{s.1.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.1.tokens}} 个 token"><!--@chips:1--></ol><p class="tut-sample__meta">{{s.1.bytes}} 字节，{{s.1.tokens}} 个 token，平均 {{s.1.ratio|f2}} 字节 / token</p></div>
+        <div class="tut-sample"><p class="tut-sample__text">{{s.2.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.2.tokens}} 个 token"><!--@chips:2--></ol><p class="tut-sample__meta">{{s.2.bytes}} 字节，{{s.2.tokens}} 个 token，平均 {{s.2.ratio|f2}} 字节 / token</p></div>
+        <div class="tut-sample"><p class="tut-sample__text">{{s.3.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.3.tokens}} 个 token"><!--@chips:3--></ol><p class="tut-sample__meta">{{s.3.bytes}} 字节，{{s.3.tokens}} 个 token，平均 {{s.3.ratio|f2}} 字节 / token</p></div>
+        <div class="tut-sample"><p class="tut-sample__text">{{s.4.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.4.tokens}} 个 token"><!--@chips:4--></ol><p class="tut-sample__meta">{{s.4.bytes}} 字节，{{s.4.tokens}} 个 token，平均 {{s.4.ratio|f2}} 字节 / token</p></div>
+        <div class="tut-sample"><p class="tut-sample__text">{{s.5.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.5.tokens}} 个 token"><!--@chips:5--></ol><p class="tut-sample__meta">{{s.5.bytes}} 字节，{{s.5.tokens}} 个 token，平均 {{s.5.ratio|f2}} 字节 / token</p></div>
+        <div class="tut-sample"><p class="tut-sample__text">{{s.6.text}}</p><ol class="tok-list" aria-label="切分结果：{{s.6.tokens}} 个 token"><!--@chips:6--></ol><p class="tut-sample__meta">{{s.6.bytes}} 字节，{{s.6.tokens}} 个 token，平均 {{s.6.ratio|f2}} 字节 / token（对照：第 5 步的例句）</p></div>
+      </div>
+      <figcaption><span class="hs-label">图 2</span>同一个 vocab_size = {{vocab_size}} 的分词器切分没见过的句子。色块是能显示的 token，虚线框是不完整的 UTF-8 字节。<span class="hs-source">数据：run_steps.py stats 调用 encode() 的结果。</span></figcaption>
+    </figure>
+    <p>没见过的句子平均每个 token 只有 {{unseen.min|f2}}–{{unseen.max|f2}} 字节，低于训练文本本身的 {{ratio|f2}}；第 5 步的例句由训练文本里反复出现的词拼成，达到 {{s.6.ratio|f2}}。emoji 的每个字节都成了单独的 token；“é”的两种写法字节不同，切法也不同。<span class="hs-claim" data-claim="measured">实测</span>BPE 学到的是训练文本的统计：要切的文字越像训练文本，切得越省。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <!-- ============================================================ reference -->
+    <h2 id="reference">参考：命令行与 Python 接口</h2>
+    <p>这一节按条目列出 bpe.py 对外提供的东西。签名与默认值由 build.py 用 ast 直接从源码读出，和上面的代码一致。</p>
+
+    <section class="hs-api tut-api" aria-labelledby="cli">
+      <h3 id="cli">python3 bpe.py</h3>
+      <pre class="hs-api__sig"><code>python3 bpe.py {train,encode,decode} …</code></pre>
+      <div class="hs-api__badges"><span class="hs-badge">bpe.py 第 {{span.main}} 行</span><span class="hs-badge" data-tone="neutral">argparse</span></div>
+      <p>三个子命令：train 训练并保存，encode 打印 id，decode 打印文字。表中每一行都来自 main() 里的一次 add_argument 调用。</p>
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-cli-cap">
+        <table class="hs-table hs-params" id="tab-cli" style="--hs-table-min: 36rem">
+          <caption id="tab-cli-cap"><span class="hs-label">表 3</span>命令行参数，按子命令分组</caption>
+          <thead><tr><th scope="col">参数</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead>
+          <!--@rows:cli-->
+        </table>
+      </div>
+    </section>
+
+    <section class="hs-api tut-api" aria-labelledby="api-train">
+      <h3 id="api-train">BPETokenizer.train</h3>
+      <pre class="hs-api__sig"><code>tok.<!--@sig:BPETokenizer.train--> → int</code></pre>
+      <div class="hs-api__badges"><span class="hs-badge">bpe.py 第 {{span.train}} 行</span></div>
+      <p>先清空已有的合并，再从 text 学习至多 vocab_size − 256 条合并，返回实际学到的条数。</p>
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-train-cap">
+        <table class="hs-table hs-params">
+          <caption id="tab-train-cap">参数</caption>
+          <thead><tr><th scope="col">名称</th><th scope="col">类型</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>text</code><span class="hs-required">必填</span></th><td><span class="hs-type">str</span></td><td>训练文本</td></tr>
+            <tr><th scope="row"><code>vocab_size</code><span class="hs-required">必填</span></th><td><span class="hs-type">int</span></td><td>目标词表大小，包括 256 个单字节；小于 256 时报 ValueError</td></tr>
+            <tr><th scope="row"><code>on_merge</code></th><td><span class="hs-type">callable</span></td><td>每学到一条合并调用一次 <code>on_merge(pair, new_id, count, length)</code>：合并的一对、新编号、这一对当时的计数、合并后的长度</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>最常见的一对只出现一次时提前停止，所以返回值可能小于 vocab_size − 256，见<a href="#faq-fewer">排错</a>。</p>
+    </section>
+
+    <section class="hs-api tut-api" aria-labelledby="api-codec">
+      <h3 id="api-codec">BPETokenizer.encode 与 decode</h3>
+      <pre class="hs-api__sig"><code>tok.<!--@sig:BPETokenizer.encode--> → list[int]
+tok.<!--@sig:BPETokenizer.decode--> → str</code></pre>
+      <div class="hs-api__badges"><span class="hs-badge">bpe.py 第 {{span.encode}} 行</span><span class="hs-badge">第 {{span.decode}} 行</span></div>
+      <p>encode() 按学习顺序应用合并；decode() 把 id 还原成字节再按 UTF-8 解码，errors 原样传给 <code>bytes.decode</code>：默认把不完整的 UTF-8 换成 U+FFFD，<code>"strict"</code> 时报 UnicodeDecodeError。不在词表里的 id 报 KeyError。</p>
+    </section>
+
+    <section class="hs-api tut-api" aria-labelledby="api-io">
+      <h3 id="api-io">BPETokenizer.save 与 load</h3>
+      <pre class="hs-api__sig"><code>tok.<!--@sig:BPETokenizer.save-->
+BPETokenizer.<!--@sig:BPETokenizer.load--> → BPETokenizer</code></pre>
+      <div class="hs-api__badges"><span class="hs-badge">bpe.py 第 {{span.save}} 行</span><span class="hs-badge">第 {{span.load}} 行</span><span class="hs-badge" data-tone="neutral">load 是类方法</span></div>
+      <p>save() 按学习顺序写出 <code>{"merges": [[a, b], …]}</code>；load() 依次重放这些合并，重建 merges 与 vocab。文件里只有合并表，没有版本号或训练参数。</p>
+    </section>
+
+    <h3 id="library">在自己的代码里用</h3>
+    <p>两个小脚本演示把 bpe.py 当作库使用：先训练并保存，再从文件加载并编码。在 bpe.py 所在的文件夹运行。</p>
+    <!--@code:demo_train|hs-lane-wide-->
+    <!--@term:demo_train|hs-lane-wide-->
+    <!--@code:demo_codec|hs-lane-wide-->
+    <!--@term:demo_codec|hs-lane-wide-->
+
+    <!-- ============================================================ faq -->
+    <h2 id="faq">排错与常见问题</h2>
+    <p>下面的报错都能用 <code>python3 run_steps.py faq</code> 复现，每条下面的输出原样摘自它。</p>
+    <div class="hs-accordion">
+      <details id="faq-replace">
+        <summary>单独解码一个 token，得到 �</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.0}}</pre></div>
+          <p>id {{m.1.id}} 只是“一”“个”等字的前两个字节。decode() 默认 <code>errors="replace"</code>，把不完整的 UTF-8 换成 U+FFFD 而不报错。要得到完整的字，把相邻的 id 一起解码。</p>
+        </div>
+      </details>
+      <details id="faq-strict">
+        <summary>UnicodeDecodeError: unexpected end of data</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.1}}</pre></div>
+          <p>传了 <code>errors="strict"</code>，而这串 id 在半个字的地方结束。流式输出时，可以用 <code>codecs.getincrementaldecoder("utf-8")()</code> 把字节逐段喂进去，它会把不完整的尾巴留到下一段。</p>
+        </div>
+      </details>
+      <details id="faq-vocab">
+        <summary>ValueError: vocab_size must be &gt;= 256</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.2}}</pre></div>
+          <p>词表至少要装下 256 个单字节，否则有的字节无法编码。vocab_size 是总大小，不是合并的条数。</p>
+        </div>
+      </details>
+      <details id="faq-keyerror">
+        <summary>KeyError: 9999</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.3}}</pre></div>
+          <p>这个 id 不在词表里。最常见的原因是编码和解码用了不同的模型文件，或者两边的 vocab_size 不同。</p>
+        </div>
+      </details>
+      <details id="faq-missing">
+        <summary>FileNotFoundError: No such file or directory</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.4}}</pre></div>
+          <p>load() 与各个脚本里的路径都相对于当前目录。在 bpe.py 所在的文件夹里运行，或者传绝对路径。</p>
+        </div>
+      </details>
+      <details id="faq-tie">
+        <summary>两对出现次数相同时，先合并哪一对？</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.5}}
+{{faq.6}}</pre></div>
+          <p>(1, 2) 和 (2, 3) 都出现两次，max() 返回先插入字典的 (1, 2)，也就是在文本里先出现的那一对。规则是确定的，所以同一份文本每次训练都得到同样的合并表。</p>
+        </div>
+      </details>
+      <details id="faq-fewer">
+        <summary>train() 返回的数比 vocab_size − 256 小</summary>
+        <div class="hs-accordion__body">
+          <div class="hs-output"><span class="hs-output__label">run_steps.py faq 的输出</span><pre>{{faq.7}}</pre></div>
+          <p>train() 只合并出现至少两次的一对：只出现一次的对，为它占用一个新编号不划算（bpe.py 第 {{once_line}} 行的注释）。'abcabc' 先学到 ab，再学到 abc，之后剩下的那一对只出现一次，训练就停了。文本太短或 vocab_size 太大时都会这样提前停止，返回值是实际学到的条数。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============================================================ full code -->
+    <h2 id="full-code">完整代码</h2>
+    <p>七步写完的 bpe.py 一共 {{lines.bpe_py}} 行：前 {{core_end}} 行是分词器本身，其余是命令行入口。也可以直接打开随页的 <a href="bpe.py">bpe.py</a> 与 <a href="test_bpe.py">test_bpe.py</a>。</p>
+    <!--@code:full|hs-lane-wide-->
+
+    <!-- ============================================================ reproduce -->
+    <h2 id="repro">复现这一页</h2>
+    <p>页面上的每一段终端输出和每一个数字，都来自同目录脚本的真实运行。build.py 依次执行页面上出现的每一条命令，把输出存进 runs/，再填进 index.src.html；没有一个数字是手抄的。</p>
+    <div class="repro-files hs-lane-wide">
+      <div class="hs-tree" role="group" aria-label="examples/tutorial 目录">
+        <ul>
+          <li data-type="dir"><span>examples/tutorial</span>
+            <ul>
+              <li><span>bpe.py</span><span class="hs-tree__note">分词器</span></li>
+              <li><span>test_bpe.py</span><span class="hs-tree__note">往返测试</span></li>
+              <li><span>buggy_merge.py</span><span class="hs-tree__note">第一版 merge()，原样保留</span></li>
+              <li><span>run_steps.py</span><span class="hs-tree__note">检查命令与页面上的数字</span></li>
+              <li><span>demo_train.py</span><span class="hs-tree__note">当作库使用：训练</span></li>
+              <li><span>demo_codec.py</span><span class="hs-tree__note">当作库使用：编解码</span></li>
+              <li><span>corpus.txt</span><span class="hs-tree__note">训练文本</span></li>
+              <li><span>bpe-512.json</span><span class="hs-tree__note">第 7 步训练出的模型</span></li>
+              <li><span>index.src.html</span><span class="hs-tree__note">页面源文件</span></li>
+              <li><span>build.py</span><span class="hs-tree__note">运行命令、填数字、画图</span></li>
+              <li data-type="dir"><span>runs</span>
+                <ul>
+                  <li><span>*.txt</span><span class="hs-tree__note">每条命令的原始输出，共 {{n_runs}} 个</span></li>
+                  <li><span>stats.json</span><span class="hs-tree__note">页面上的数字、表格与图</span></li>
+                </ul>
+              </li>
+              <li><span>index.html</span><span class="hs-tree__note">生成的页面</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <figure class="hs-terminal" aria-label="重建命令">
+        <figcaption class="hs-terminal__head"><span class="hs-terminal__title">在仓库根目录运行</span><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制命令</span></button></figcaption>
+        <pre><code><span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/tutorial/build.py</span></code></pre>
+        <p class="hs-terminal__meta">只依赖 Python 标准库。本页由 {{py}} 于 {{date}} 构建。</p>
+      </figure>
+    </div>
+    <aside class="hs-callout" data-kind="info">
+      <p class="hs-callout__title"><span class="hs-callout__kind">数据边界</span>哪些是实测，哪些是引用</p>
+      <p>训练文本是为本教程写的示例，压缩比与合并表只对它成立。终端输出都在 {{py}}（{{plat}}）上实测，unittest 报告的耗时每次运行都不同。BPE 的来历与 GPT-2 的预切分规则引自参考文献，本页没有复现。</p>
+    </aside>
+
+    <section class="hs-bibliography" aria-labelledby="refs-title">
+      <h2 id="refs-title">参考文献</h2>
+      <ol>
+        <li id="ref-gage">Gage, P. (1994). <span class="hs-ref__title" lang="en">A New Algorithm for Data Compression</span>. <span class="hs-ref__venue" lang="en">The C Users Journal</span>, 12(2), 23–38.</li>
+        <li id="ref-sennrich">Sennrich, R., Haddow, B., &amp; Birch, A. (2016). <span class="hs-ref__title" lang="en">Neural Machine Translation of Rare Words with Subword Units</span>. <span class="hs-ref__venue">ACL 2016</span>. arXiv:1508.07909.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1508.07909">arXiv</a></span></li>
+        <li id="ref-gpt2">Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., &amp; Sutskever, I. (2019). <span class="hs-ref__title" lang="en">Language Models are Unsupervised Multitask Learners</span>. <span class="hs-ref__venue">OpenAI 技术报告</span>，第 2.2 节。</li>
+      </ol>
+    </section>
+
+    <nav class="hs-pager" aria-label="继续阅读">
+      <a href="../paper-notes/index.html" rel="prev"><span class="hs-pager__dir">上一篇</span><span class="hs-pager__title">论文笔记：Adam 与它的一个反例</span></a>
+      <a href="../motion-lab/index.html" rel="next"><span class="hs-pager__dir">下一篇</span><span class="hs-pager__title">动效实验台</span></a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版。正文、代码、终端输出、表格与静态图都不依赖脚本；脚本只负责代码高亮与行号、复制、目录高亮、查找、表格排序与筛选、步骤进度，以及开头那块分词面板。</p>
+    <div><h2>本页源文件</h2><ul>
+      <li><a href="bpe.py">bpe.py</a></li>
+      <li><a href="test_bpe.py">test_bpe.py</a></li>
+      <li><a href="run_steps.py">run_steps.py</a></li>
+      <li><a href="buggy_merge.py">buggy_merge.py</a></li>
+      <li><a href="demo_train.py">demo_train.py</a></li>
+      <li><a href="demo_codec.py">demo_codec.py</a></li>
+      <li><a href="corpus.txt">corpus.txt</a></li>
+      <li><a href="bpe-512.json">bpe-512.json</a></li>
+      <li><a href="build.py">build.py</a></li>
+      <li><a href="index.src.html">index.src.html</a></li>
+    </ul></div>
+    <div><h2>系统</h2><ul><li><a href="../index.html">全部示例</a></li><li><a href="../../skills/html-style/SKILL.md">SKILL.md</a></li></ul></div>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script type="application/json" id="bpe-model"><!--@json:model--></script>
+<script type="application/json" id="bpe-checks"><!--@json:checks--></script>
+<script type="application/json" data-hs-command-index>
+[
+  {"title": "分词面板：输入文字查看切分", "group": "本页", "hint": "操作", "href": "#lab-text", "keywords": "tokenizer encode 分词 试一试"},
+  {"title": "bpe.py 完整代码", "group": "本页", "hint": "代码", "href": "#code-full", "keywords": "code source 源码 完整"},
+  {"title": "test_bpe.py：往返测试", "group": "本页", "hint": "代码", "href": "#code-s6", "keywords": "unittest test 测试"},
+  {"title": "第一版 merge() 与修复的差异", "group": "本页", "hint": "代码", "href": "#code-diff", "keywords": "diff bug merge 调试"},
+  {"title": "筛选全部合并（表 2）", "group": "本页", "hint": "操作", "href": "#merge-filter", "keywords": "merge table filter 合并 筛选"},
+  {"title": "corpus.txt：训练文本", "group": "本页资源", "hint": "文件", "href": "corpus.txt", "keywords": "corpus download 下载"},
+  {"title": "run_steps.py：每一步的检查命令", "group": "本页资源", "hint": "文件", "href": "run_steps.py", "keywords": "check download 下载"}
+]
+</script>
+<script>
+/* Page script. 1) The instrument: a port of BPETokenizer.encode() over the embedded merges,
+   wired up with HS.explorable; it checks itself against ids that bpe.py produced at build time.
+   2) Step state: the reader can mark steps done; kept in localStorage. The static HTML is
+   complete without either: chips, readouts and ids are written by build.py. */
+document.addEventListener('hs:ready', function () {
+  var HS = window.HtmlStyle, doc = document;
+
+  /* ---- 1. Tokenizer ------------------------------------------------------------------ */
+  var MERGES = JSON.parse(doc.getElementById('bpe-model').textContent);   // [[a, b], …] in learning order
+  var CHECKS = JSON.parse(doc.getElementById('bpe-checks').textContent);  // {texts, runs: [{vocab_size, ids}]}
+  var rank = new Map(), vocab = [], i;
+  for (i = 0; i < 256; i++) vocab.push([i]);
+  MERGES.forEach(function (p, k) { rank.set(p[0] * 1024 + p[1], k); vocab.push(vocab[p[0]].concat(vocab[p[1]])); });
+  var utf8 = new TextEncoder(), strict = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+
+  function merge(ids, a, b, id) {            // bpe.merge(): left to right, no overlaps
+    var out = [], j = 0;
+    while (j < ids.length) {
+      if (j + 1 < ids.length && ids[j] === a && ids[j + 1] === b) { out.push(id); j += 2; }
+      else { out.push(ids[j]); j += 1; }
+    }
+    return out;
+  }
+  function encode(text, limit) {             // BPETokenizer.encode(), using the first `limit` merges
+    var ids = Array.from(utf8.encode(text));
+    while (ids.length >= 2) {
+      var best = Infinity;
+      for (var j = 0; j + 1 < ids.length; j++) {
+        var r = rank.get(ids[j] * 1024 + ids[j + 1]);
+        if (r !== undefined && r < limit && r < best) best = r;
+      }
+      if (best === Infinity) break;          // no learned merge applies any more
+      ids = merge(ids, MERGES[best][0], MERGES[best][1], 256 + best);
+    }
+    return ids;
+  }
+  function hidden(text) { var s = doc.createElement('span'); s.className = 'hs-visually-hidden'; s.textContent = text; return s; }
+  function tokenChip(id, k) {                // same markup as chips() in build.py
+    var li = doc.createElement('li'), t = doc.createElement('span'), n = doc.createElement('span');
+    var bytes = new Uint8Array(vocab[id]), text = null;
+    try { text = strict.decode(bytes); } catch (e) { text = null; }
+    li.className = 'tok tok--' + (text === null ? 'bytes' : (k % 2 ? 'b' : 'a'));
+    li.setAttribute('data-id', id);
+    t.className = 'tok__t';
+    if (text === null) {
+      t.appendChild(hidden('字节 '));
+      t.appendChild(doc.createTextNode(Array.from(bytes, function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join(' ')));
+    } else {
+      Array.from(text).forEach(function (ch) {
+        if (ch === ' ' || ch === '\n') {
+          var ws = doc.createElement('span'); ws.className = 'tok__ws'; ws.setAttribute('aria-hidden', 'true');
+          ws.textContent = ch === ' ' ? '␣' : '↵';
+          t.appendChild(ws); t.appendChild(hidden(ch === ' ' ? '空格' : '换行'));
+        } else if (t.lastChild && t.lastChild.nodeType === 3) t.lastChild.data += ch;
+        else t.appendChild(doc.createTextNode(ch));
+      });
+    }
+    n.className = 'tok__id'; n.textContent = id;
+    li.appendChild(t); li.appendChild(n);
+    return li;
+  }
+
+  var lab = doc.querySelector('.tut-lab'), list = doc.getElementById('lab-chips'), speak = 0;
+  var MAX_CHIPS = 1500;                      // a long paste still gets exact counts; only drawing is capped
+  if (lab && list && HS.explorable) {
+    HS.explorable(lab, {
+      compute: function (s) {
+        var limit = Math.round(s.vocab) - 256, ids = encode(s.text, limit), n = utf8.encode(s.text).length;
+        return { ids: ids, bytes: n, tokens: ids.length, ratio: ids.length ? n / ids.length : NaN, merges: limit, idsText: ids.length ? ids.join(' ') : '（空）' };
+      },
+      render: function (s, d, ctx) {
+        if (ctx.source !== 'init') {         // the static chips already show the default state
+          var frag = doc.createDocumentFragment();
+          d.ids.slice(0, MAX_CHIPS).forEach(function (id, k) { frag.appendChild(tokenChip(id, k)); });
+          if (d.ids.length > MAX_CHIPS) {
+            var more = doc.createElement('li');
+            more.className = 'tut-more';
+            more.textContent = '只画出前 ' + MAX_CHIPS + ' 个，另有 ' + (d.ids.length - MAX_CHIPS) + ' 个 token 未画出';
+            frag.appendChild(more);
+          }
+          list.replaceChildren(frag);
+        }
+        list.setAttribute('aria-label', '切分结果：' + d.tokens + ' 个 token');
+        if (ctx.source === 'input') {
+          clearTimeout(speak);
+          speak = setTimeout(function () { HS.announce(d.bytes + ' 字节，' + d.tokens + ' 个 token'); }, 700);
+        }
+      }
+    });
+
+    /* Self-check: re-encode every sentence at every vocab size bpe.py was trained with. */
+    var total = 0, same = 0;
+    CHECKS.runs.forEach(function (run) {
+      CHECKS.texts.forEach(function (text, k) {
+        total++;
+        if (encode(text, run.vocab_size - 256).join(' ') === run.ids[k].join(' ')) same++;
+      });
+    });
+    var note = lab.querySelector('[data-lab-check]');
+    if (note) {
+      note.textContent = '页面加载时，脚本把 ' + CHECKS.texts.length + ' 个句子在 ' + CHECKS.runs.length + ' 种词表大小下重新切分，与 bpe.py 的结果逐一比对：' + same + ' / ' + total + ' 组一致。';
+      if (same !== total) { note.setAttribute('data-state', 'bad'); HS.report(new Error(same + '/' + total), 'tokenizer self-check'); }
+      note.hidden = false;
+    }
+  }
+
+  /* ---- 2. Step state ------------------------------------------------------------------ */
+  var KEY = 'tutorial-bpe:done';
+  var steps = HS.$$('.tut-steps > li[data-step]'), bar = doc.querySelector('.tut-progress');
+  if (!steps.length || !bar) return;
+  var label = bar.querySelector('[data-progress-text]'), clear = bar.querySelector('[data-progress-reset]');
+  var done = (HS.store.get(KEY) || '').split(',').filter(function (n) { return /^\d+$/.test(n); });
+  function paint() {
+    var current = null;
+    steps.forEach(function (li) {
+      var n = li.getAttribute('data-step'), isDone = done.indexOf(n) >= 0, box = li.querySelector('[data-done]');
+      if (isDone) li.setAttribute('data-state', 'done'); else li.removeAttribute('data-state');
+      li.removeAttribute('aria-current');
+      if (!isDone && !current) current = li;
+      if (box) box.checked = isDone;
+    });
+    if (current) current.setAttribute('aria-current', 'step');
+    label.textContent = '已完成 ' + done.length + ' / ' + steps.length + ' 步';
+    clear.hidden = done.length === 0;
+  }
+  function save() { HS.store.set(KEY, done.length ? done.join(',') : null); }
+  HS.$$('.tut-done').forEach(function (row) {
+    var box = row.querySelector('[data-done]');
+    row.hidden = false;
+    box.addEventListener('change', function () {
+      var n = box.getAttribute('data-done');
+      done = done.filter(function (x) { return x !== n; });
+      if (box.checked) done.push(n);
+      done.sort(function (a, b) { return a - b; });
+      save(); paint();
+      HS.announce(box.checked ? '第 ' + n + ' 步已标记为完成' : '第 ' + n + ' 步已取消完成');
+    });
+  });
+  clear.addEventListener('click', function () {
+    done = []; save(); paint();
+    HS.announce('进度已清除');
+    var first = doc.querySelector('.tut-done input'); if (first) first.focus();
+  });
+  bar.hidden = false;
+  paint();
+});
+</script>
+</body>
+</html>

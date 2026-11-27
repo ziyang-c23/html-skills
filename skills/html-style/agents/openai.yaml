@@ -1,0 +1,7 @@
+interface:
+  display_name: "html-style"
+  short_description: "离线优先的 HTML 设计系统与 Agent 技能：长文、技术教程、数据报告、复盘与可探索解释；单文件 file:// 可读、WCAG 2.2 AA、打印优先"
+  default_prompt: "用 html-style 设计系统制作一个可离线打开的单文件 HTML 页面：先判定读者主任务与 L1–L10 构图，严格使用语义 token 与 @layer page，再通过 build.mjs 构建并用 run_browser.mjs 检查。"
+
+policy:
+  allow_implicit_invocation: true

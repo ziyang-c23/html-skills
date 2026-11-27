@@ -1,0 +1,24 @@
+{
+  "name": "html-style",
+  "version": "0.3.0",
+  "description": "Offline HTML design system and agent skill: tokens, layered CSS, optional classic JS modules, components, patterns, layouts and build scripts.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "export": "python3 scripts/export.py",
+    "check": "python3 scripts/check.py",
+    "check:browser": "node scripts/run_browser.mjs",
+    "tokens": "python3 scripts/gen_token_catalog.py --write",
+    "contrast": "python3 scripts/contrast.py --verify references/design/color.md"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "playwright": "^1.65.1"
+  },
+  "dependencies": {
+    "katex": "0.16.22",
+    "parse5": "7.3.0"
+  }
+}

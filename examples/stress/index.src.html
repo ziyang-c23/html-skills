@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>压力测试：把最难排的真实内容交给 html-style · html-style</title>
+<meta name="description" content="十七个边界案例：超长标题、中英混排、长 URL、长代码、不可断的词、复杂公式、宽表、高密度图表、退化数据、空状态、极端数字、RTL 与打印。每个案例都在五种屏幕条件与打印模拟下实测，失败照实记录。">
+<script>(function(d){try{var s=localStorage,t=s.getItem('html-style:theme'),m=s.getItem('html-style:motion'),a=s.getItem('html-style:ambient');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(m==='reduce'||m==='full')d.setAttribute('data-motion',m);if(a==='paused')d.setAttribute('data-ambient','paused')}catch(e){}var o=d.getAttribute('data-motion'),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-motion-state',o==='reduce'||o==='full'?o:(r?'reduce':'full'))})(document.documentElement)</script>
+<link rel="stylesheet" href="../../skills/html-style/assets/css/html-style.css">
+<style>
+@layer page {
+  /* ---- Document head */
+  .st-head { padding-top: var(--space-8); padding-bottom: var(--space-6); }
+  .st-head .hs-title { max-width: 16em; }
+
+  /* ---- The one bold place: the scoreboard is a lit instrument (filter chips operate it). */
+  .st-board { display: grid; gap: var(--space-5); }
+  .st-board .hs-plate__head { margin-bottom: 0; }
+  .st-board .hs-table thead th { background: var(--color-surface-tint); }
+  .st-board .hs-table th[scope="row"] a { color: var(--color-text-strong); text-decoration-color: var(--color-line); }
+  .st-board .hs-table td { white-space: nowrap; }
+  .st-board figcaption { margin-top: 0; max-width: 46em; }
+  .st-board .hs-state { margin-block: var(--space-2); white-space: normal; }
+
+  /* ---- Verdict marks: symbol + word, never colour alone */
+  .st-v { display: inline-flex; align-items: baseline; gap: 0.35em; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text-muted); white-space: nowrap; }
+  .st-v::before { content: "○"; font-weight: var(--weight-regular); }
+  .st-v[data-v="pass"] { color: var(--color-success); }
+  .st-v[data-v="pass"]::before { content: "●"; }
+  .st-v[data-v="defect"] { color: var(--color-warning); }
+  .st-v[data-v="defect"]::before { content: "◐"; }
+  .st-v[data-v="fail"] { color: var(--color-danger); }
+  .st-v[data-v="fail"]::before { content: "✕"; }
+  .st-v__px { color: var(--color-text-muted); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
+
+  /* ---- Case scaffolding: what is stressed → specimen → expectation → measurement */
+  .st-brief { font-size: var(--text-sm); }
+  .st-brief dd { color: var(--color-text); }
+  .st-label { color: var(--color-text-muted); font-size: var(--text-xs); }
+  .st-label + * { margin-top: var(--space-3); }
+  /* The case box is drawn as an outline: outlines never add scrollable overflow, so the frame
+     cannot itself make a scroll container scroll (a ::before with a negative inset did). */
+  .st-specimen { outline: var(--border-hairline) dashed var(--color-line-strong); outline-offset: var(--space-2); border-radius: var(--radius-xs); }
+  .st-specimen:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+  .st-specimen > :first-child { margin-top: 0; }
+  .st-specimen > * + * { margin-top: var(--space-flow); }
+  .st-result { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); border: var(--border-hairline) solid var(--color-line-subtle); }
+  .st-result__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); color: var(--color-text-strong); }
+  .st-result__label { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .st-result .hs-table thead th { background: var(--color-surface); }
+  .st-reasons, .st-obs { display: grid; gap: var(--space-2); margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); }
+  .st-reasons { list-style: none; padding: 0; }
+  .st-reasons li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: var(--space-3); margin: 0; padding: 0; }
+  .st-obs { color: var(--color-text); }
+  .st-obs li + li { margin-top: 0; }
+  .st-where { color: var(--color-text-muted); }
+
+  /* ---- Specimen details */
+  .st-flag { position: absolute; margin-inline-start: 0.15em; color: var(--color-danger); font-weight: var(--weight-semibold); }
+  .st-kind { margin-inline-start: var(--space-2); color: var(--color-text-muted); font-size: var(--text-2xs); font-weight: var(--weight-regular); }
+  .st-group { text-align: start; }
+  .st-thin { stroke-width: var(--graphic-stroke); }
+  .st-dot--a { fill: var(--color-data-1); opacity: 0.5; }
+  .st-dot--b { fill: var(--color-data-2); opacity: 0.6; }
+  .st-hm-swatch[data-k="1"] { background: var(--color-seq-1); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .st-hm-swatch[data-k="2"] { background: var(--color-seq-2); }
+  .st-hm-swatch[data-k="3"] { background: var(--color-seq-3); }
+  .st-hm-swatch[data-k="4"] { background: var(--color-seq-4); }
+  .st-hm-swatch[data-k="5"] { background: var(--color-seq-5); }
+  .st-hm-swatch[data-k="6"] { background: var(--color-seq-6); }
+  .st-hm-swatch[data-k="7"] { background: var(--color-seq-7); }
+  .st-hm-key { display: grid; gap: var(--space-1) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); padding-inline-start: 2em; color: var(--color-text-muted); font-size: var(--text-sm); }
+  .st-hm-key li + li { margin-top: 0; }
+  .st-cobweb svg { max-inline-size: 18rem; }
+  .st-degen .hs-chart { align-content: start; }
+  .st-degen .hs-chart__canvas[data-static] { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .st-emoji { font-size: var(--text-lg); }
+  .st-plate-tabs .hs-plate__head { margin-bottom: var(--space-3); }
+
+  /* ---- Issues and reproduction */
+  .st-issues { list-style: none; padding: 0; display: grid; gap: 0; border-top: var(--border-hairline) solid var(--color-line); }
+  .st-issue { margin: 0; padding: var(--space-5) 0; border-bottom: var(--border-hairline) solid var(--color-line-subtle); }
+  .st-issue + .st-issue { margin-top: 0; }
+  .st-issue__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font-weight: var(--weight-semibold); }
+  .st-issue__head a { color: var(--color-text-strong); }
+  .repro-files { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) { .repro-files { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; } }
+}
+</style>
+<script src="../../skills/html-style/assets/js/html-style.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-navigation.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-reading.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-data.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-feedback.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-code.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="../index.html"><span class="hs-brand__mark" aria-hidden="true">✦</span>html-style<span class="hs-brand__sub">design system</span></a>
+    <nav class="hs-nav" aria-label="示例">
+      <a href="../flagship/index.html">温度</a>
+      <a href="../essay/index.html">随笔</a>
+      <a href="../paper-notes/index.html">论文笔记</a>
+      <a href="../tutorial/index.html">教程</a>
+      <a href="../motion-lab/index.html">动效</a>
+      <a href="../interaction-lab/index.html">交互</a>
+    </nav>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="hs-main">
+<div class="hs-shell hs-shell--longform">
+  <nav class="hs-rail hs-rail--sticky" aria-label="本文目录" data-case="toc" data-box="目录栏">
+    <p class="hs-rail__title">目录</p>
+    <div class="hs-toc" data-hs="toc">
+      <ol>
+        <li><a href="#board-title">结果矩阵</a></li>
+        <li><a href="#method">测量方法</a></li>
+        <li><a href="#case-titles">超长标题</a>
+          <ol>
+            <li><a href="#t-cjk">为什么一行没有空格也没有标点的中文长标题仍然可以在任意两个汉字之间换行</a></li>
+            <li><a href="#t-en" lang="en">Pneumonoultramicroscopicsilicovolcanoconiosis and Other Words That Refuse to Fit</a></li>
+            <li><a href="#t-mixed">在 1440 px 视口下 17 px、1.78 倍行高、36 em 行长的混排标题</a></li>
+          </ol>
+        </li>
+        <li><a href="#case-mixed">中英混排</a></li>
+        <li><a href="#case-inline">不换行的行内组件</a></li>
+        <li><a href="#case-url">长 URL、长邮箱地址，以及它们在正文、表格单元格和表题里的表现</a></li>
+        <li><a href="#case-code">长代码行</a></li>
+        <li><a href="#case-words">不可断的长词</a></li>
+        <li><a href="#case-math">复杂公式</a></li>
+        <li><a href="#case-table">宽表格</a></li>
+        <li><a href="#case-charts">多图与高密度图表</a></li>
+        <li><a href="#case-degenerate">退化数据</a></li>
+        <li><a href="#case-combo">多组件混排</a></li>
+        <li><a href="#case-nesting">五层嵌套列表</a></li>
+        <li><a href="#case-toc">超长目录项与面包屑</a></li>
+        <li><a href="#case-empty">空状态</a></li>
+        <li><a href="#case-numbers">极端数字</a></li>
+        <li><a href="#case-rtl">从右到左的片段</a></li>
+        <li><a href="#case-print">打印</a></li>
+        <li><a href="#issues">回归防线</a></li>
+        <li><a href="#repro">复现与测量环境</a></li>
+      </ol>
+    </div>
+    <p class="hs-toc__meta">按 <kbd>/</kbd> 或 <kbd>⌘K</kbd> 查找案例、表格与公式</p>
+  </nav>
+
+  <article class="hs-article" data-hs-anchors>
+    <header class="hs-doc-head hs-lane-page st-head">
+      <nav class="hs-breadcrumb" aria-label="位置" id="bc-real">
+        <ol>
+          <li><a href="../index.html">全部示例</a></li>
+          <li><span aria-current="page">压力测试：超长标题、长 URL、宽表、公式、空状态与打印</span></li>
+        </ol>
+      </nav>
+      <p class="hs-kicker"><span>压力测试</span><span>设计系统的边界条件</span></p>
+      <h1 class="hs-title">把最难排的真实内容交给 <span class="hs-nowrap">html-style</span>，逐项记下它的表现</h1>
+      <p class="hs-dek">这一页故意喂给设计系统最难排的内容：没有断点的长词、两百多个字符的代码行、二十九列的宽表、两千四百个点的散点图、窄栏里的长公式。每个案例先说明压力在哪里，再给出内容本身、预期行为和浏览器里的实测结果。失败不绕开，照实记录。</p>
+      <dl class="hs-meta">
+        <div><dt>测量于</dt><dd>{{meta.date}}</dd></div>
+        <div><dt>浏览器</dt><dd>{{meta.browser}}</dd></div>
+        <div><dt>案例</dt><dd>{{n_cases}} 个</dd></div>
+        <div><dt>条件</dt><dd>五种屏幕宽度与主题，加打印模拟</dd></div>
+      </dl>
+    </header>
+
+    <details class="hs-toc hs-toc--inline hs-rail--inline-only" data-case="toc" data-box="行内目录">
+      <summary>目录</summary>
+      <ol>
+        <li><a href="#board-title">结果矩阵</a></li>
+        <li><a href="#method">测量方法</a></li>
+        <li><a href="#case-titles">超长标题</a></li>
+        <li><a href="#case-mixed">中英混排</a></li>
+        <li><a href="#case-inline">不换行的行内组件</a></li>
+        <li><a href="#case-url">长 URL、长邮箱地址，以及它们在正文、表格单元格和表题里的表现</a></li>
+        <li><a href="#case-code">长代码行</a></li>
+        <li><a href="#case-words">不可断的长词</a></li>
+        <li><a href="#case-math">复杂公式</a></li>
+        <li><a href="#case-table">宽表格</a></li>
+        <li><a href="#case-charts">多图与高密度图表</a></li>
+        <li><a href="#case-degenerate">退化数据</a></li>
+        <li><a href="#case-combo">多组件混排</a></li>
+        <li><a href="#case-nesting">五层嵌套列表</a></li>
+        <li><a href="#case-toc">超长目录项与面包屑</a></li>
+        <li><a href="#case-empty">空状态</a></li>
+        <li><a href="#case-numbers">极端数字</a></li>
+        <li><a href="#case-rtl">从右到左的片段</a></li>
+        <li><a href="#case-print">打印</a></li>
+        <li><a href="#issues">回归防线</a></li>
+        <li><a href="#repro">复现与测量环境</a></li>
+      </ol>
+    </details>
+
+    <div class="hs-kpis hs-lane-page" style="--hs-kpi-count: 5" role="group" aria-label="测量结果汇总"><!--@kpis--></div>
+
+    <figure class="hs-plate hs-plate--lit hs-lane-wide st-board" id="board" aria-labelledby="board-title">
+      <div class="hs-plate__head">
+        <p class="hs-plate__title" id="board-title">{{n_cases.zh}}个案例在六种条件下的判定</p>
+        <p class="hs-plate__hint">按类别筛选；点案例名跳到对应小节</p>
+      </div>
+      <div class="hs-cluster" data-hs="filter" data-target="#board-rows" data-case="empty" data-box="结果矩阵的筛选">
+        <button class="hs-chip" type="button" data-filter="text">文字排版</button>
+        <button class="hs-chip" type="button" data-filter="code">代码与公式</button>
+        <button class="hs-chip" type="button" data-filter="data">数据与图表</button>
+        <button class="hs-chip" type="button" data-filter="comp">组件与导航</button>
+        <button class="hs-chip" type="button" data-filter="print">打印</button>
+        <button class="hs-chip" type="button" data-filter="motion">动效</button>
+        <button class="hs-button hs-button--ghost hs-button--small" type="button" data-hs-filter-clear hidden>清除筛选</button>
+        <span class="hs-table-count" data-hs-filter-count></span>
+      </div>
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="board-cap" style="--hs-table-min: 46rem">
+        <table class="hs-table" id="board-table">
+          <caption id="board-cap"><span class="hs-label">表 1</span>每格是一次测量的判定；红色叉号旁的数字是页面横向溢出量。</caption>
+          <thead><tr><th scope="col">案例</th><th scope="col">1440 浅色</th><th scope="col">1280 浅色</th><th scope="col">768 浅色</th><th scope="col">390 浅色</th><th scope="col">390 深色</th><th scope="col">打印</th></tr></thead>
+          <tbody id="board-rows"><!--@scoreboard--></tbody>
+        </table>
+      </div>
+      <figcaption>判定规则：页面横向溢出、内容越出案例自己的框、内容被裁切或硬性检查失败，记为<span class="st-v" data-v="fail">未通过</span>；不溢出但测到排版或可用性问题，记为<span class="st-v" data-v="defect">缺陷</span>；其余为<span class="st-v" data-v="pass">通过</span>。全部数据由 measure.mjs 在 {{meta.browser}} 中测得（{{meta.date}}）。</figcaption>
+    </figure>
+
+    <h2 id="method">测量方法</h2>
+    <p>每个案例的内容都放在一个或几个“案例框”里，页面上用虚线标出。measure.mjs 用 Playwright 打开生成后的页面，在 1440、1280、768、390 px 的浅色主题和 390 px 的深色主题下各加载一次，再用 673 px 宽的打印模拟加载一次（A4 纸宽 210 mm 减去 print.css 两侧各 16 mm 的页边距，约合 673 个 CSS 像素），然后逐个案例框记录下面这些量。</p>
+    <dl class="hs-spec">
+      <div><dt>页面横向溢出</dt><dd>案例框里任何没有被滚动容器收住的元素或文字，越过视口右缘（或左缘）的像素数。必须为 0。</dd></div>
+      <div><dt>主框宽</dt><dd>第一个案例框的渲染宽度，用来核对它落在哪条通道里。</dd></div>
+      <div><dt>框内意外溢出</dt><dd>没有被滚动容器收住、却越过案例框内容边缘的像素数。设计上允许横滚的只有代码块、表格包裹层、块级公式等滚动容器。超过 2 px 记为未通过；0.5–2 px 的轻微越界记为缺陷，它视觉上几乎不可见，但确实越过了边界。</dd></div>
+      <div><dt>预期内横滚</dt><dd>案例框里横向可滚动的容器及其可滚动量。它们必须能用键盘聚焦，否则记为缺陷；打印时它们无法滚动，记为未通过。</dd></div>
+      <div><dt>检查项</dt><dd>每个案例自己的硬性或软性检查，例如“两行表头吸顶后都可见”“小数点上下对齐”。硬性检查失败记为未通过，软性检查失败记为缺陷。</dd></div>
+      <div><dt>控制台</dt><dd>整页的错误、警告与 pageerror 单独统计（见本页顶部汇总），无法归到某一个案例。</dd></div>
+    </dl>
+    <p>测量时使用 <code>reducedMotion: 'reduce'</code>，避免过渡动画干扰几何读数。所有像素值保留一位小数，表中四舍五入到整数。</p>
+
+    <!-- =============================================================== titles -->
+    <h2 id="case-titles">超长标题</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>标题字号大、行数多，<code>text-wrap: balance</code> 要在很长的文本上求平衡。第一个标题是 60 多个汉字、没有空格和标点；第二个是展示字号的英文标题，开头是一个 {{words.en.len}} 个字母的单词；第三个混排中文、数字、单位和负号。</dd></div>
+      <div><dt>预期</dt><dd>中文在任意两个汉字之间换行；英文长词由标题上的 <code>overflow-wrap: break-word</code> 在行尾硬断，不越界；数字与单位之间是不换行空格，不被拆开。</dd></div>
+    </dl>
+    <p class="st-label">样本：三个 h3 标题</p>
+    <div class="st-specimen" data-case="titles" data-box="三个标题">
+      <h3 class="hs-title" id="t-cjk">为什么一行没有空格也没有标点的中文长标题仍然可以在任意两个汉字之间换行而一个由拉丁字母组成的长单词却只能整体移到下一行或者被强行截断</h3>
+      <h3 class="hs-title hs-title--display" id="t-en" lang="en"><span class="st-longword">{{words.en}}</span> and Other Words That Refuse to Fit</h3>
+      <h3 class="hs-title" id="t-mixed">在 <span class="st-nu">1440&nbsp;px</span> 视口下，正文是 <span class="st-nu">17&nbsp;px</span>、<span class="st-nu">1.78</span> 倍行高、<span class="st-nu">36&nbsp;em</span> 行长，标题字距 <span class="st-nu">−0.022&nbsp;em</span></h3>
+    </div>
+    <!--@result:titles-->
+
+    <!-- =============================================================== mixed -->
+    <h2 id="case-mixed">中英混排</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>中文与拉丁字母、数字、单位、行内代码、缩写交替；全角与半角标点相邻；中文引号与英文弯引号同段出现。</dd></div>
+      <div><dt>预期</dt><dd><code>body</code> 上的 <code>text-autospace: normal</code> 在中西文交界自动加约 1/8 em 的间距，手打空格时不重复加；中文标点用中文字形，破折号与省略号各占两个汉字宽。</dd></div>
+    </dl>
+    <p class="st-label">样本：同一句话不加空格与手动加空格两种写法，以及标点、引号与缩写</p>
+    <div class="st-specimen" data-case="mixed" data-box="四个段落">
+      <p>html-style的正文字号在1440px宽的视口下是17px（由<code>--text-base</code>的clamp()上限决定），行高1.78，所以一行约30.26px；中文行长取40em，也就是一行40个汉字。</p>
+      <p>html-style 的正文字号在 1440 px 宽的视口下是 17 px（由 <code>--text-base</code> 的 clamp() 上限决定），行高 1.78，所以一行约 30.26 px；中文行长取 40 em，也就是一行 40 个汉字。</p>
+      <p>中文引号“这样写”，单引号‘这样写’，书名号《CSS Text Module Level 3》，破折号——两个 U+2014，省略号……两个 U+2026，间隔号用于译名，如“阿兰·图灵”。英文句子里是 <span lang="en">“It’s a ‘quoted’ phrase — isn’t it?”</span> 全角括号（中文）紧挨半角括号 (English) 时，间距由字体决定。</p>
+      <p><abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2 AA 要求正文对比度至少 4.5:1；<abbr title="Unicode Standard Annex">UAX</abbr> #14 规定默认换行规则；温度写作 −40&nbsp;°C（真减号 U+2212 加不换行空格），分辨率写作 1&#8239;024&nbsp;×&nbsp;768&nbsp;px。</p>
+    </div>
+    <!--@result:mixed-->
+
+    <!-- =============================================================== inline -->
+    <h2 id="case-inline">不换行的行内组件</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>主张标签 <code>.hs-claim</code>、句内图例 <code>.hs-key</code>、徽标 <code>.hs-badge</code> 在长文本下容易撑宽段落；这里放入超过一行的长标签，检验它们在窄屏上能否正常折行而不越出正文栏。</dd></div>
+      <div><dt>预期</dt><dd>标签在窄屏上换行，至少不越出正文栏。</dd></div>
+    </dl>
+    <p class="st-label">样本：一段带三个长标签的正文</p>
+    <div class="st-specimen" data-case="inline" data-box="正文段落">
+      <p>这一页的数字都标注为<span class="hs-claim" data-claim="measured">实测：在 Chromium {{meta.chromium}} 中以四个宽度、浅色与深色两种主题测得</span>；表格里横滚才能读完的列，用<span class="hs-key" data-series="3">在 390 px 宽的手机上需要横向滚动才能读完的单元格</span>标出；结论处的状态写成<span class="hs-badge" data-tone="danger">未通过：页面横向溢出，内容越过视口右缘，读者需要横向滚动</span>。规范引用照常写作<a class="hs-cite" href="#ref-css-text">1</a>。</p>
+    </div>
+    <!--@result:inline-->
+
+    <!-- =============================================================== url -->
+    <h2 id="case-url">长 URL 与长邮箱</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>没有空格的 URL 和邮箱地址出现在正文、表格单元格与表题里；同一个地址分别写成链接和纯文本。</dd></div>
+      <div><dt>预期</dt><dd>正文里在行尾换行；表格单元格里换行而不把整张表撑宽；表题不越出容器。</dd></div>
+    </dl>
+    <p class="st-label">样本：正文段落（两个真实地址、一个虚构的 example.com 地址和一个虚构邮箱）</p>
+    <div class="st-specimen" data-case="url" data-box="正文段落">
+      <p>CSS Text 第 3 级规范的编辑草案中，关于换行溢出的一节在 <a href="https://drafts.csswg.org/css-text-3/#overflow-wrap-property">https://drafts.csswg.org/css-text-3/#overflow-wrap-property</a>；它在 2026 年 8 月 14 日作为候选推荐草案发布的版本是 <a href="https://www.w3.org/TR/2026/CRD-css-text-3-20260814/">https://www.w3.org/TR/2026/CRD-css-text-3-20260814/</a>。下面的地址是虚构样本，域名 example.com 由 RFC 2606 保留给文档使用<a class="hs-cite" href="#ref-rfc2606">3</a>：https://example.com/archive/2026/11/23/a-deliberately-long-path-segment-without-any-break-opportunity?utm_source=html-style&amp;utm_medium=stress-test#a-fragment-identifier-that-is-also-quite-long（纯文本，不是链接）。虚构邮箱：<a href="mailto:someone.with.a.really.long.local.part.for.testing@example.org">someone.with.a.really.long.local.part.for.testing@example.org</a>。</p>
+    </div>
+    <p class="st-label">样本：同一组地址写成链接（左）与纯文本（右）的两张表</p>
+    <div class="hs-split">
+      <div class="hs-table-wrap st-specimen" role="region" tabindex="0" aria-labelledby="url-cap-link" id="url-wrap-link" data-case="url" data-box="链接表">
+        <table class="hs-table">
+          <caption id="url-cap-link">地址写成链接</caption>
+          <thead><tr><th scope="col">资源</th><th scope="col">地址</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CSS Text 3 编辑草案</th><td><a href="https://drafts.csswg.org/css-text-3/#overflow-wrap-property">https://drafts.csswg.org/css-text-3/#overflow-wrap-property</a></td></tr>
+            <tr><th scope="row">UAX #14</th><td><a href="https://www.unicode.org/reports/tr14/">https://www.unicode.org/reports/tr14/</a></td></tr>
+            <tr><th scope="row">样本</th><td><a href="https://example.com/archive/2026/11/23/a-deliberately-long-path-segment-without-any-break-opportunity">https://example.com/archive/2026/11/23/a-deliberately-long-path-segment-without-any-break-opportunity</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hs-table-wrap st-specimen" role="region" tabindex="0" aria-labelledby="url-cap-plain" id="url-wrap-plain" data-case="url" data-box="纯文本表">
+        <table class="hs-table">
+          <caption id="url-cap-plain">地址写成纯文本；表题里也有一个：https://example.com/a-caption-url-that-has-no-spaces-and-no-hyphenation-points-at-all（样本）</caption>
+          <thead><tr><th scope="col">资源</th><th scope="col">地址</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CSS Text 3 编辑草案</th><td>https://drafts.csswg.org/css-text-3/#overflow-wrap-property</td></tr>
+            <tr><th scope="row">UAX #14</th><td>https://www.unicode.org/reports/tr14/</td></tr>
+            <tr><th scope="row">样本</th><td>https://example.com/archive/2026/11/23/a-deliberately-long-path-segment-without-any-break-opportunity</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!--@result:url-->
+
+    <!-- =============================================================== code -->
+    <h2 id="case-code">长代码行</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>tokens.css 第 {{ease.line}} 行的弹簧缓动有 {{ease.len}} 个字符；一条把测量与构建串起来的长命令；正文里的长标识符和 64 位十六进制摘要。</dd></div>
+      <div><dt>预期</dt><dd><code>pre</code> 在自己的框里横向滚动，页面不滚动；溢出的代码块可用键盘聚焦（hs-code.js 自动加 <code>tabindex</code> 与 <code>role="region"</code>）；加 <code>data-wrap</code> 时折行；行内代码可在任意处换行。</dd></div>
+    </dl>
+    <p class="st-label">样本：tokens.css 原文（build.py 每次构建时从文件读取）、同一段折行版本、终端命令与行内代码</p>
+    <div class="st-specimen hs-lane-wide" data-case="code" data-box="代码区">
+      <figure class="hs-code" data-lines data-start="{{ease.start}}" id="code-long">
+        <figcaption class="hs-code__head"><span class="hs-code__file">skills/html-style/assets/css/tokens.css</span><span class="hs-code__lang">CSS</span><span class="hs-code__actions"><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制</span></button></span></figcaption>
+        <pre><code class="language-css">{{code.ease}}</code></pre>
+      </figure>
+      <figure class="hs-code" data-lines data-wrap data-start="{{ease.start}}" id="code-wrap">
+        <figcaption class="hs-code__head"><span class="hs-code__file">skills/html-style/assets/css/tokens.css</span><span class="hs-code__lang">CSS，data-wrap 折行</span></figcaption>
+        <pre><code class="language-css">{{code.ease}}</code></pre>
+      </figure>
+      <figure class="hs-terminal" id="code-term" aria-label="测量与构建命令">
+        <figcaption class="hs-terminal__head"><span class="hs-terminal__title">在仓库根目录运行</span><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制命令</span></button></figcaption>
+        <pre><code><span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/stress/build.py &amp;&amp; node examples/stress/measure.mjs &amp;&amp; python3 examples/stress/build.py &amp;&amp; node examples/stress/measure.mjs &amp;&amp; python3 examples/stress/build.py</span></code></pre>
+      </figure>
+      <p id="code-inline">长标识符：<code>--scheme-l-on-secondary-container</code>、<code>HtmlStyle.motion.ambientAllowed()</code>、<code>[data-hs-theme-toggle]:not([data-value]) [data-show="auto"]</code>；tokens.css 的 SHA-256 摘要 <code class="st-sha">{{sha.tokens}}</code>。</p>
+    </div>
+    <!--@result:code-->
+
+    <!-- =============================================================== words -->
+    <h2 id="case-words">不可断的长词</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>一个 {{words.en.len}} 个字母的英文单词、一个 {{words.de.len}} 个字母的德语复合词、带连字符和括号的 IUPAC 化学名、扩展 B 区汉字、带零宽连接符（ZWJ）和肤色修饰符的 emoji 序列、一个 {{pow2_256.len}} 位整数。同样的内容也放进 ≥ 1200 px 时只有 216 px（13.5 rem）宽的边栏。</dd></div>
+      <div><dt>预期</dt><dd>英文、德文与数字在行尾硬断；化学名优先在连字符处换行；一个 emoji 序列（字素簇）不会被拆到两行；都不越出容器。</dd></div>
+    </dl>
+    <p class="st-label">样本：正文与边栏</p>
+    <div class="hs-annotated st-specimen" data-case="words" data-box="正文与边栏">
+      <div>
+        <p>英文：<span class="st-w" data-w="英文" lang="en">{{words.en}}</span>，{{words.en.len}} 个字母。</p>
+        <p>德文：<span class="st-w" data-w="德文" lang="de">{{words.de}}</span>，{{words.de.len}} 个字母，曾是德国一部州法的名称。</p>
+        <p>IUPAC 名称：咖啡因 <span class="st-w" data-w="咖啡因" lang="en">{{words.caffeine}}</span>；开链 D-葡萄糖 <span class="st-w" data-w="葡萄糖" lang="en">{{words.glucose}}</span>；布洛芬 <span class="st-w" data-w="布洛芬" lang="en">{{words.ibuprofen}}</span>。</p>
+        <p>扩展 B 区汉字：<span class="st-w" data-w="扩展B">{{ext_b}}</span>（U+20BB7、U+29E3D、U+2A6A5）。emoji 序列：<span class="st-w st-emoji" data-w="emoji">{{emoji}}</span>。</p>
+        <p>2²⁵⁶ 的十进制展开，{{pow2_256.len}} 位：<span class="st-w" data-w="2²⁵⁶">{{pow2_256}}</span>。</p>
+      </div>
+      <aside class="hs-sidenote" id="words-side">同样的词放进边栏：<span class="st-w" data-w="边栏英文" lang="en">{{words.en}}</span>；<span class="st-w" data-w="边栏德文" lang="de">{{words.de}}</span>；<span class="st-w" data-w="边栏数字">{{pow2_256}}</span>。</aside>
+    </div>
+    <p class="st-label">样本：四个 emoji 序列的组成（码位由 build.py 用 Python 列出）</p>
+    <div class="hs-table-wrap st-specimen" role="region" tabindex="0" aria-labelledby="emoji-cap" data-case="words" data-box="emoji 表">
+      <table class="hs-table">
+        <caption id="emoji-cap">一个“字素簇”可以由多个码位组成；JavaScript 的 <code>length</code> 数的是 UTF-16 码元</caption>
+        <thead><tr><th scope="col">名称</th><th scope="col">显示</th><th scope="col">码位</th><th scope="col" class="hs-num">码位数</th><th scope="col" class="hs-num">UTF-16 码元</th><th scope="col" class="hs-num">UTF-8 字节</th></tr></thead>
+        <tbody><!--@emoji-rows--></tbody>
+      </table>
+    </div>
+    <!--@result:words-->
+
+    <!-- =============================================================== math -->
+    <h2 id="case-math">复杂公式</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>带省略号的矩阵与连乘、分段函数、带上下限的积分与求和、用 <code>mtable</code> 写的多行推导、九次二项式展开，以及边栏里的长行内公式。</dd></div>
+      <div><dt>预期</dt><dd>块级公式在自身框内横滚；多行推导按等号对齐；行内公式不越出所在栏。</dd></div>
+    </dl>
+    <p class="st-label">样本：五个块级公式、一个对齐推导与一个系统自带的推导组件</p>
+    <div class="st-specimen" data-case="math" data-box="块级公式">
+      <div class="hs-equation" id="m-vdm">
+        <math display="block"><mi>det</mi><mo>&#x2061;</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd><mtd><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></mtd><mtd><mo>⋯</mo></mtd><mtd><msubsup><mi>x</mi><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mn>2</mn></msub></mtd><mtd><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mtd><mtd><mo>⋯</mo></mtd><mtd><msubsup><mi>x</mi><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋮</mo></mtd><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mi>n</mi></msub></mtd><mtd><msubsup><mi>x</mi><mi>n</mi><mn>2</mn></msubsup></mtd><mtd><mo>⋯</mo></mtd><mtd><msubsup><mi>x</mi><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><munder><mo>∏</mo><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>n</mi></mrow></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></math>
+        <span class="hs-equation__num">（范德蒙德行列式）</span>
+      </div>
+      <div class="hs-equation" id="m-cases">
+        <math display="block"><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><mi>n</mi><mo>/</mo><mn>2</mn><mo>,</mo></mtd><mtd><mi>n</mi><mo>≡</mo><mn>0</mn><mspace width="0.4em"></mspace><mo stretchy="false">(</mo><mi>mod</mi><mspace width="0.25em"></mspace><mn>2</mn><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo></mtd><mtd><mi>n</mi><mo>≡</mo><mn>1</mn><mspace width="0.4em"></mspace><mo stretchy="false">(</mo><mi>mod</mi><mspace width="0.25em"></mspace><mn>2</mn><mo stretchy="false">)</mo></mtd></mtr></mtable></mrow></math>
+        <span class="hs-equation__num">（考拉兹映射）</span>
+      </div>
+      <div class="hs-equation" id="m-gauss">
+        <math display="block"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt><mspace width="2em"></mspace><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>∞</mi></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></math>
+        <span class="hs-equation__num">（高斯积分；巴塞尔问题）</span>
+      </div>
+      <div class="hs-equation" id="m-binom">
+        <!--@binomial-9-block-->
+        <span class="hs-equation__num">（二项式展开）</span>
+      </div>
+      <math display="block" id="m-align"><mtable columnalign="right left"><mtr><mtd><msup><mi>I</mi><mn>2</mn></msup></mtd><mtd><mo>=</mo><mrow><mo>(</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>y</mi><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><msub><mo>∬</mo><msup><mi>ℝ</mi><mn>2</mn></msup></msub><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>y</mi></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>θ</mi></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><msubsup><mrow><mo>[</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo>]</mo></mrow><mn>0</mn><mi>∞</mi></msubsup></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mi>π</mi></mtd></mtr></mtable></math>
+      <ol class="hs-derivation" id="m-deriv" aria-label="推导：高斯积分">
+        <li><div class="hs-derivation__expr"><math display="block"><mi>I</mi><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mo>&gt;</mo><mn>0</mn></math></div><p class="hs-derivation__why">被积函数处处为正</p></li>
+        <li><div class="hs-derivation__expr"><math display="block"><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><msub><mo>∬</mo><msup><mi>ℝ</mi><mn>2</mn></msup></msub><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>y</mi></math></div><p class="hs-derivation__why">两个相同的积分相乘，按富比尼定理合成二重积分</p></li>
+        <li><div class="hs-derivation__expr"><math display="block"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>θ</mi></math></div><p class="hs-derivation__why">换成极坐标，<math><mi>d</mi><mi>x</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>θ</mi></math></p></li>
+        <li><div class="hs-derivation__expr"><math display="block"><mo>=</mo><mi>π</mi><mo>,</mo><mspace width="1em"></mspace><mi>I</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></math></div><p class="hs-derivation__why">内层积分等于 1/2，外层乘 2π；<var>I</var> 为正，取正平方根</p></li>
+      </ol>
+    </div>
+    <p class="st-label">样本：正文与边栏里的长行内公式，<math><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mn>6</mn></msup></math> 的展开（系数由 build.py 用 <code>math.comb</code> 生成）</p>
+    <div class="hs-annotated st-specimen" data-case="math" data-box="正文与边栏">
+      <div><p id="m-inline-text">在正文栏里：<!--@binomial-6-->。</p></div>
+      <aside class="hs-sidenote" id="m-inline-side">在边栏里：<!--@binomial-6-->。</aside>
+    </div>
+    <!--@result:math-->
+
+    <!-- =============================================================== table -->
+    <h2 id="case-table">宽表格</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>{{n_cols}} 列、两行表头（主题分组加表面名）、{{n_text}} 行；表头吸顶，数值右对齐；同一张表还接了筛选框。数据是 build.py 从 tokens.css 解析出每个令牌在浅色与深色下的实际颜色（展开 <code>light-dark()</code>、<code>var()</code> 与 <code>color-mix(in oklab, …)</code>），再按 WCAG 2.x 公式算出的对比度，共 {{stats.pairs}} 对。</dd></div>
+      <div><dt>预期</dt><dd>表在自己的容器里横滚与纵滚，两行表头都保持可见；数值列右缘对齐；筛选无结果时提示出现在可见区内。</dd></div>
+    </dl>
+    <p class="st-label">样本：表 2 与它的筛选框</p>
+    <div class="hs-lane-wide" data-hs-table-scope>
+      <div class="hs-table-tools">
+        <label class="hs-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span class="hs-visually-hidden">按令牌名筛选表 2</span>
+          <input type="search" id="ct-filter" placeholder="按令牌名筛选，例如 muted" data-hs-table-filter>
+        </label>
+        <span class="hs-table-count" data-hs-table-count aria-hidden="true"></span>
+      </div>
+      <div class="hs-table-wrap st-specimen" id="ct-wrap" data-hs="table" data-max role="region" tabindex="0" aria-labelledby="ct-cap" style="--hs-table-max: 26rem" data-case="table" data-box="表 2 的滚动容器">
+        <table class="hs-table hs-table--dense hs-table--freeze" id="ct">
+          <caption id="ct-cap"><span class="hs-label">表 2</span>每个文字或标记令牌在每个表面上的对比度（build.py 计算）。† 低于 4.5:1（正文 AA），‡ 低于 3:1（图形 AA）；装饰色 text-faint 不参与判定。正文类配对 {{stats.text_pairs}} 对，其中 {{stats.text_below}} 对低于 4.5:1；标记类 {{stats.mark_pairs}} 对，其中 {{stats.mark_below}} 对低于 3:1。</caption>
+          <!--@contrast-table-->
+        </table>
+      </div>
+    </div>
+    <p>低于阈值的配对大多是“某个主题的文字色放在另一种语义的浅底上”，例如 on-accent-container 只为 accent-container 设计，表里把它与所有表面都配了一遍。这正是压力测试要的：把所有组合摊开，而不只看设计时想到的那几对。</p>
+    <!--@result:table-->
+
+    <!-- =============================================================== charts -->
+    <h2 id="case-charts">多图与高密度图表</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>一张图里 12 个 SVG 小面板；2 400 个点的散点图；上下两组 {{n_text}} 行 × 14 列（浅色与深色各一组）、每格带数字的热图。全部是构建时生成的静态 SVG，文字由 <code>HtmlStyle.fitText</code> 保持设计字号。</dd></div>
+      <div><dt>预期</dt><dd>小面板随宽度换列；SVG 文字保持设计字号；热图在窄屏上仍然可读，或给出替代。</dd></div>
+    </dl>
+    <figure class="hs-figure hs-figure--wide st-specimen" id="fig-multiples" data-case="charts" data-box="图 1 小面板">
+      <div class="hs-panels" style="--hs-panel-min: 8rem"><!--@multiples--></div>
+      <figcaption><span class="hs-label">图 1</span>逻辑斯谛映射 x(n+1) = r·x(n)·(1 − x(n)) 从 x(0) = 0.2 起的前 60 步，每格一个 r。比较曲线是收敛、在几个值之间跳动，还是始终不重复；虚线是不动点 1 − 1/r。<span class="hs-source">数据：build.py 迭代计算；吸引子在预热 20 000 步后检测，列在下表。</span></figcaption>
+      <details class="hs-chart__data">
+        <summary>查看每格的最后四步与吸引子</summary>
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-label="图 1 的数据">
+          <table class="hs-table hs-table--dense">
+            <caption>第 57–60 步的值；“周期 p”表示预热后序列以 p 为周期重复（误差小于 10⁻⁹）</caption>
+            <thead><tr><th scope="col">r</th><th scope="col" class="hs-num">不动点 1 − 1/r</th><th scope="col" class="hs-num">第 57 步</th><th scope="col" class="hs-num">第 58 步</th><th scope="col" class="hs-num">第 59 步</th><th scope="col" class="hs-num">第 60 步</th><th scope="col">吸引子</th></tr></thead>
+            <tbody><!--@multiples-rows--></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+    <figure class="hs-figure hs-figure--wide st-specimen" id="fig-scatter" data-case="charts" data-box="图 2 散点">
+      <div class="hs-chart__canvas"><!--@scatter--></div>
+      <figcaption><span class="hs-label">图 2</span>2 400 个合成测试点。比较两团点的走向：A 组沿对角线拉长（相关系数 {{scatter.rA}}），B 组接近圆形；合在一起的相关系数是 {{scatter.rAll}}，主要来自两团位置的差异。<span class="hs-source">合成测试数据，不代表任何测量：Python 梅森旋转随机数（种子 {{scatter.seed}}）加 Box–Muller 变换生成，越出 [0, 1] 而被截到边界的点 {{scatter.clipped}} 个。</span></figcaption>
+      <details class="hs-chart__data">
+        <summary>查看汇总统计与抽样数据</summary>
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-label="图 2 的汇总统计">
+          <table class="hs-table hs-table--dense">
+            <caption>两组与全体的均值、标准差和皮尔逊相关系数</caption>
+            <thead><tr><th scope="col">组</th><th scope="col" class="hs-num">点数</th><th scope="col" class="hs-num">x 均值</th><th scope="col" class="hs-num">y 均值</th><th scope="col" class="hs-num">x 标准差</th><th scope="col" class="hs-num">y 标准差</th><th scope="col" class="hs-num">相关系数</th></tr></thead>
+            <tbody><!--@scatter-rows--></tbody>
+          </table>
+        </div>
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-label="图 2 的抽样数据" data-max style="--hs-table-max: 18rem">
+          <table class="hs-table hs-table--dense">
+            <caption>每 40 个点取 1 个，共 60 个</caption>
+            <thead><tr><th scope="col">序号</th><th scope="col" class="hs-num">x</th><th scope="col" class="hs-num">y</th><th scope="col">组</th></tr></thead>
+            <tbody><!--@scatter-sample--></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+    <figure class="hs-figure hs-figure--wide st-specimen" id="fig-heatmap" data-case="charts" data-box="图 3 热图">
+      <div class="hs-chart__canvas hs-chart__canvas--scroll" style="--hs-chart-min: 39.5rem"><!--@heatmap--></div>
+      <!--@heatmap-legend-->
+      <figcaption><span class="hs-label">图 3</span>表 2 的同一组数，画成热图（上半浅色、下半深色）。比较五个类别色在上下两半的对比度：{{marks.sentence}}。图形标记的门槛是 3:1。列号对应的表面见下方列表，数值见表 2。<span class="hs-source">数据：build.py 解析 tokens.css 计算。</span></figcaption>
+      <ol class="st-hm-key" aria-label="列号对应的表面">
+        <li>canvas</li><li>surface</li><li>surface-raised</li><li>surface-tint</li><li>surface-well</li><li>surface-band</li><li>accent-container</li><li>accent-quiet</li><li>rose-container</li><li>accent-surface</li><li>info-surface</li><li>success-surface</li><li>warning-surface</li><li>danger-surface</li>
+      </ol>
+    </figure>
+    <!--@result:charts-->
+
+    <!-- =============================================================== degenerate -->
+    <h2 id="case-degenerate">退化数据</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>交给共享图表 <code>HtmlStyle.chart</code> 的 {{degen.n}} 组退化数据：常数序列、全零、单点、空数据、中间有空值、正负无穷、零高的堆叠、跨 27 个数量级的值、在 10⁶ 附近只差 10⁻¹⁰ 的两点、同值的显式定义域、带空值与无穷的热图。数据写在下方的 JSON 里，图由浏览器在加载时画出。</dd></div>
+      <div><dt>预期</dt><dd>每张图都画得出来：SVG 属性里没有 <code>NaN</code> 或 <code>Infinity</code>，控制台没有错误，页面不卡死；空值断开折线而不是连过去，在数据表里显示“—”；只有一个取值时坐标轴以该值为中心展开。</dd></div>
+    </dl>
+    <figure class="hs-figure hs-figure--wide st-specimen" id="fig-degen" data-case="degenerate" data-box="退化数据小图">
+      <div class="hs-panels st-degen" style="--hs-panel-min: 13rem"><!--@degen-panels--></div>
+      <figcaption><span class="hs-label">图 4</span>同一个图表函数面对退化输入。每格的标题写明输入；没有 JavaScript 时这里只有标题与说明，数据见 JSON。<span class="hs-source">数据：build.py 生成的规格（<code>#degen-specs</code>）；图形与检查：浏览器实时绘制，measure.mjs 逐格核对。</span></figcaption>
+    </figure>
+    <!--@result:degenerate-->
+
+    <!-- =============================================================== combo -->
+    <h2 id="case-combo">多组件混排</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>组件互相嵌套：提示框里的有序列表里有公式和代码块；带侧注的图；嵌套引文；纸面板里的标签页；定理里的定义；一条很长的脚注<a class="hs-noteref" href="#fn-1" id="fnref-1">1</a>。</dd></div>
+      <div><dt>预期</dt><dd>每层容器只管自己的宽度，代码块在提示框内横滚；侧注 ≥ 1200 px 时进边栏，以下紧随图内联；标签页可用方向键切换；脚注预览完整位于视口内。</dd></div>
+    </dl>
+    <aside class="hs-callout st-specimen" data-kind="info" id="cb-callout" data-case="combo" data-box="提示框">
+      <p class="hs-callout__title"><span class="hs-callout__kind">方法</span>表 2 的对比度怎样算出来</p>
+      <ol>
+        <li>把 8 位通道值 <var>c</var> 除以 255 得到 <math><msup><mi>c</mi><mo>′</mo></msup></math>，再线性化：<math display="block"><mi>C</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><msup><mi>c</mi><mo>′</mo></msup><mo>/</mo><mn>12.92</mn><mo>,</mo></mtd><mtd><msup><mi>c</mi><mo>′</mo></msup><mo>≤</mo><mn>0.04045</mn></mtd></mtr><mtr><mtd><msup><mrow><mo>(</mo><mfrac><mrow><msup><mi>c</mi><mo>′</mo></msup><mo>+</mo><mn>0.055</mn></mrow><mn>1.055</mn></mfrac><mo>)</mo></mrow><mn>2.4</mn></msup><mo>,</mo></mtd><mtd><msup><mi>c</mi><mo>′</mo></msup><mo>&gt;</mo><mn>0.04045</mn></mtd></mtr></mtable></mrow></math>早期文本把阈值写作 0.03928；对 8 位颜色两者结果相同，因为没有任何 <math><mi>c</mi><mo>/</mo><mn>255</mn></math> 落在两个阈值之间（10/255 ≈ 0.0392，11/255 ≈ 0.0431）。</li>
+        <li>相对亮度 <math><mi>L</mi><mo>=</mo><mn>0.2126</mn><mi>R</mi><mo>+</mo><mn>0.7152</mn><mi>G</mi><mo>+</mo><mn>0.0722</mn><mi>B</mi></math>。</li>
+        <li>对比度 <math><mo stretchy="false">(</mo><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><mn>0.05</mn><mo stretchy="false">)</mo><mo>/</mo><mo stretchy="false">(</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><mn>0.05</mn><mo stretchy="false">)</mo></math>，<math><msub><mi>L</mi><mn>1</mn></msub></math> 取较亮的一方。build.py 中的实现（第 {{py_lum.line}} 行起）：
+          <figure class="hs-code" id="cb-code">
+            <figcaption class="hs-code__head"><span class="hs-code__file">examples/stress/build.py</span><span class="hs-code__lang">Python 3</span></figcaption>
+            <pre><code class="language-python">{{code.py_lum}}</code></pre>
+          </figure>
+        </li>
+      </ol>
+    </aside>
+
+    <div class="hs-annotated st-specimen" id="cb-fig" data-case="combo" data-box="带侧注的图">
+      <figure class="hs-figure st-cobweb">
+        <!--@cobweb-->
+        <figcaption><span class="hs-label">图 5</span>r = 3.83 的蛛网图：竖线走到抛物线，横线回到对角线。比较迭代路径，它在三个点之间循环。<span class="hs-source">数据：build.py 迭代计算。</span></figcaption>
+      </figure>
+      <aside class="hs-sidenote">图 1 里 r = 3.83 那一格同样是周期 3。Li 与 Yorke 1975 年的论文标题就是“Period Three Implies Chaos”<a class="hs-cite" href="#ref-liyorke">5</a>：区间到自身的连续映射只要有周期 3 的点，就有任意周期的点。</aside>
+    </div>
+
+    <blockquote class="st-specimen" id="cb-quote" cite="https://drafts.csswg.org/css-text-3/#characters" data-case="combo" data-box="嵌套引文" lang="en">
+      <p>The basic unit of typesetting is the character. However, because writing systems are not always as simple as the basic English alphabet, what a character actually is depends on the context in which the term is used. For example, in Hangul (the Korean writing system), each square representation of a syllable (e.g. <span lang="ko">한</span>=Han) can be considered a character.</p>
+      <blockquote>
+        <p>Unicode Standard Annex #29: Text Segmentation defines a unit called the grapheme cluster which approximates the typographic character unit. A UA must use the extended grapheme cluster (not legacy grapheme cluster), as defined in UAX29, as the basis for its typographic character unit.</p>
+      </blockquote>
+    </blockquote>
+    <p class="hs-small hs-muted">两段都摘自 CSS Text Module Level 3 编辑草案（2026-08-14）§1.4<a class="hs-cite" href="#ref-css-text">1</a>，内层是外层所在小节的另一段，作为引文中的引文排版。它们解释了“不可断的长词”里的 emoji 序列为什么不会被拆到两行。</p>
+
+    <section class="hs-plate st-plate-tabs st-specimen" id="cb-tabs-plate" aria-labelledby="cb-tabs-title" data-case="combo" data-box="纸面板与标签页">
+      <div class="hs-plate__head"><p class="hs-plate__title" id="cb-tabs-title">同一个相对亮度函数的两种实现</p><p class="hs-plate__hint">两段代码都在构建时从随页脚本中读取</p></div>
+      <div class="hs-tabs" data-hs="tabs" id="cb-tabs">
+        <div role="tablist" aria-label="实现语言">
+          <button type="button" role="tab" id="tab-py" aria-controls="panel-py" aria-selected="true">Python（build.py）</button>
+          <button type="button" role="tab" id="tab-js" aria-controls="panel-js" aria-selected="false">JavaScript（measure.mjs）</button>
+          <button type="button" role="tab" id="tab-math" aria-controls="panel-math" aria-selected="false">公式</button>
+        </div>
+        <div role="tabpanel" id="panel-py" aria-labelledby="tab-py" tabindex="0">
+          <figure class="hs-code"><figcaption class="hs-code__head"><span class="hs-code__file">examples/stress/build.py</span><span class="hs-code__lang">第 {{py_lum.line}} 行起</span></figcaption><pre><code class="language-python">{{code.py_lum}}</code></pre></figure>
+        </div>
+        <div role="tabpanel" id="panel-js" aria-labelledby="tab-js" tabindex="0">
+          <figure class="hs-code"><figcaption class="hs-code__head"><span class="hs-code__file">examples/stress/measure.mjs</span><span class="hs-code__lang">第 {{js_lum.line}} 行起</span></figcaption><pre><code class="language-js">{{code.js_lum}}</code></pre></figure>
+        </div>
+        <div role="tabpanel" id="panel-math" aria-labelledby="tab-math" tabindex="0">
+          <p>两段代码计算的都是 <math><mi>L</mi><mo>=</mo><mn>0.2126</mn><mi>R</mi><mo>+</mo><mn>0.7152</mn><mi>G</mi><mo>+</mo><mn>0.0722</mn><mi>B</mi></math>，其中 R、G、B 是线性化后的通道值。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hs-block st-specimen" data-kind="theorem" id="cb-thm" data-case="combo" data-box="定理与定义">
+      <p class="hs-block__head"><span class="hs-block__kind">定理</span><span class="hs-block__name">柯西–施瓦茨不等式</span></p>
+      <div class="hs-block__body">
+        <p>设 <var>V</var> 是内积空间。对任意 <math><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><mi>V</mi></math>，有 <math><mo>|</mo><mo stretchy="false">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>|</mo><mo>≤</mo><mo>‖</mo><mi>u</mi><mo>‖</mo><mspace width="0.17em"></mspace><mo>‖</mo><mi>v</mi><mo>‖</mo></math>，当且仅当 <var>u</var> 与 <var>v</var> 线性相关时取等号。</p>
+        <div class="hs-block" data-kind="definition" id="cb-def">
+          <p class="hs-block__head"><span class="hs-block__kind">定义</span><span class="hs-block__name">内积空间</span></p>
+          <div class="hs-block__body">
+            <p>实数或复数域上的向量空间 <var>V</var>，配有映射 <math><mo stretchy="false">⟨</mo><mo>·</mo><mo>,</mo><mo>·</mo><mo stretchy="false">⟩</mo><mo>:</mo><mi>V</mi><mo>×</mo><mi>V</mi><mo>→</mo><mi>𝔽</mi></math>，满足：对第一个参数线性；<math><mo stretchy="false">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><mover><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false">⟩</mo></mrow><mo>¯</mo></mover></math>；<math><mo stretchy="false">⟨</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false">⟩</mo><mo>≥</mo><mn>0</mn></math>，且仅当 <math><mi>u</mi><mo>=</mo><mn>0</mn></math> 时取等号。范数定义为 <math><mo>‖</mo><mi>u</mi><mo>‖</mo><mo>=</mo><msqrt><mrow><mo stretchy="false">⟨</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false">⟩</mo></mrow></msqrt></math>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--@result:combo-->
+
+    <!-- =============================================================== nesting -->
+    <h2 id="case-nesting">五层嵌套列表</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>无序与有序列表交替嵌套五层：编码空间、平面、区块、字符、编码。最后两层的内容由 build.py 用 Python 的 <code>unicodedata</code> 与编码函数生成。</dd></div>
+      <div><dt>预期</dt><dd>每层缩进约 1.5 em，标记样式随层级变化；第 5 层在 390 px 下仍有可读宽度，不越界。</dd></div>
+    </dl>
+    <div class="st-specimen" data-case="nesting" data-box="五层列表"><!--@unicode-list--></div>
+    <!--@result:nesting-->
+
+    <!-- =============================================================== toc -->
+    <h2 id="case-toc">超长目录项与面包屑</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>本页目录里有一个 35 个汉字的中文条目和一个以 {{words.en.len}} 个字母的长词开头的英文条目（来自第一个案例的 h3），还有一个很长的小节名；页首面包屑的当前项很长；下面的面包屑样本以一个长词结尾；命令菜单收录所有这些标题。</dd></div>
+      <div><dt>预期</dt><dd>目录栏不横向滚动，长条目换行；面包屑整体换行，长条目在条目内换行；命令菜单的结果不越界。</dd></div>
+    </dl>
+    <p class="st-label">样本：一个指向本页位置的面包屑（目录栏与页首面包屑也计入本案例）</p>
+    <nav class="hs-breadcrumb st-specimen" aria-label="面包屑样本" id="bc-specimen" data-case="toc" data-box="面包屑样本">
+      <ol>
+        <li><a href="../index.html">全部示例</a></li>
+        <li><a href="#main">压力测试</a></li>
+        <li><a href="#case-words">不可断的长词：英文、德文、化学名、扩展 B 区汉字与 emoji 序列</a></li>
+        <li><span aria-current="location" lang="en">{{words.en}}</span></li>
+      </ol>
+    </nav>
+    <!--@result:toc-->
+
+    <!-- =============================================================== empty -->
+    <h2 id="case-empty">空状态</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>表格的数据为空：一张只有表头、tbody 为空；另一张按系统约定放了 <code>tr.hs-table-empty</code> 提示行。前两张表的数据是 measure.mjs 记录的页面错误，第三张是外部请求，正常情况下都应为零。另有一个筛选为空的场景：本页顶部结果矩阵的“动效”筛选没有对应案例。宽表筛选无结果的情形见“宽表格”。</dd></div>
+      <div><dt>预期</dt><dd>空表给出说明，而不是只剩表头；筛选为空时出现空状态面板与“0 / {{n_cases}}”计数；清除筛选后复原。</dd></div>
+    </dl>
+    <div class="hs-split">
+      <div class="st-specimen" id="em-raw" data-case="empty" data-box="空 tbody">
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="em-raw-cap">
+          <table class="hs-table">
+            <caption id="em-raw-cap">原样：测量中捕获的页面错误（tbody 为空）</caption>
+            <thead><tr><th scope="col">条件</th><th scope="col">类型</th><th scope="col">消息</th></tr></thead>
+            <tbody><!--@errors-raw--></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="st-specimen" id="em-row" data-case="empty" data-box="带提示行">
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="em-row-cap">
+          <table class="hs-table">
+            <caption id="em-row-cap">按约定：同一份数据，空时显示提示行</caption>
+            <thead><tr><th scope="col">条件</th><th scope="col">类型</th><th scope="col">消息</th></tr></thead>
+            <tbody><!--@errors-rows--></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="hs-table-wrap st-specimen" role="region" tabindex="0" aria-labelledby="em-req-cap" data-case="empty" data-box="外部请求">
+      <table class="hs-table">
+        <caption id="em-req-cap">页面加载时发出的非 file:// 请求（离线页面应为空）</caption>
+        <thead><tr><th scope="col">条件</th><th scope="col">地址</th></tr></thead>
+        <tbody><!--@requests-rows--></tbody>
+      </table>
+    </div>
+    <!--@result:empty-->
+
+    <!-- =============================================================== numbers -->
+    <h2 id="case-numbers">极端数字</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>20 位整数、10⁻³²⁴ 量级的次正规数、负零、真减号、科学计数法；KPI 的大字号；一个 {{fact100.len}} 位的阶乘。</dd></div>
+      <div><dt>预期</dt><dd>表格数值右对齐且等宽（<code>tabular-nums</code>）；KPI 数字不被拆行；长数字在正文里换行而不越界。</dd></div>
+    </dl>
+    <div class="hs-kpis hs-lane-page st-specimen" style="--hs-kpi-count: 4" id="nm-kpis" role="group" aria-label="四个极端数值" data-case="numbers" data-box="KPI 带"><!--@kpi-extreme--></div>
+    <div class="hs-table-wrap st-specimen" role="region" tabindex="0" aria-labelledby="nm-cap" id="nm-table" data-case="numbers" data-box="表 3" style="--hs-table-min: 40rem">
+      <table class="hs-table">
+        <caption id="nm-cap"><span class="hs-label">表 3</span>极端数值。“十进制”与“科学计数”两栏的数值由 build.py 在 Python {{python}} 中得到；物理常数是 2019 年起 SI 的定义值（精确值）。</caption>
+        <thead><tr><th scope="col">量</th><th scope="col" class="hs-num" data-align="decimal">十进制</th><th scope="col" class="hs-num">科学计数</th><th scope="col">来源</th></tr></thead>
+        <tbody><!--@numbers-rows--></tbody>
+      </table>
+    </div>
+    <p class="st-specimen" id="nm-fact" data-case="numbers" data-box="正文里的 100!">100! 有 {{fact100.len}} 位：{{fact100}}。</p>
+    <!--@result:numbers-->
+
+    <!-- =============================================================== rtl -->
+    <h2 id="case-rtl">从右到左的片段</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>中文段落里夹希伯来语与阿拉伯语单词，后面紧跟数字。</dd></div>
+      <div><dt>预期</dt><dd>RTL 单词内部从右向左排列；用 <code>&lt;bdi&gt;</code> 隔离后，后面的数字留在原位。不隔离时，数字会按 Unicode 双向算法并入 RTL 段，跑到单词左侧，这是算法本身的行为，用来对照。</dd></div>
+    </dl>
+    <div class="st-specimen" data-case="rtl" data-box="三个段落">
+      <p>希伯来语的“和平”（也用作问候）写作 <bdi lang="he">שלום</bdi>，阿拉伯语的“你好”写作 <bdi lang="ar">مرحبا</bdi>。</p>
+      <p>未隔离：用户 <span lang="he" id="rtl-he-plain">שלום</span> 2 小时前发言；用户 <span lang="ar" id="rtl-ar-plain">مرحبا</span> 3 小时前发言。</p>
+      <p>用 <code>&lt;bdi&gt;</code> 隔离：用户 <bdi lang="he" id="rtl-he-bdi">שלום</bdi> 2 小时前发言；用户 <bdi lang="ar" id="rtl-ar-bdi">مرحبا</bdi> 3 小时前发言。</p>
+    </div>
+    <!--@result:rtl-->
+
+    <!-- =============================================================== print -->
+    <h2 id="case-print">打印</h2>
+    <dl class="hs-slots st-brief">
+      <div><dt>压力</dt><dd>纸上没有横滚：宽表、长代码、块级公式、发光板、目录栏和外链地址都要在 A4 上有去处。下面第一段只应在打印时出现。</dd></div>
+      <div><dt>预期</dt><dd>发光板改为纸面；目录栏与页眉隐藏；代码折行；外链后打出 URL；<code>.hs-only-print</code> 显示；宽表与公式不被裁切。打印一栏的判定来自 <code>emulateMedia({ media: 'print' })</code> 与 673 px 宽视口的近似，不是真实分页；另用 <code>page.pdf</code> 输出了一份 A4 PDF。</dd></div>
+    </dl>
+    <div class="st-specimen" data-case="print" data-box="打印说明">
+      <p class="hs-only-print" id="print-only">打印版说明：这是 html-style 压力测试页的打印件，结果来自 {{meta.date}} 的测量；筛选、标签页与脚注预览只在网页版中可用。</p>
+      <p>屏幕上看不到上一段（它带 <code>.hs-only-print</code>）。打印模拟下读到的计算样式见下方“实测”。</p>
+    </div>
+    <!--@result:print-->
+
+    <!-- =============================================================== issues -->
+    <h2 id="issues">回归防线</h2>
+    <p>下面是一组共享层边界缺陷的回归清单，每条都对应上面某个案例的检查项。位置由 build.py 在构建时搜索共享文件得到；状态来自最近一次浏览器测量，修复后的条目显示为“本次未复现”，继续作为自动化回归防线。</p>
+    <ul class="st-issues"><!--@issues--></ul>
+
+    <!-- =============================================================== repro -->
+    <h2 id="repro">复现与测量环境</h2>
+    <p>页面由 build.py 从 index.src.html 生成；measure.mjs 测量生成的页面并写出 measure.json，build.py 再把它渲染成每个案例的“实测”。两步交替运行，直到 measure.json 不再变化。</p>
+    <div class="repro-files hs-lane-wide">
+      <div class="hs-tree" role="group" aria-label="examples/stress 目录">
+        <ul>
+          <li data-type="dir"><span>examples/stress</span>
+            <ul>
+              <li><span>index.src.html</span><span class="hs-tree__note">页面源文件</span></li>
+              <li><span>build.py</span><span class="hs-tree__note">计算数据、生成图表并填入实测</span></li>
+              <li><span>measure.mjs</span><span class="hs-tree__note">Playwright 测量脚本</span></li>
+              <li><span>measure.json</span><span class="hs-tree__note">measure.mjs 的输出</span></li>
+              <li><span>index.html</span><span class="hs-tree__note">生成的页面</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <figure class="hs-terminal" aria-label="复现命令">
+        <figcaption class="hs-terminal__head"><span class="hs-terminal__title">在仓库根目录运行</span><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制命令</span></button></figcaption>
+        <pre><code><span class="hs-prompt">$ </span><span class="hs-cmd">(cd skills/html-style &amp;&amp; npm ci &amp;&amp; npx playwright install chromium)</span>
+<span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/stress/build.py</span>
+<span class="hs-prompt">$ </span><span class="hs-cmd">node examples/stress/measure.mjs</span>
+<span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/stress/build.py</span></code></pre>
+        <p class="hs-terminal__meta">build.py 只用 Python 标准库（本次为 Python {{python}}）；measure.mjs 需要 Node 与 playwright。</p>
+      </figure>
+    </div>
+    <dl class="hs-spec">
+      <div><dt>浏览器</dt><dd>{{meta.browser}}（由 <code>measure.mjs</code> 在当前捕获环境运行）。</dd></div>
+      <div><dt>字体</dt><dd>拉丁字母与数字来自随库提供的 Outfit、Newsreader、JetBrains Mono；汉字、emoji 与扩展 B 区字形（𠮷、𩸽、𪚥）依赖捕获环境的系统字体，不同操作系统上的字形覆盖与渲染结果会有所差异。</dd></div>
+      <div><dt>控制台</dt><dd>
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="console-cap">
+          <table class="hs-table hs-table--dense">
+            <caption id="console-cap">测量中捕获的控制台错误与警告</caption>
+            <thead><tr><th scope="col">条件</th><th scope="col">类型</th><th scope="col">消息</th></tr></thead>
+            <tbody><!--@console-rows--></tbody>
+          </table>
+        </div>
+      </dd></div>
+      <div><dt>未覆盖</dt><dd>Safari 与 Firefox 没有测；真实的打印对话框与分页没有测（只有打印模拟与 <code>page.pdf</code>）；读屏软件没有测；高对比度模式与强制颜色没有测。</dd></div>
+    </dl>
+
+    <section class="hs-footnotes" aria-labelledby="fn-title" id="cb-notes" data-case="combo" data-box="脚注区">
+      <h2 id="fn-title" data-hs-no-anchor>注释</h2>
+      <ol>
+        <li id="fn-1">颜色交叉核对的做法：measure.mjs 在浅色与深色下，为表 2 用到的每个令牌各建一个 1×1 像素的探针元素，背景设为 <code>var(--令牌名)</code>，把 <code>getComputedStyle</code> 返回的颜色（<code>color-mix()</code> 的结果会以 <code>oklab(…)</code> 形式给出）画到 1×1 的 canvas 上，读回 8 位 sRGB，再与 build.py 解析出的十六进制值逐通道比较，最后用两组颜色分别重算全部 {{stats.pairs}} 个对比度。build.py 用的是 Ottosson 2020 年公布的 OKLab 矩阵<a class="hs-cite" href="#ref-oklab">6</a>，CSS Color 第 4 级规范（https://www.w3.org/TR/css-color-4/）经由 XYZ D65 定义同一个变换；如果两边有差异，可能来自矩阵的舍入，或越出 sRGB 色域的混合色在转回 sRGB 时的处理方式。这里只报告实测的差异大小，不推断原因。核对结果写在“宽表格”的实测里。<a class="hs-backref" href="#fnref-1" aria-label="回到正文第 1 处引用">↩</a></li>
+      </ol>
+    </section>
+
+    <section class="hs-bibliography" aria-labelledby="refs-title">
+      <h2 id="refs-title" data-hs-no-anchor>参考</h2>
+      <ol>
+        <li id="ref-css-text">Etemad, E. J., Ishii, K., &amp; Rivoal, F. (Eds.). <span class="hs-ref__title">CSS Text Module Level 3</span>. <span class="hs-ref__venue">W3C Editor’s Draft</span>, 14 August 2026.<span class="hs-ref__links"><a href="https://drafts.csswg.org/css-text-3/">编辑草案</a></span></li>
+        <li id="ref-uax14"><span class="hs-ref__title">Unicode Standard Annex #14: Unicode Line Breaking Algorithm</span>. <span class="hs-ref__venue">The Unicode Consortium</span>.<span class="hs-ref__links"><a href="https://www.unicode.org/reports/tr14/">unicode.org</a></span></li>
+        <li id="ref-rfc2606">Eastlake, D., 3rd, &amp; Panitz, A. (1999). <span class="hs-ref__title">Reserved Top Level DNS Names</span>. <span class="hs-ref__venue">RFC 2606</span>.<span class="hs-ref__links"><a href="https://www.rfc-editor.org/rfc/rfc2606.html">rfc-editor.org</a></span></li>
+        <li id="ref-wcag"><span class="hs-ref__title">Web Content Accessibility Guidelines (WCAG) 2.2</span>. <span class="hs-ref__venue">W3C Recommendation</span>, 2023.<span class="hs-ref__links"><a href="https://www.w3.org/TR/WCAG22/">w3.org</a></span></li>
+        <li id="ref-liyorke">Li, T.-Y., &amp; Yorke, J. A. (1975). <span class="hs-ref__title">Period Three Implies Chaos</span>. <span class="hs-ref__venue">The American Mathematical Monthly</span>, 82(10), 985–992.</li>
+        <li id="ref-oklab">Ottosson, B. (2020). <span class="hs-ref__title">A perceptual color space for image processing</span>.<span class="hs-ref__links"><a href="https://bottosson.github.io/posts/oklab/">bottosson.github.io</a></span></li>
+      </ol>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版。这一页是测试仪器：内容静态可读，脚本只负责筛选、标签页、脚注预览、目录高亮与查找；所有实测数字来自随页的 measure.mjs。</p>
+    <div><h2>本页源文件</h2><ul><li><a href="index.src.html">index.src.html</a></li><li><a href="build.py">build.py</a></li><li><a href="measure.mjs">measure.mjs</a></li><li><a href="measure.json">measure.json</a></li></ul></div>
+    <div><h2>系统</h2><ul><li><a href="../index.html">全部示例</a></li><li><a href="../../skills/html-style/SKILL.md">SKILL.md</a></li><li><a href="../../skills/html-style/references/design/layout.md">layout.md</a></li></ul></div>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<!--@json-->
+<!--@degen-json-->
+<script>
+/* Draw the degenerate-data panels with the shared chart function (hs-data.js). */
+document.addEventListener('hs:ready', function () {
+  var HS = window.HtmlStyle, doc = document;
+  var specs = JSON.parse(doc.getElementById('degen-specs').textContent);
+  var fix = function (v) { return v === 'Infinity' ? Infinity : v === '-Infinity' ? -Infinity : v === 'NaN' ? NaN : v; };
+  specs.forEach(function (c) {
+    var host = doc.getElementById('degen-' + c.id);
+    if (!host || !HS.chart) return;
+    var spec = JSON.parse(JSON.stringify(c.spec), function (k, v) { return (k === 'y' || k === 'x' || k === 'y0' || k === 'y1') ? fix(v) : v; });
+    if (spec.heat) spec.heat.values = spec.heat.values.map(function (row) { return row.map(fix); });
+    spec.title = c.title;
+    spec.width = 320; spec.height = 200;
+    spec.margin = { top: 14, right: 18, bottom: 30 };
+    host.removeAttribute('data-static');
+    host.textContent = '';
+    HS.chart(host, spec);
+  });
+});
+</script>
+</body>
+</html>

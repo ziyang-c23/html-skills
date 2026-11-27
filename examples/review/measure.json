@@ -1,0 +1,783 @@
+{
+ "captured_at": "2026-11-26T00:23:00+08:00",
+ "tool": {
+  "chromium": "159.0.8154.6",
+  "playwright": "1.65.1",
+  "axe_core": "4.14.1",
+  "axe_tags": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21aa",
+   "wcag22aa"
+  ]
+ },
+ "viewports": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "settle_ms": 1200,
+ "webp_quality": 72,
+ "pages": {
+  "essay": {
+   "slug": "essay",
+   "captured_at": "2026-11-26T00:23:01+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 13328,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 9359,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 9359,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "把论文读成地图 · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 0,
+    "lightboxOrphans": 0,
+    "hsElements": 5,
+    "hsReady": 5,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 217,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 2
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 2
+    }
+   }
+  },
+  "flagship": {
+   "slug": "flagship",
+   "captured_at": "2026-11-26T00:23:05+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 20085,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 17050,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 17050,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "温度：一个除法如何改变整个分布 · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 5,
+    "lightboxOrphans": 0,
+    "hsElements": 4,
+    "hsReady": 4,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 1010,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "boxes": {
+    "kicker": {
+     "x": 3.67,
+     "y": 26.53,
+     "w": 42.15,
+     "h": 2.77
+    },
+    "title": {
+     "x": 3.67,
+     "y": 31.52,
+     "w": 42.15,
+     "h": 29.35
+    },
+    "dek": {
+     "x": 3.67,
+     "y": 63.09,
+     "w": 37.92,
+     "h": 11.2
+    },
+    "meta": {
+     "x": 3.67,
+     "y": 76.51,
+     "w": 42.15,
+     "h": 6.95
+    },
+    "instrument": {
+     "x": 52.07,
+     "y": 16.78,
+     "w": 44.26,
+     "h": 76.44
+    },
+    "nav": {
+     "x": 37.72,
+     "y": 1.06,
+     "w": 25.27,
+     "h": 4.55
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 2
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 2
+    }
+   }
+  },
+  "interaction-lab": {
+   "slug": "interaction-lab",
+   "captured_at": "2026-11-26T00:23:12+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 46937,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 31735,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 31735,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "交互实验室：状态写在属性里，焦点总有去处 · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 4,
+    "lightboxOrphans": 0,
+    "hsElements": 21,
+    "hsReady": 21,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 2785,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 1
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 1
+    }
+   }
+  },
+  "motion-lab": {
+   "slug": "motion-lab",
+   "captured_at": "2026-11-26T00:23:20+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 33249,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 21458,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 21458,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "动效实验台 · html-style",
+    "h1": 1,
+    "img": 1,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 3,
+    "lightboxOrphans": 0,
+    "hsElements": 10,
+    "hsReady": 10,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 1301,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 1
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 1
+    }
+   }
+  },
+  "paper-notes": {
+   "slug": "paper-notes",
+   "captured_at": "2026-11-26T00:23:27+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 24707,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 17989,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 17989,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "论文笔记：Adam 与它的一个反例 · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 0,
+    "lightboxOrphans": 0,
+    "hsElements": 4,
+    "hsReady": 4,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 2027,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 4
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 4
+    }
+   }
+  },
+  "stress": {
+   "slug": "stress",
+   "captured_at": "2026-11-26T00:23:32+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 52442,
+     "elements": 2,
+     "sample": [
+      "button right=402",
+      "button right=467"
+     ]
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 36695,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 36695,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "压力测试：把最难排的真实内容交给 html-style · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 0,
+    "lightboxOrphans": 0,
+    "hsElements": 6,
+    "hsReady": 6,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 0,
+    "arrowLinks": 0,
+    "textElements": 3962,
+    "monoClasses": {},
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 3
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 3
+    }
+   }
+  },
+  "tutorial": {
+   "slug": "tutorial",
+   "captured_at": "2026-11-26T00:23:41+08:00",
+   "overflow": {
+    "390": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "height": 31139,
+     "elements": 0,
+     "sample": []
+    },
+    "1440": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 26005,
+     "elements": 0,
+     "sample": []
+    },
+    "dark": {
+     "scrollWidth": 1440,
+     "clientWidth": 1440,
+     "height": 26005,
+     "elements": 0,
+     "sample": []
+    }
+   },
+   "checks": {
+    "title": "从零写一个字节级 BPE 分词器 · html-style",
+    "h1": 1,
+    "img": 0,
+    "imgNoAlt": 0,
+    "lightboxTriggers": 0,
+    "lightboxOrphans": 0,
+    "hsElements": 4,
+    "hsReady": 4,
+    "hsBooted": true
+   },
+   "traits": {
+    "capsLabels": 0,
+    "dotMeta": 0,
+    "monoSmall": 602,
+    "arrowLinks": 0,
+    "textElements": 4079,
+    "monoClasses": {
+     ".tut-hex": 260,
+     ".tut-repr": 260,
+     ".tok__t": 65,
+     ".hs-type": 10,
+     ".hs-default": 7
+    },
+    "examples": {
+     "caps": [],
+     "dots": [],
+     "mono": [
+      "e4 b8",
+      "'�'",
+      "e4 b8 80",
+      "'一'"
+     ],
+     "arrows": []
+    }
+   },
+   "console": {
+    "390": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "1440": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    },
+    "dark": {
+     "errors": [],
+     "warnings": [],
+     "failed": []
+    }
+   },
+   "axe": {
+    "light": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 3
+    },
+    "dark": {
+     "violations": 0,
+     "nodes": 0,
+     "rules": [],
+     "incomplete": 3
+    }
+   }
+  }
+ },
+ "media": {
+  "essay-1440": {
+   "file": "media/essay-1440.webp",
+   "bytes": 49140,
+   "width": 1440,
+   "height": 900
+  },
+  "essay-390": {
+   "file": "media/essay-390.webp",
+   "bytes": 27238,
+   "width": 390,
+   "height": 844
+  },
+  "flagship-1440": {
+   "file": "media/flagship-1440.webp",
+   "bytes": 39504,
+   "width": 1440,
+   "height": 900
+  },
+  "flagship-lit": {
+   "file": "media/flagship-lit.webp",
+   "plate_title": "“今天的天气很……”的下一个字",
+   "bytes": 15758,
+   "width": 639,
+   "height": 688
+  },
+  "flagship-390": {
+   "file": "media/flagship-390.webp",
+   "bytes": 20214,
+   "width": 390,
+   "height": 844
+  },
+  "interaction-lab-1440": {
+   "file": "media/interaction-lab-1440.webp",
+   "bytes": 59066,
+   "width": 1440,
+   "height": 900
+  },
+  "interaction-lab-lit": {
+   "file": "media/interaction-lab-lit.webp",
+   "plate_title": "状态探针",
+   "bytes": 18332,
+   "width": 639,
+   "height": 522
+  },
+  "interaction-lab-390": {
+   "file": "media/interaction-lab-390.webp",
+   "bytes": 23690,
+   "width": 390,
+   "height": 844
+  },
+  "motion-lab-1440": {
+   "file": "media/motion-lab-1440.webp",
+   "bytes": 56286,
+   "width": 1440,
+   "height": 900
+  },
+  "motion-lab-lit": {
+   "file": "media/motion-lab-lit.webp",
+   "plate_title": "此刻的动效状态",
+   "bytes": 24818,
+   "width": 639,
+   "height": 887
+  },
+  "motion-lab-390": {
+   "file": "media/motion-lab-390.webp",
+   "bytes": 29340,
+   "width": 390,
+   "height": 844
+  },
+  "paper-notes-1440": {
+   "file": "media/paper-notes-1440.webp",
+   "bytes": 68830,
+   "width": 1440,
+   "height": 900
+  },
+  "paper-notes-390": {
+   "file": "media/paper-notes-390.webp",
+   "bytes": 25296,
+   "width": 390,
+   "height": 844
+  },
+  "stress-1440": {
+   "file": "media/stress-1440.webp",
+   "bytes": 58394,
+   "width": 1440,
+   "height": 900
+  },
+  "stress-390": {
+   "file": "media/stress-390.webp",
+   "bytes": 27414,
+   "width": 390,
+   "height": 844
+  },
+  "tutorial-1440": {
+   "file": "media/tutorial-1440.webp",
+   "bytes": 52468,
+   "width": 1440,
+   "height": 900
+  },
+  "tutorial-lit": {
+   "file": "media/tutorial-lit.webp",
+   "plate_title": "先看结果：用学到的合并切分任意文字",
+   "bytes": 23354,
+   "width": 720,
+   "height": 505
+  },
+  "tutorial-1440-dark": {
+   "file": "media/tutorial-1440-dark.webp",
+   "bytes": 53668,
+   "width": 1440,
+   "height": 900
+  },
+  "tutorial-390": {
+   "file": "media/tutorial-390.webp",
+   "bytes": 22136,
+   "width": 390,
+   "height": 844
+  }
+ },
+ "finished_at": "2026-11-26T00:23:49+08:00",
+ "media_total_bytes": 694946
+}

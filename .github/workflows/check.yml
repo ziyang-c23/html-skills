@@ -1,0 +1,43 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo:
+    name: Repository gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --quiet pyyaml fonttools brotli
+          npm ci --prefix skills/html-style --no-audit --no-fund
+          npx --prefix skills/html-style playwright install --with-deps chromium
+      # Runs first: a gate that stopped detecting its targets would report a clean build forever.
+      - name: Self-test the repository gate
+        run: python3 scripts/check_repo.py --self-test
+      - name: Repository gate (structure, boundaries, every skill's checks, Chromium)
+        run: python3 scripts/check_repo.py --browser
+      - name: html-style browser matrix and adversarial audit
+        run: |
+          node skills/html-style/scripts/run_browser.mjs --no-shots
+          node tests/audit.mjs

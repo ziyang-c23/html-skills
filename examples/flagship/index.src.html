@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>温度：一个除法如何改变整个分布 · html-style</title>
+<meta name="description" content="一篇可操作的随笔：softmax 里的温度如何改变熵、采样、蒸馏与校准。所有数字来自随页附带的脚本。">
+<script>(function(d){try{var s=localStorage,t=s.getItem('html-style:theme'),m=s.getItem('html-style:motion'),a=s.getItem('html-style:ambient');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(m==='reduce'||m==='full')d.setAttribute('data-motion',m);if(a==='paused')d.setAttribute('data-ambient','paused')}catch(e){}var o=d.getAttribute('data-motion'),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-motion-state',o==='reduce'||o==='full'?o:(r?'reduce':'full'))})(document.documentElement)</script>
+<link rel="stylesheet" href="../../skills/html-style/assets/css/html-style.css">
+<style>
+@layer page {
+  /* Cover: the subject word is the image; the live instrument sits beside it. */
+  .cover { width: min(100% - 2 * var(--gutter), var(--container-max)); margin-inline: auto; }
+  .cover-word {
+    display: block;
+    font-size: var(--text-mega);
+    font-weight: var(--weight-light);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--color-text-strong);
+  }
+  .cover-sub {
+    display: block;
+    margin-top: var(--space-5);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  .cover .hs-dek { max-width: 26em; }
+  .cover-instrument { display: grid; gap: var(--space-4); }
+  .cover-instrument svg { inline-size: 100%; }
+  .cover-instrument figcaption { margin: 0; color: var(--color-text-muted); max-width: none; }
+  .cover-instrument .hs-explorable__readout b { font-size: var(--text-lg); }
+  .hs-thumb--plain { background: var(--color-surface); padding: var(--space-3) var(--space-2) var(--space-1); cursor: zoom-in; border: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-thumb--plain:hover { border-color: var(--color-accent); }
+  .hs-thumb--plain svg { scale: 1 !important; }
+  .rel-gap { fill: var(--color-danger); opacity: 0.22; }
+  .stage-plate { display: grid; gap: var(--space-3); }
+  .stage-plate svg { inline-size: 100%; }
+  .stage-t { font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .stage-t b { color: var(--color-text-strong); font-size: var(--text-lg); }
+  #stage-svg [data-active] { stroke: var(--color-text-strong); stroke-width: 2; }
+  .hs-scrolly__step p { color: var(--color-text); }
+  .hs-scrolly__step[data-current] p { color: var(--color-text-strong); }
+  .hs-scrolly__step .step-t { display: block; margin-bottom: var(--space-2); color: var(--color-accent); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .repro-files { display: grid; gap: var(--space-5); }
+  @media (min-width: 768px) { .repro-files { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+}
+</style>
+<script src="../../skills/html-style/assets/js/html-style.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-navigation.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-reading.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-motion.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-data.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-code.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-media.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="../index.html"><span class="hs-brand__mark" aria-hidden="true">✦</span>html-style<span class="hs-brand__sub">design system</span></a>
+    <nav class="hs-nav" aria-label="示例">
+      <a href="index.html" aria-current="page">温度</a>
+      <a href="../essay/index.html">随笔</a>
+      <a href="../paper-notes/index.html">论文笔记</a>
+      <a href="../tutorial/index.html">教程</a>
+      <a href="../motion-lab/index.html">动效</a>
+      <a href="../interaction-lab/index.html">交互</a>
+    </nav>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="cover hs-cover hs-cover--split" aria-labelledby="doc-title">
+  <div class="hs-cover__text">
+    <p class="hs-kicker"><span>可操作的随笔</span><span>采样与校准</span></p>
+    <h1 class="hs-title hs-title--display" id="doc-title"><span class="cover-word">温度</span><span class="cover-sub">一个除法如何改变整个分布</span></h1>
+    <p class="hs-dek">在指数之前把每个 logit 除以 T，概率的形状就会改变，排序却不会。这篇文章从一个可以拖动的分布出发，依次看熵、采样、蒸馏与校准怎样用这同一个旋钮。</p>
+    <dl class="hs-meta">
+      <div><dt>作者</dt><dd>html-style 示例</dd></div>
+      <div><dt>写于</dt><dd><time datetime="2026-11-23">2026-11-23</time></dd></div>
+      <div><dt>篇幅</dt><dd>约 20 分钟</dd></div>
+      <div><dt>数据</dt><dd>示例 logits 与种子模拟</dd></div>
+    </dl>
+  </div>
+
+  <figure class="hs-plate hs-plate--lit cover-instrument hs-cover__media" id="temp" aria-labelledby="temp-title">
+    <div class="hs-plate__head">
+      <p class="hs-plate__title" id="temp-title">“今天的天气很……”的下一个字</p>
+      <p class="hs-plate__hint">拖动滑块或使用方向键</p>
+    </div>
+    <!--@svg:hero-->
+    <div class="hs-slider">
+      <label for="t-input">温度 T</label>
+      <input class="hs-range" id="t-input" name="t" type="range" min="0.1" max="5" step="0.05" value="1" data-format="0.00" style="--hs-fill: 18.37%">
+      <output for="t-input" data-hs-out="t" data-format="0.00">1.00</output>
+    </div>
+    <p class="hs-explorable__readout" aria-live="off">
+      <span>熵 <b data-hs-out="H" data-format="0.000">{{kpi_T1.H|f3}}</b> nat</span>
+      <span>有效选项 <b data-hs-out="ppl" data-format="0.00">{{kpi_T1.perplexity|f2}}</b></span>
+      <span>最大概率 <b data-hs-out="pmax" data-format="pct1">{{kpi_T1.pmax|pct1}}</b></span>
+    </p>
+    <p class="hs-explorable__presets">试试
+      <button class="hs-chip" type="button" data-hs-preset='{"t":0.2}'>接近贪心 0.2</button>
+      <button class="hs-chip" type="button" data-hs-preset='{"t":1}'>原始 1</button>
+      <button class="hs-chip" type="button" data-hs-preset='{"t":4}'>蒸馏常用 4</button>
+    </p>
+    <figcaption>六个候选字的 logits 是为演示设定的假设值（3.2, 2.5, 1.9, 1.1, 0.4, −0.3），不是任何真实模型的输出。<span class="hs-key" data-series="1">前三名</span>与<span class="hs-key" data-series="5">尾部</span>用颜色区分。</figcaption>
+  </figure>
+</section>
+
+<div class="hs-shell hs-shell--longform">
+  <nav class="hs-rail hs-rail--sticky" aria-label="本文目录">
+    <p class="hs-rail__title">目录</p>
+    <div class="hs-toc" data-hs="toc">
+      <ol>
+        <li><a href="#division">一个除法</a></li>
+        <li><a href="#entropy">熵：分布有多平</a></li>
+        <li><a href="#sampling">采样：把分布变成文字</a></li>
+        <li><a href="#distillation">蒸馏：高温下的相似性</a></li>
+        <li><a href="#calibration">校准：让置信度说真话</a></li>
+        <li><a href="#history">一条更长的时间线</a></li>
+        <li><a href="#method">方法、数据与复现</a></li>
+      </ol>
+    </div>
+    <p class="hs-toc__meta">按 <kbd>/</kbd> 或 <kbd>⌘K</kbd> 查找章节与图表</p>
+  </nav>
+
+  <article class="hs-article" data-hs-anchors data-numbered>
+    <details class="hs-toc hs-toc--inline hs-rail--inline-only">
+      <summary>目录</summary>
+      <ol>
+        <li><a href="#division">一个除法</a></li>
+        <li><a href="#entropy">熵：分布有多平</a></li>
+        <li><a href="#sampling">采样：把分布变成文字</a></li>
+        <li><a href="#distillation">蒸馏：高温下的相似性</a></li>
+        <li><a href="#calibration">校准：让置信度说真话</a></li>
+        <li><a href="#history">一条更长的时间线</a></li>
+        <li><a href="#method">方法、数据与复现</a></li>
+      </ol>
+    </details>
+
+    <section class="hs-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" data-unnumbered data-hs-no-anchor>这篇文章的论证</h2>
+      <ol class="hs-spine">
+        <li><span class="hs-spine__role">问题</span><span class="hs-spine__text">为什么改一个数，模型就显得更“保守”或更“发散”，置信度也随之改变？<a href="#division">§1</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">机制</span><span class="hs-spine__text">温度在指数之前缩放 logits：差距被放大或压缩，顺序保持不变。<a href="#division">§1</a></span></li>
+        <li data-role="evidence"><span class="hs-spine__role">证据</span><span class="hs-spine__text">熵对温度的导数是方差除以 T³，恒非负；一次种子模拟中，单参数温度缩放把校准误差从 {{calibration.before.ece|pct1}} 降到 {{calibration.after.ece|pct1}}。<a href="#entropy">§2</a> <a href="#calibration">§5</a></span></li>
+        <li data-role="limits"><span class="hs-spine__role">边界</span><span class="hs-spine__text">它不能修正排序错误，准确率不变；分布偏移时，校准好的温度未必仍然有效。<a href="#calibration">§5</a></span></li>
+      </ol>
+    </section>
+
+    <h2 id="division">一个除法</h2>
+    <div class="hs-annotated">
+      <div>
+        <p class="hs-lead">语言模型在每一步给出一组实数，叫 logits，每个候选词一个。要把它们变成概率，标准做法是 softmax：取指数，再除以总和。温度 <var>T</var> 只多做一件事——取指数之前，先把每个 logit 除以 <var>T</var>。</p>
+      </div>
+      <aside class="hs-sidenote" id="sn-logit">“logit”原指对数几率 log(p/(1−p))。在多分类网络里，人们沿用这个词指 softmax 之前的未归一化分数。</aside>
+    </div>
+
+    <div class="hs-block" data-kind="definition" id="def-softmax">
+      <p class="hs-block__head"><span class="hs-block__kind">定义 1</span><span class="hs-block__name">带温度的 softmax</span></p>
+      <div class="hs-block__body">
+        <p>给定 <var>K</var> 个 logits <math><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>z</mi><mi>K</mi></msub></math> 与温度 <math><mi>T</mi><mo>&gt;</mo><mn>0</mn></math>，第 <var>i</var> 个候选的概率为</p>
+        <div class="hs-equation" id="eq-softmax">
+          <math display="block"><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>/</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>/</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mfrac></math>
+          <span class="hs-equation__num">(1)</span>
+        </div>
+        <p><var>T</var> = 1 时就是普通的 softmax。</p>
+      </div>
+    </div>
+
+    <p>封面上的六根柱子就是式 (1) 的结果。把滑块拖到左边，最高的柱子迅速吃掉几乎全部概率；拖到右边，所有柱子越来越接近。正文里的这个数字也能直接拖动：当温度是 <span class="hs-var" data-hs-scrub="t" data-hs-model="temp" data-hs-out="t" data-format="0.00" aria-label="温度">1.00</span> 时，“好”的概率是 <span class="hs-var" data-hs-model="temp" data-hs-out="p0" data-format="pct1">{{m.t1.0|pct1}}</span>。</p>
+
+    <div class="hs-block" data-kind="proposition" id="prop-order">
+      <p class="hs-block__head"><span class="hs-block__kind">性质 1</span><span class="hs-block__name">温度不改变排序</span></p>
+      <div class="hs-block__body"><p>对任意 <math><mi>T</mi><mo>&gt;</mo><mn>0</mn></math>，若 <math><msub><mi>z</mi><mi>a</mi></msub><mo>&gt;</mo><msub><mi>z</mi><mi>b</mi></msub></math>，则 <math><msub><mi>p</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&gt;</mo><msub><mi>p</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></math>。</p></div>
+    </div>
+    <div class="hs-block" data-kind="proof">
+      <p class="hs-block__head"><span class="hs-block__kind">证明</span></p>
+      <p>两个概率的比是 <math><msub><mi>p</mi><mi>a</mi></msub><mo>/</mo><msub><mi>p</mi><mi>b</mi></msub><mo>=</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>a</mi></msub><mo>−</mo><msub><mi>z</mi><mi>b</mi></msub><mo stretchy="false">)</mo><mo>/</mo><mi>T</mi><mo stretchy="false">)</mo></math>。分母相同已经约去；指数里的分子为正、<var>T</var> 为正，所以比值大于 1。</p>
+    </div>
+
+    <p>所以温度不会让“热”超过“好”。它改变的是两者相差多少：比值 <math><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>/</mo><mi>T</mi><mo stretchy="false">)</mo></math> 随 <var>T</var> 减小而指数式放大。两个极端各有名字：</p>
+
+    <div class="hs-equation" id="eq-limits">
+      <math display="block"><munder><mi>lim</mi><mrow><mi>T</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mi>p</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>𝐞</mi><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.167em"></mspace><mi>max</mi><mo>⁡</mo><mi>z</mi></mrow></msub><mspace width="2em"></mspace><munder><mi>lim</mi><mrow><mi>T</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>p</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><mn>𝟏</mn></math>
+      <span class="hs-equation__num">(2)</span>
+      <p class="hs-equation__note">左边：最大 logit 唯一时，分布收缩成 one-hot，即贪心解码。右边：所有候选等概率。</p>
+    </div>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-multiples" data-hs="lightbox">
+      <div class="hs-panels" style="--hs-panel-min: 9.5rem"><!--@svg:multiples--></div>
+      <figcaption><span class="hs-label">图 1</span>同一组 logits 在五个温度下的分布。比较每组最高柱与“闷”：T = 0.25 时“闷”几乎为零，T = 4 时它有 {{m.t4.5|pct1}}。<span class="hs-source">数据：compute.py 按式 (1) 计算。</span></figcaption>
+    </figure>
+
+    <h2 id="entropy">熵：分布有多平</h2>
+    <p>要比较不同温度下的分布，需要一个数来概括它“有多平”。信息论里的熵正好做这件事。</p>
+
+    <div class="hs-block" data-kind="definition" id="def-entropy">
+      <p class="hs-block__head"><span class="hs-block__kind">定义 2</span><span class="hs-block__name">熵与有效选项数</span></p>
+      <div class="hs-block__body">
+        <div class="hs-equation" id="eq-entropy">
+          <math display="block"><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>p</mi><mi>i</mi></msub><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>i</mi></msub></math>
+          <span class="hs-equation__num">(3)</span>
+        </div>
+        <p>用自然对数时单位是 nat。<math><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></math> 可以读作“有效选项数”：在 <var>K</var> 个候选上均匀分布时，它正好等于 <var>K</var>。</p>
+      </div>
+    </div>
+
+    <div class="hs-kpis hs-lane-page" data-hs-model="temp" role="group" aria-label="当前温度下的四个指标">
+      <div class="hs-kpi"><span class="hs-kpi__label">最大概率</span><span class="hs-kpi__value" data-hs-out="pmax" data-format="pct1">{{kpi_T1.pmax|pct1}}</span><span class="hs-kpi__note">候选“好”</span></div>
+      <div class="hs-kpi"><span class="hs-kpi__label">熵</span><span class="hs-kpi__value"><span data-hs-out="H" data-format="0.000">{{kpi_T1.H|f3}}</span><span class="hs-kpi__unit">nat</span></span><span class="hs-kpi__note">上限 log 6 ≈ {{logK|f3}}</span></div>
+      <div class="hs-kpi"><span class="hs-kpi__label">有效选项数</span><span class="hs-kpi__value" data-hs-out="ppl" data-format="0.00">{{kpi_T1.perplexity|f2}}</span><span class="hs-kpi__note">exp(H)，共 6 个候选</span></div>
+      <div class="hs-kpi"><span class="hs-kpi__label">尾部概率</span><span class="hs-kpi__value" data-hs-out="tail" data-format="pct1">{{kpi_T1.tail|pct1}}</span><span class="hs-kpi__note">前三名之外的三个候选</span></div>
+    </div>
+    <p class="hs-small hs-muted">这四个数跟随封面上的滑块，当前温度 T = <span data-hs-model="temp" data-hs-out="t" data-format="0.00">1.00</span>。没有脚本时显示 T = 1 的值。</p>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-entropy">
+      <div class="hs-chart__canvas"><!--@svg:entropy--></div>
+      <figcaption><span class="hs-label">图 2</span>熵随温度单调上升，并从下方逼近上限 log 6。圆点跟随封面滑块。<span class="hs-source">数据：compute.py，T 从 0.1 到 5，步长 0.05，共 {{curve_n}} 个点。</span></figcaption>
+      <details class="hs-chart__data">
+        <summary>查看数据表（节选）</summary>
+        <div class="hs-table-wrap" tabindex="0" role="region" aria-label="熵数据表">
+          <table class="hs-table hs-table--dense">
+            <caption>熵、有效选项数、最大概率与导数 dH/dT</caption>
+            <thead><tr><th scope="col">T</th><th scope="col" class="hs-num">H（nat）</th><th scope="col" class="hs-num">exp(H)</th><th scope="col" class="hs-num">最大概率</th><th scope="col" class="hs-num">dH/dT</th></tr></thead>
+            <tbody><!--@table:curve--></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <p>图 2 的曲线看上去单调上升。这不是这组 logits 的巧合，可以直接推出来。记 <math><mi>β</mi><mo>=</mo><mn>1</mn><mo>/</mo><mi>T</mi></math>，<math><mi>Z</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>β</mi><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">)</mo></math>：</p>
+
+    <ol class="hs-derivation hs-lane-wide" id="deriv-entropy" aria-label="推导：熵对温度的导数">
+      <li><div class="hs-derivation__expr"><math display="block"><mi>H</mi><mo>=</mo><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><mi>Z</mi><mo>−</mo><mi>β</mi><mspace width="0.15em"></mspace><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo></math></div><p class="hs-derivation__why">把 <math><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>β</mi><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><mi>Z</mi></math> 代入式 (3)</p></li>
+      <li><div class="hs-derivation__expr"><math display="block"><mfrac><mrow><mi>d</mi><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><mi>Z</mi></mrow><mrow><mi>d</mi><mi>β</mi></mrow></mfrac><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo></math></div><p class="hs-derivation__why">对 <var>Z</var> 逐项求导，再除以 <var>Z</var></p></li>
+      <li><div class="hs-derivation__expr"><math display="block"><mfrac><mrow><mi>d</mi><mspace width="0.1em"></mspace><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo></mrow><mrow><mi>d</mi><mi>β</mi></mrow></mfrac><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>Var</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math></div><p class="hs-derivation__why">再求一次导；分母 <var>Z</var> 的导数贡献了减去的那一项</p></li>
+      <li><div class="hs-derivation__expr"><math display="block"><mfrac><mrow><mi>d</mi><mi>H</mi></mrow><mrow><mi>d</mi><mi>β</mi></mrow></mfrac><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo><mo>−</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mo stretchy="false">[</mo><mi>z</mi><mo stretchy="false">]</mo><mo>−</mo><mi>β</mi><msub><mi>Var</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>β</mi><msub><mi>Var</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></math></div><p class="hs-derivation__why">对第一行求导：<strong>第 2 行</strong>给出第一项，乘积法则与<strong>第 3 行</strong>给出后两项，前两项相消</p></li>
+      <li><div class="hs-derivation__expr"><math display="block"><mfrac><mrow><mi>d</mi><mi>H</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>H</mi></mrow><mrow><mi>d</mi><mi>β</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>β</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>Var</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><msup><mi>T</mi><mn>3</mn></msup></mfrac><mo>≥</mo><mn>0</mn></math></div><p class="hs-derivation__why">链式法则，<math><mi>d</mi><mi>β</mi><mo>/</mo><mi>d</mi><mi>T</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>/</mo><msup><mi>T</mi><mn>2</mn></msup></math>；方差不为负</p></li>
+    </ol>
+
+    <p>所以熵对温度单调不减，只有当所有 logits 相等时导数才为零。这个结论不依赖候选词的个数，也不依赖 logits 的具体数值。</p>
+
+    <aside class="hs-callout" data-kind="success" id="check-derivative">
+      <p class="hs-callout__title"><span class="hs-callout__kind">数值核对</span>推导与差分一致</p>
+      <p>在 T = 1 处，用步长 10⁻⁵ 的中心差分算得 dH/dT ≈ {{derivative_check.finite_difference|f5}}；按最后一行的公式算得 {{derivative_check.analytic|f5}}。<span class="hs-claim" data-claim="measured">实测</span></p>
+    </aside>
+
+    <h2 id="sampling">采样：把分布变成文字</h2>
+    <p>生成文字时，模型每一步从分布里抽一个词。温度决定了这次抽签有多“偏心”。下面的舞台会随着你向下阅读切换温度；没有动画时，每一步的数字也都写在文字里。</p>
+
+    <section class="hs-scrolly hs-lane-wide" id="scrolly" aria-label="分步演示：温度如何改变采样分布">
+      <div class="hs-scrolly__stage">
+        <figure class="hs-plate hs-plate--lit stage-plate" id="stage">
+          <p class="stage-t">当前温度 <b id="stage-t">1.00</b></p>
+          <div id="stage-svg"><!--@svg:stage--></div>
+          <figcaption>与封面相同的六个候选与 logits。</figcaption>
+        </figure>
+      </div>
+      <div class="hs-scrolly__steps">
+        <div class="hs-scrolly__step" data-t="1"><p><span class="step-t">T = 1</span>先看原始分布：“好”占 {{m.t1.0|pct1}}，“闷”只有 {{m.t1.5|pct1}}。直接按它抽样，一千次里大约有 15 次会抽到“闷”。</p></div>
+        <div class="hs-scrolly__step" data-t="0.25"><p><span class="step-t">T = 0.25</span>降温。logit 之间的差距放大到四倍，“好”拿到 {{m.t025.0|pct1}}。这时的采样已经很接近贪心解码：几乎每次都选最高的那个。</p></div>
+        <div class="hs-scrolly__step" data-t="4"><p><span class="step-t">T = 4</span>升温。差距压缩到四分之一，“闷”上升到 {{m.t4.5|pct1}}。输出更多样，也更容易出现不合适的词。</p></div>
+        <div class="hs-scrolly__step" data-t="4" data-order><p><span class="step-t">不变的顺序</span>无论哪个温度，柱子从左到右始终递减：好、热、冷、晴朗、糟糕、闷。这就是性质 1。</p></div>
+        <div class="hs-scrolly__step" data-t="1"><p><span class="step-t">回到 T = 1</span>采样就是按柱子的高度掷骰子。下面这段代码把它写出来，并在三个温度下各抽 1000 次。</p></div>
+      </div>
+    </section>
+
+    <figure class="hs-code hs-lane-wide" data-lines id="code-sample">
+      <figcaption class="hs-code__head"><span class="hs-code__file">sample.py</span><span class="hs-code__lang">Python 3 · 标准库</span><span class="hs-code__actions"><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制</span></button></span></figcaption>
+      <pre><code class="language-python">{{code_sample}}</code></pre>
+    </figure>
+    <figure class="hs-terminal hs-lane-wide" id="out-sample" aria-label="sample.py 的实际输出">
+      <figcaption class="hs-terminal__head"><span class="hs-terminal__title">终端</span><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制命令</span></button></figcaption>
+      <pre><code><span class="hs-prompt">$ </span><span class="hs-cmd">python3 sample.py</span>
+<span class="hs-out">{{code_output}}</span></code></pre>
+      <p class="hs-terminal__meta">在 Python {{python_version}} 上实际运行的输出。每个温度都重新使用种子 7，所以三行抽到的随机数序列相同，差别只来自分布本身。</p>
+    </figure>
+
+    <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="tab-sampling-cap">
+      <table class="hs-table" id="tab-sampling" style="--hs-table-min: 34rem">
+        <caption id="tab-sampling-cap"><span class="hs-label">表 1</span>每个温度抽样 1000 次：实际次数 / 期望次数</caption>
+        <thead><tr><th scope="col">温度</th><th scope="col" class="hs-num">好</th><th scope="col" class="hs-num">热</th><th scope="col" class="hs-num">冷</th><th scope="col" class="hs-num">晴朗</th><th scope="col" class="hs-num">糟糕</th><th scope="col" class="hs-num">闷</th></tr></thead>
+        <tbody><!--@table:sampling--></tbody>
+      </table>
+    </div>
+    <p>抽样有波动：T = 1 时“好”实际出现 {{s.t1.counts.0}} 次，期望约 {{s.t1.expected.0|f0}} 次。换一个种子，实际次数会变，期望值不会。</p>
+
+    <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="tab-decoding-cap">
+      <table class="hs-table hs-matrix" id="tab-decoding" style="--hs-table-min: 40rem">
+        <caption id="tab-decoding-cap"><span class="hs-label">表 2</span>常见解码策略与温度的关系（按各自的定义整理）</caption>
+        <thead><tr><th scope="col">策略</th><th scope="col">每步是否随机</th><th scope="col">候选集合</th><th scope="col">随分布形状调整</th><th scope="col">与温度的关系</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">贪心</th><td><span class="hs-no">否</span></td><td>只有最大者</td><td><span class="hs-no">否</span></td><td>对应 T → 0⁺ 的极限</td></tr>
+          <tr><th scope="row">温度采样</th><td><span class="hs-yes">是</span></td><td>全部候选</td><td><span class="hs-partial">整体缩放</span></td><td>直接使用式 (1)</td></tr>
+          <tr><th scope="row">top-k <a class="hs-cite" href="#ref-fan">9</a></th><td><span class="hs-yes">是</span></td><td>概率最高的 k 个</td><td><span class="hs-no">否</span></td><td>可以先按温度缩放，再截断</td></tr>
+          <tr><th scope="row">top-p <a class="hs-cite" href="#ref-holtzman">10</a></th><td><span class="hs-yes">是</span></td><td>累计概率达到 p 的最小集合</td><td><span class="hs-yes">是</span></td><td>温度改变分布后，集合大小随之改变</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="hs-callout" data-kind="warning">
+      <p class="hs-callout__title"><span class="hs-callout__kind">注意</span>T = 0 不在定义域里</p>
+      <p>式 (1) 在 T = 0 处没有定义。很多系统把“温度 0”当作贪心解码的写法，而不是真的去做除法。<span class="hs-claim" data-claim="inferred">推断</span>使用具体系统时，请以它的文档为准。</p>
+    </aside>
+
+    <h2 id="distillation">蒸馏：高温下的相似性</h2>
+    <p>Hinton、Vinyals 与 Dean 在 2015 年提出用“软目标”训练小模型：让学生拟合教师的完整输出分布，而不只是正确标签 <a class="hs-cite" href="#ref-hinton">7</a>。难点在于，训练好的教师往往非常确定，正确类别之外的概率小到几乎看不见。</p>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-teacher">
+      <div class="hs-panels" style="--hs-panel-min: 15rem"><!--@svg:teacher--></div>
+      <figcaption><span class="hs-label">图 3</span>同一个教师输出在两个温度下的样子。比较“狗”与“汽车”：T = 1 时两者都贴着零，T = 4 时“狗、狐狸”明显高于“汽车、卡车”。<span class="hs-source">教师 logits 为演示设定的假设值：9.0, 5.5, 4.5, −1.0, −1.5。</span></figcaption>
+    </figure>
+
+    <div class="hs-annotated">
+      <div>
+        <p>T = 1 时，“狗”只有 {{teacher.T1.1|pct1}}，“汽车”只有 {{teacher.T1.3|pct3}}。两者都接近零，学生几乎学不到“这张图更像狗而不像汽车”这种相似性。把温度升到 4，“狗”变成 {{teacher.T4.1|pct1}}，“汽车”是 {{teacher.T4.3|pct1}}，相对大小清楚地显露出来。</p>
+        <p>论文还提到一个容易漏掉的细节：软目标产生的梯度大小按 1/T² 缩放，所以同时使用硬标签与软标签时，要把软目标的损失乘以 T²，两者的相对权重才不会随温度改变 <a class="hs-cite" href="#ref-hinton">7</a>。<span class="hs-claim" data-claim="cited">引述</span></p>
+      </div>
+      <aside class="hs-sidenote">训练时学生使用与教师相同的高温；训练结束后，学生在推理时回到 T = 1 <a class="hs-cite" href="#ref-hinton">7</a>。</aside>
+    </div>
+
+    <h2 id="calibration">校准：让置信度说真话</h2>
+    <p>如果一个分类器对一批样本都给出 80% 的置信度，理想情况下其中应当恰好有 80% 判断正确。Guo 等人在 2017 年报告，现代深层网络普遍过度自信；而最简单的修正之一就很有效：在验证集上只拟合一个温度参数，再用它去除所有 logits <a class="hs-cite" href="#ref-guo">8</a>。<span class="hs-claim" data-claim="cited">引述</span></p>
+
+    <div class="hs-block" data-kind="method" id="method-ts">
+      <p class="hs-block__head"><span class="hs-block__kind">方法</span><span class="hs-block__name">温度缩放</span></p>
+      <div class="hs-block__body">
+        <p>在独立的校准集上最小化负对数似然：</p>
+        <div class="hs-equation" id="eq-ts">
+          <math display="block"><mover><mi>T</mi><mo>^</mo></mover><mo>=</mo><munder><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.167em"></mspace><mi>min</mi></mrow><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo>−</mo><mi>log</mi><mo>⁡</mo><mspace width="0.167em"></mspace><msub><mi>p</mi><msub><mi>y</mi><mi>n</mi></msub></msub><mo stretchy="false">(</mo><mi>T</mi><mo>;</mo><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">)</mo></math>
+          <span class="hs-equation__num">(4)</span>
+        </div>
+        <p>测试时用 <math><mover><mi>T</mi><mo>^</mo></mover></math> 代替 1。由性质 1，argmax 不变，所以准确率不变；改变的只有置信度。</p>
+      </div>
+    </div>
+
+    <p>下面不使用真实模型，而用一个答案已知的模拟来检验这个方法：让“真实世界”比模型以为的更平坦，看温度缩放能不能把这个差异找回来。</p>
+
+    <dl class="hs-setup" id="setup-sim" aria-label="模拟实验设置">
+      <div><dt>任务</dt><dd>5 分类；每个样本的 logits 独立取自 N(0, {{calibration.setup.sigma}}²)</dd></div>
+      <div><dt>真实情况</dt><dd>标签按 softmax(z / {{calibration.setup.T_true|f1}}) 抽取，即真实温度 T* = {{calibration.setup.T_true|f1}}</dd></div>
+      <div><dt>被校准的“模型”</dt><dd>报告 softmax(z)，因此系统性地过度自信</dd></div>
+      <div><dt>数据划分</dt><dd>共 {{calibration.setup.N|int}} 个样本：校准集 {{calibration.setup.N_cal|int}}，测试集 {{calibration.setup.N_test|int}}</dd></div>
+      <div><dt>对照</dt><dd>未校准（T = 1）对比温度缩放（T̂）</dd></div>
+      <div><dt>指标与分母</dt><dd>测试集上的 NLL、ECE（{{calibration.setup.bins}} 个等宽置信度桶，top-1）与准确率；分母都是 {{calibration.setup.N_test|int}}</dd></div>
+      <div><dt>拟合</dt><dd>在 [0.05, 10] 上用黄金分割搜索最小化式 (4)</dd></div>
+      <div><dt>随机性</dt><dd>单个种子 {{calibration.setup.seed}}；没有报告跨种子方差</dd></div>
+      <div data-wide><dt>代码</dt><dd><a href="compute.py">compute.py</a> 第 3 部分，只用 Python 标准库，可以逐位复现</dd></div>
+    </dl>
+
+    <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-cal-cap">
+      <table class="hs-table hs-results" id="tab-calibration">
+        <caption id="tab-cal-cap"><span class="hs-label">表 3</span>测试集结果（n = {{calibration.setup.N_test|int}}）。拟合得到 T̂ = {{calibration.T_hat|f3}}，真实值为 {{calibration.setup.T_true|f1}}。</caption>
+        <thead><tr><th scope="col">指标</th><th scope="col" class="hs-num">未校准</th><th scope="col" class="hs-num">温度缩放</th><th scope="col" class="hs-num">变化</th></tr></thead>
+        <tbody><!--@table:calibration--></tbody>
+      </table>
+    </div>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-reliability">
+      <div class="hs-panels" style="--hs-panel-min: 15rem">
+        <div class="hs-panel"><!--@svg:rel-before--></div>
+        <div class="hs-panel"><!--@svg:rel-after--></div>
+      </div>
+      <figcaption><span class="hs-label">图 4</span>可靠性图。柱子是每个置信度区间内的实际准确率，虚线是“置信度 = 准确率”的理想情况，浅红色是两者之差。校准前，柱子整体低于虚线，说明过度自信；温度缩放后几乎贴合。<span class="hs-source">数据：compute.py 第 3 部分，种子 {{calibration.setup.seed}}。</span></figcaption>
+      <details class="hs-chart__data">
+        <summary>查看各区间数据</summary>
+        <div class="hs-table-wrap" tabindex="0" role="region" aria-label="可靠性图数据">
+          <table class="hs-table hs-table--dense">
+            <caption>每个置信度区间的样本数、平均置信度与准确率</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">区间</th><th scope="colgroup" colspan="3" class="hs-num">未校准</th><th scope="colgroup" colspan="3" class="hs-num">温度缩放</th></tr>
+              <tr><th scope="col" class="hs-num">n</th><th scope="col" class="hs-num">置信度</th><th scope="col" class="hs-num">准确率</th><th scope="col" class="hs-num">n</th><th scope="col" class="hs-num">置信度</th><th scope="col" class="hs-num">准确率</th></tr>
+            </thead>
+            <tbody><!--@table:bins--></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="hs-block" data-kind="insight">
+      <p class="hs-block__head"><span class="hs-block__kind">结果</span></p>
+      <div class="hs-block__body"><p>温度缩放找回了 T̂ = {{calibration.T_hat|f3}}，与真实值相差不到 1%。ECE 从 {{calibration.before.ece|pct1}} 降到 {{calibration.after.ece|pct1}}，NLL 也随之下降；准确率两侧逐位相同，正如性质 1 所预言。<span class="hs-claim" data-claim="measured">实测（模拟）</span></p></div>
+    </div>
+
+    <div class="hs-block" data-kind="limitation">
+      <p class="hs-block__head"><span class="hs-block__kind">局限</span><span class="hs-block__name">这个模拟对方法过于友好</span></p>
+      <div class="hs-block__body"><p>模拟世界恰好满足温度缩放的假设：真实概率正是“模型 logits 除以一个常数”。在这样的世界里，这个方法几乎必然成功。真实网络的误校准形态更复杂，它们是否同样有效，要看 Guo 等人在真实模型上的实验，而不是这里的数字。</p></div>
+    </div>
+
+    <div class="hs-block" data-kind="failure">
+      <p class="hs-block__head"><span class="hs-block__kind">失效情形</span><span class="hs-block__name">分布偏移</span></p>
+      <div class="hs-block__body">
+        <dl class="hs-slots">
+          <div><dt>条件</dt><dd>测试数据与校准集不再同分布，例如图像损坏或领域变化</dd></div>
+          <div><dt>现象</dt><dd>在原分布上拟合的温度不再合适，校准误差随偏移增大而上升</dd></div>
+          <div><dt>证据</dt><dd>Ovadia 等人在 2019 年的大规模评估中报告，包括温度缩放在内的多种方法，校准质量都会随偏移加大而下降 <a class="hs-cite" href="#ref-ovadia">11</a>。<span class="hs-claim" data-claim="cited">引述</span></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h2 id="history">一条更长的时间线</h2>
+    <div class="hs-annotated">
+      <div><p>“温度”来自统计物理。它进入机器学习的路径相当清楚：先是抽样与优化，然后是神经网络，最后才是今天的解码与校准。</p></div>
+      <aside class="hs-sidenote">玻尔兹曼本人没有把常数写成 k。把它记作 k 并称为玻尔兹曼常数，要到后来普朗克的工作。</aside>
+    </div>
+    <ol class="hs-timeline hs-timeline--dated">
+      <li data-major><time datetime="1868">1868</time><div><p class="hs-timeline__title">玻尔兹曼研究气体分子的能量分布</p><p class="hs-timeline__body">能量为 E 的状态出现的概率与 exp(−E/kT) 成正比。式 (1) 的分子正是这个形式，只是把 −E/k 换成了 logit。<a class="hs-cite" href="#ref-boltzmann">1</a></p></div></li>
+      <li><time datetime="1902">1902</time><div><p class="hs-timeline__title">吉布斯的正则系综</p><p class="hs-timeline__body">《统计力学的基本原理》把这种指数分布系统化。<a class="hs-cite" href="#ref-gibbs">2</a></p></div></li>
+      <li><time datetime="1953">1953</time><div><p class="hs-timeline__title">Metropolis 抽样</p><p class="hs-timeline__body">用随机游走从玻尔兹曼分布中抽样的蒙特卡罗方法。<a class="hs-cite" href="#ref-metropolis">3</a></p></div></li>
+      <li data-major><time datetime="1983">1983</time><div><p class="hs-timeline__title">模拟退火</p><p class="hs-timeline__body">Kirkpatrick、Gelatt 与 Vecchi 从高温开始逐步降温，在组合优化中寻找好的解。<a class="hs-cite" href="#ref-kirkpatrick">4</a></p></div></li>
+      <li><time datetime="1985">1985</time><div><p class="hs-timeline__title">玻尔兹曼机</p><p class="hs-timeline__body">Ackley、Hinton 与 Sejnowski 提出它的学习算法，温度由此进入神经网络。<a class="hs-cite" href="#ref-ackley">5</a></p></div></li>
+      <li><time datetime="1990">1990</time><div><p class="hs-timeline__title">softmax 的概率解释</p><p class="hs-timeline__body">Bridle 讨论把归一化指数作为网络输出时的概率含义。<a class="hs-cite" href="#ref-bridle">6</a></p></div></li>
+      <li data-major><time datetime="2015">2015</time><div><p class="hs-timeline__title">知识蒸馏</p><p class="hs-timeline__body">用高温软目标训练小模型。<a class="hs-cite" href="#ref-hinton">7</a></p></div></li>
+      <li><time datetime="2017">2017</time><div><p class="hs-timeline__title">温度缩放</p><p class="hs-timeline__body">单参数的事后校准成为常用基线。<a class="hs-cite" href="#ref-guo">8</a></p></div></li>
+      <li><time datetime="2018">2018</time><div><p class="hs-timeline__title">top-k 采样</p><p class="hs-timeline__body">在故事生成中只从概率最高的 k 个词里抽样。<a class="hs-cite" href="#ref-fan">9</a></p></div></li>
+      <li data-major><time datetime="2020">2020</time><div><p class="hs-timeline__title">nucleus 采样</p><p class="hs-timeline__body">截掉不可靠的长尾，再在剩下的“核”里按分布抽样。<a class="hs-cite" href="#ref-holtzman">10</a></p></div></li>
+    </ol>
+
+    <h2 id="method">方法、数据与复现</h2>
+    <p>这页上的每个数字都来自同目录下的两个脚本；页面本身由 build.py 从源文件生成，图中的柱子与曲线和表格读取的是同一份 data.json。</p>
+    <div class="repro-files hs-lane-wide">
+      <div class="hs-tree" role="group" aria-label="examples/flagship 目录">
+        <ul>
+          <li data-type="dir"><span>examples/flagship</span>
+            <ul>
+              <li><span>compute.py</span><span class="hs-tree__note">计算全部数字</span></li>
+              <li><span>sample.py</span><span class="hs-tree__note">第 3 节的代码</span></li>
+              <li><span>data.json</span><span class="hs-tree__note">compute.py 的输出</span></li>
+              <li><span>index.src.html</span><span class="hs-tree__note">页面源文件</span></li>
+              <li><span>build.py</span><span class="hs-tree__note">填入数字与静态图</span></li>
+              <li><span>index.html</span><span class="hs-tree__note">生成的页面</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <figure class="hs-terminal" aria-label="重建命令">
+        <figcaption class="hs-terminal__head"><span class="hs-terminal__title">在仓库根目录运行</span><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制命令</span></button></figcaption>
+        <pre><code><span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/flagship/compute.py &gt; examples/flagship/data.json</span>
+<span class="hs-prompt">$ </span><span class="hs-cmd">python3 examples/flagship/build.py</span></code></pre>
+        <p class="hs-terminal__meta">只依赖 Python 标准库；在 Python {{python_version}} 上验证过。</p>
+      </figure>
+    </div>
+    <aside class="hs-callout" data-kind="info">
+      <p class="hs-callout__title"><span class="hs-callout__kind">数据边界</span>哪些是算出来的，哪些是引用的</p>
+      <p>两组 logits 都是假设值；校准实验是模拟，不是对任何真实模型的测量。引用文献的结论来自原文，本文没有复现它们。</p>
+    </aside>
+
+    <section class="hs-bibliography" aria-labelledby="refs-title">
+      <h2 id="refs-title">参考文献</h2>
+      <ol>
+        <li id="ref-boltzmann">Boltzmann, L. (1868). <span class="hs-ref__title">Studien über das Gleichgewicht der lebendigen Kraft zwischen bewegten materiellen Punkten</span>. <span class="hs-ref__venue">Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften, Wien</span>.</li>
+        <li id="ref-gibbs">Gibbs, J. W. (1902). <span class="hs-ref__title">Elementary Principles in Statistical Mechanics</span>. <span class="hs-ref__venue">Charles Scribner's Sons</span>.</li>
+        <li id="ref-metropolis">Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., &amp; Teller, E. (1953). <span class="hs-ref__title">Equation of State Calculations by Fast Computing Machines</span>. <span class="hs-ref__venue">The Journal of Chemical Physics</span>, 21(6), 1087–1092.</li>
+        <li id="ref-kirkpatrick">Kirkpatrick, S., Gelatt, C. D., &amp; Vecchi, M. P. (1983). <span class="hs-ref__title">Optimization by Simulated Annealing</span>. <span class="hs-ref__venue">Science</span>, 220(4598), 671–680.</li>
+        <li id="ref-ackley">Ackley, D. H., Hinton, G. E., &amp; Sejnowski, T. J. (1985). <span class="hs-ref__title">A Learning Algorithm for Boltzmann Machines</span>. <span class="hs-ref__venue">Cognitive Science</span>, 9(1), 147–169.</li>
+        <li id="ref-bridle">Bridle, J. S. (1990). <span class="hs-ref__title">Probabilistic Interpretation of Feedforward Classification Network Outputs, with Relationships to Statistical Pattern Recognition</span>. In <span class="hs-ref__venue">Neurocomputing</span> (NATO ASI Series F, Vol. 68), Springer, 227–236.</li>
+        <li id="ref-hinton">Hinton, G., Vinyals, O., &amp; Dean, J. (2015). <span class="hs-ref__title">Distilling the Knowledge in a Neural Network</span>. <span class="hs-ref__venue">arXiv</span>:1503.02531.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1503.02531">arXiv</a></span></li>
+        <li id="ref-guo">Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). <span class="hs-ref__title">On Calibration of Modern Neural Networks</span>. <span class="hs-ref__venue">ICML 2017</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1706.04599">arXiv</a></span></li>
+        <li id="ref-fan">Fan, A., Lewis, M., &amp; Dauphin, Y. (2018). <span class="hs-ref__title">Hierarchical Neural Story Generation</span>. <span class="hs-ref__venue">ACL 2018</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1805.04833">arXiv</a></span></li>
+        <li id="ref-holtzman">Holtzman, A., Buys, J., Du, L., Forbes, M., &amp; Choi, Y. (2020). <span class="hs-ref__title">The Curious Case of Neural Text Degeneration</span>. <span class="hs-ref__venue">ICLR 2020</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1904.09751">arXiv</a></span></li>
+        <li id="ref-ovadia">Ovadia, Y., Fertig, E., Ren, J., Nado, Z., Sculley, D., Nowozin, S., Dillon, J. V., Lakshminarayanan, B., &amp; Snoek, J. (2019). <span class="hs-ref__title">Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift</span>. <span class="hs-ref__venue">NeurIPS 2019</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1906.02530">arXiv</a></span></li>
+      </ol>
+    </section>
+
+    <nav class="hs-pager" aria-label="继续阅读">
+      <a href="../essay/index.html" rel="next"><span class="hs-pager__dir">下一篇</span><span class="hs-pager__title">随笔：把论文读成地图</span></a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版。正文、公式、静态图与表格不依赖脚本；脚本只负责可拖动的图、分步舞台、目录高亮与查找，并遵循系统的“减少动态效果”设置。</p>
+    <div><h2>本页数据</h2><ul><li><a href="compute.py">compute.py</a></li><li><a href="data.json">data.json</a></li><li><a href="sample.py">sample.py</a></li></ul></div>
+    <div><h2>系统</h2><ul><li><a href="../index.html">全部示例</a></li><li><a href="../../skills/html-style/SKILL.md">SKILL.md</a></li></ul></div>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!--@json-->
+<script>
+/* Page script: one model (softmax with temperature) drives the cover instrument, the KPI strip,
+   the inline numbers, the entropy marker and the scroll stage. Static HTML already shows T = 1. */
+document.addEventListener('hs:ready', function () {
+  var HS = window.HtmlStyle, doc = document;
+  var D = JSON.parse(doc.getElementById('flagship-data').textContent);
+  function softmax(z, t) { var m = -Infinity, i; for (i = 0; i < z.length; i++) m = Math.max(m, z[i] / t); var e = z.map(function (v) { return Math.exp(v / t - m); }), s = e.reduce(function (a, b) { return a + b; }, 0); return e.map(function (v) { return v / s; }); }
+  function entropy(p) { return -p.reduce(function (a, q) { return q > 0 ? a + q * Math.log(q) : a; }, 0); }
+  function pct(v) { return (v * 100).toFixed(1) + '%'; }
+
+  /* Bars: geometry is read back from the static SVG so script and build.py share one mapping. */
+  function barSet(prefix) {
+    var bars = D.tokens.map(function (_, i) { return { rect: doc.getElementById(prefix + '-bar-' + i), label: doc.getElementById(prefix + '-val-' + i) }; });
+    var b0 = bars[0].rect, base = parseFloat(b0.getAttribute('y')) + parseFloat(b0.getAttribute('height'));
+    var p1 = softmax(D.logits, 1), ih = parseFloat(b0.getAttribute('height')) / p1[0];
+    return function (p, animate) {
+      bars.forEach(function (b, i) {
+        var h = p[i] * ih, y = base - h;
+        if (animate && HS.tween) { HS.tween(b.rect, { y: y, height: h }); HS.tween(b.label, { y: y - 7 }); }
+        else { b.rect.setAttribute('y', y); b.rect.setAttribute('height', h); b.label.setAttribute('y', y - 7); }
+        b.label.textContent = pct(p[i]);
+      });
+    };
+  }
+  var drawHero = barSet('hero'), drawStage = barSet('stage');
+
+  var svg = doc.getElementById('entropy-svg'), marker = doc.getElementById('entropy-marker'), drop = doc.getElementById('entropy-drop'), mlabel = doc.getElementById('entropy-label');
+  var sx0 = +svg.dataset.x0, sx1 = +svg.dataset.x1, sy0 = +svg.dataset.y0, sy1 = +svg.dataset.y1, hmax = +svg.dataset.hmax, tmax = +svg.dataset.tmax;
+  function moveMarker(t, H) {
+    var x = sx0 + t / tmax * (sx1 - sx0), y = sy0 + H / hmax * (sy1 - sy0);
+    marker.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+    drop.setAttribute('y2', (sy0 - y).toFixed(2));
+    mlabel.textContent = 'T = ' + t.toFixed(2) + '，H = ' + H.toFixed(3);
+    mlabel.setAttribute('text-anchor', t > 2.8 ? 'end' : 'start');
+    mlabel.setAttribute('x', t > 2.8 ? -10 : 10);
+  }
+
+  HS.explorable('#temp', {
+    compute: function (s) {
+      var p = softmax(D.logits, s.t), H = entropy(p), sorted = p.slice().sort(function (a, b) { return b - a; });
+      return { p: p, H: H, ppl: Math.exp(H), pmax: sorted[0], tail: sorted.slice(3).reduce(function (a, b) { return a + b; }, 0), p0: p[0] };
+    },
+    render: function (s, d, ctx) {
+      drawHero(d.p, ctx.source === 'preset' || ctx.source === 'reset');
+      moveMarker(s.t, d.H);
+    }
+  });
+
+  /* Scroll stage: discrete steps (IntersectionObserver), keyed bars tween between states. */
+  var stageT = doc.getElementById('stage-t'), steps = HS.$$('.hs-scrolly__step');
+  var rects = D.tokens.map(function (_, i) { return doc.getElementById('stage-bar-' + i); });
+  function showStep(step) {
+    steps.forEach(function (s) { if (s === step) s.setAttribute('data-current', ''); else s.removeAttribute('data-current'); });
+    var t = parseFloat(step.getAttribute('data-t'));
+    stageT.textContent = t.toFixed(2);
+    drawStage(softmax(D.logits, t), true);
+    rects.forEach(function (r) { if (step.hasAttribute('data-order')) r.setAttribute('data-active', ''); else r.removeAttribute('data-active'); });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) showStep(e.target); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+});
+</script>
+</body>
+</html>

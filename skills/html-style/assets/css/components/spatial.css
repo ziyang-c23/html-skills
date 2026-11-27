@@ -1,0 +1,183 @@
+/* html-style · components/spatial
+   One viewport grammar for spatial & experimental views:
+   3D viewer · Model explorer · Point cloud · Canvas · Spatial diagram ·
+   Infinite canvas (pan/zoom) · Graph explorer · Simulation view · Interactive map/scene.
+   Every viewport = stage + overlaid controls + readout + a keyboard hint + static fallback. */
+@layer components {
+
+  .hs-viewport {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: var(--hs-viewport-h, 26rem);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    isolation: isolate;
+    color-scheme: dark;
+    color: var(--color-text);
+    background:
+      radial-gradient(110% 80% at 50% 0%, color-mix(in oklab, var(--color-accent) 15%, transparent), transparent 66%),
+      var(--color-surface-tint);
+    border: var(--border-hairline) solid color-mix(in oklab, var(--color-accent) 20%, transparent);
+  }
+  .hs-viewport[data-surface="paper"] { color-scheme: inherit; background: var(--color-surface); border-color: var(--color-line-subtle); }
+  .hs-viewport__stage {
+    position: relative;
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    touch-action: none;
+    cursor: grab;
+    outline-offset: -4px;
+  }
+  .hs-viewport__stage:active { cursor: grabbing; }
+  .hs-viewport__stage > :is(canvas, svg) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .hs-viewport__stage[data-static] { cursor: default; touch-action: auto; }
+  .hs-viewport__controls {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+    z-index: var(--z-raised);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin: var(--space-3);
+    padding: var(--space-1);
+    /* Half a button + the padding: a pill on one row, a rounded block when it wraps. */
+    border-radius: calc(1.125rem + var(--space-1));
+    background: color-mix(in oklab, var(--color-canvas) 78%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: var(--border-hairline) solid var(--color-line-subtle);
+  }
+  .hs-viewport__controls .hs-icon-button { inline-size: 2.25rem; block-size: 2.25rem; color: var(--color-text); }
+  /* Divider between the button groups hs-spatial.js generates (directions · zoom · fit / reset). */
+  .hs-viewport__sep { inline-size: 1px; block-size: 1.5rem; margin-inline: var(--space-1); background: var(--color-line); }
+  /* Touch: the comfortable 44px target. */
+  @media (pointer: coarse) {
+    .hs-viewport__controls { border-radius: calc(var(--target-comfort) / 2 + var(--space-1)); }
+    .hs-viewport__controls .hs-icon-button { inline-size: var(--target-comfort); block-size: var(--target-comfort); }
+  }
+  .hs-viewport__readout {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    z-index: var(--z-raised);
+    margin: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--color-canvas) 78%, transparent);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    pointer-events: none;
+  }
+  .hs-viewport__readout b { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-viewport__hint {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    z-index: var(--z-raised);
+    margin: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    pointer-events: none;
+  }
+  /* When both sit on the top edge, the hint (left) and the readout (right) each keep to their half,
+     so they never meet; a lone readout or hint keeps its natural width. */
+  @media (min-width: 480px) {
+    .hs-viewport:has(> .hs-viewport__hint) > .hs-viewport__readout,
+    .hs-viewport:has(> .hs-viewport__readout) > .hs-viewport__hint { max-inline-size: calc(50% - var(--space-3) * 1.5); }
+  }
+  .hs-viewport__hint kbd { font-size: 0.85em; background: transparent; color: var(--color-text); }
+  .hs-viewport + figcaption, .hs-viewport ~ figcaption { margin-top: var(--space-3); }
+
+  /* Narrow screens: the overlays leave the stage and stack under it — controls, readout, hint,
+     legend — so nothing covers the picture and nothing overlaps. The stage keeps
+     --hs-viewport-h; the viewport grows by the rows. */
+  @media (max-width: 479.98px) {
+    .hs-viewport { grid-template-rows: auto; min-block-size: 0; }
+    .hs-viewport:has(> :is(.hs-viewport__controls, .hs-viewport__readout, .hs-viewport__hint, .hs-map-legend)) { padding-block-end: var(--space-3); }
+    .hs-viewport__stage { grid-area: 1 / 1; min-block-size: var(--hs-viewport-h, 26rem); }
+    .hs-viewport__controls { grid-area: 2 / 1; margin: var(--space-3) var(--space-3) 0; }
+    .hs-viewport__sep { display: none; } /* the bar may wrap here; a divider would start a row */
+    .hs-viewport__readout { grid-area: 3 / 1; justify-self: start; margin: var(--space-2) var(--space-3) 0; padding: 0; background: none; }
+    .hs-viewport__hint { grid-area: 4 / 1; margin: var(--space-2) var(--space-3) 0; }
+    .hs-map-legend { grid-area: 5 / 1; justify-self: start; margin: var(--space-2) var(--space-3) 0; }
+  }
+
+  /* Infinite canvas: the world layer is transformed, the grid is drawn in screen space */
+  .hs-infinite .hs-viewport__stage {
+    background-image:
+      radial-gradient(circle, color-mix(in oklab, var(--color-text) 20%, transparent) 1px, transparent 1.4px);
+    background-size: calc(28px * var(--hs-zoom, 1)) calc(28px * var(--hs-zoom, 1));
+    background-position: var(--hs-pan-x, 0) var(--hs-pan-y, 0);
+  }
+  .hs-world { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; translate: var(--hs-pan-x, 0) var(--hs-pan-y, 0); scale: var(--hs-zoom, 1); will-change: auto; }
+  /* The world box itself is 0 × 0, so the reset's max-width: 100% would collapse svg / img children to nothing. */
+  .hs-world > * { max-inline-size: none; }
+  .hs-world__card {
+    position: absolute;
+    inline-size: 15rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-raised);
+    border: var(--border-hairline) solid var(--color-line-subtle);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    box-shadow: var(--shadow-raised);
+  }
+  .hs-world__card h3 { font-size: var(--text-base); margin-bottom: var(--space-2); }
+
+  /* Graph explorer */
+  .gx-edge { stroke: var(--color-line-strong); stroke-width: 1.25; opacity: 0.7; }
+  .gx-edge[data-active] { stroke: var(--color-accent); stroke-width: var(--border-strong); opacity: 1; }
+  .gx-node { cursor: pointer; }
+  .gx-node circle { fill: var(--color-surface-raised); stroke: var(--color-accent); stroke-width: var(--graphic-stroke); transition: r var(--duration-fast) var(--ease-standard); }
+  .gx-node text { fill: var(--color-text); font-size: calc(var(--hs-fs, var(--text-2xs)) * var(--hs-k, 1)); font-family: var(--font-sans); paint-order: stroke; stroke: var(--color-surface-tint); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  /* A label that found no free spot (hs-spatial.js); it shows while its node is hovered, focused or selected. */
+  .gx-node text[data-hidden] { visibility: hidden; }
+  .gx-node[data-group="1"] circle { stroke: var(--color-data-1); }
+  .gx-node[data-group="2"] circle { stroke: var(--color-data-2); }
+  .gx-node[data-group="3"] circle { stroke: var(--color-data-3); }
+  .gx-node[data-group="4"] circle { stroke: var(--color-data-4); }
+  .gx-node[data-group="5"] circle { stroke: var(--color-data-5); }
+  /* Selected = filled dot. */
+  .gx-node[data-active] circle { fill: var(--color-accent); stroke: var(--color-text-strong); }
+  /* The hit area (≥ 24px) and the focus ring are circles too; these rules come after the dot's. */
+  .gx-node circle.gx-hit { fill: none; stroke: none; pointer-events: all; }
+  .gx-node circle.gx-ring { fill: none; stroke: var(--color-focus); stroke-width: var(--focus-width); visibility: hidden; }
+  /* Keyboard focus = the system ring (--color-focus, --focus-width, --focus-offset from the dot),
+     drawn as an SVG circle instead of the rectangular outline; a dimmed node is undimmed. */
+  .gx-node:focus-visible { outline: none; opacity: 1; }
+  .gx-node:focus-visible circle.gx-ring { visibility: visible; }
+  @media (forced-colors: active) { .gx-node:focus-visible { outline: var(--focus-width) solid; outline-offset: var(--focus-offset); } }
+
+  /* Simulation view: stage + transport row */
+  .hs-sim { display: grid; gap: var(--space-4); }
+  .hs-transport { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .hs-transport__time { margin-inline-start: auto; color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .hs-transport .hs-range { flex: 1 1 12rem; }
+
+  /* Interactive map / scene: legend overlay */
+  .hs-map-legend {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    z-index: var(--z-raised);
+    margin: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--color-canvas) 82%, transparent);
+    font-size: var(--text-xs);
+  }
+
+  /* CSS 3D card scene (restrained spatial motion) */
+  .hs-scene3d { perspective: 1100px; perspective-origin: 50% 35%; }
+  .hs-scene3d__object { transform-style: preserve-3d; rotate: x var(--hs-rx, -14deg); transition: rotate var(--duration-scene) var(--ease-spring-expressive); }
+  .hs-scene3d__object > * { backface-visibility: hidden; }
+  /* A view change is spatial movement: under reduced motion the object switches angle at once. */
+  :root[data-motion-state="reduce"] .hs-scene3d__object { transition: none; }
+}

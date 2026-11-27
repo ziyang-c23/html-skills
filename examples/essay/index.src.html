@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>把论文读成地图 · html-style</title>
+<meta name="description" content="一篇随笔：把论文读成“问题、机制、证据、边界”四站的地图，用《Attention Is All You Need》试走一次，并提议一种笔记格式。">
+<script>(function(d){try{var s=localStorage,t=s.getItem('html-style:theme'),m=s.getItem('html-style:motion'),a=s.getItem('html-style:ambient');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(m==='reduce'||m==='full')d.setAttribute('data-motion',m);if(a==='paused')d.setAttribute('data-ambient','paused')}catch(e){}var o=d.getAttribute('data-motion'),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-motion-state',o==='reduce'||o==='full'?o:(r?'reduce':'full'))})(document.documentElement)</script>
+<link rel="stylesheet" href="../../skills/html-style/assets/css/html-style.css">
+<style>
+@layer page {
+  /* ===== Voice: a serif essay; apparatus (kicker, byline, notes, controls) stays sans ===== */
+  .essay :is(h2, h3) { font-family: var(--font-serif); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-cjk-heading); }
+  .essay > h2, .essay-run > h2 { font-size: var(--text-2xl); }
+  .essay h3 { font-size: var(--text-xl); }
+  .essay :is(.hs-dropcap, p:not([class])), .essay .hs-annotated > div > p:not([class]) { line-break: strict; }
+  /* Justify only on wider viewports; on phones Latin words would open awkward gaps. */
+  @media (min-width: 768px) {
+    .essay :is(.hs-dropcap, p:not([class])), .essay .hs-annotated > div > p:not([class]) { text-align: justify; }
+  }
+  /* data-voice resizes every p/li it contains (editorial.css:78 outranks component classes);
+     restore the components this page uses. */
+  .essay .hs-kicker { font-size: var(--text-sm); line-height: var(--leading-snug); font-family: var(--font-sans); }
+  .essay .hs-dek { font-size: var(--text-lg); line-height: var(--leading-snug); }
+  .essay .hs-pullquote { font-size: var(--text-xl); line-height: var(--leading-snug); }
+
+  /* ===== Opening: a centred, typographic feature head ===== */
+  .essay-head {
+    grid-column: wide;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-8) var(--space-4);
+    text-align: center;
+  }
+  .essay-head .hs-kicker { justify-content: center; }
+  .essay-title {
+    max-width: none;
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-cjk-heading);
+  }
+  .essay-title > span { display: inline-block; }
+  .essay-head .hs-dek { max-width: 27em; text-wrap: balance; }
+  .essay-byline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .essay-byline > div { display: flex; align-items: baseline; gap: var(--space-2); }
+  .essay-byline dt { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+  .essay-byline dd { color: var(--color-text-strong); font-variant-numeric: tabular-nums; }
+
+  /* Reading depth (works only with JS, so it is hidden without it) */
+  .essay-depth { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); font-family: var(--font-sans); }
+  .essay-depth__label { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .essay .essay-depth__hint { max-width: 36em; color: var(--color-text-muted); font-size: var(--text-xs); line-height: var(--leading-snug); }
+  :root:not(.hs-js) .essay-depth { display: none; }
+
+  /* ===== The map: the page's one bold element ===== */
+  .essay-map .hs-figure__frame > svg { inline-size: 100%; block-size: auto; }
+  .map-svg { font-family: var(--font-sans); }
+  .map-svg--wide { --hs-k: 1.2; }   /* fallback scale for constant-size labels without JS */
+  .map-svg--tall { --hs-k: 1.7; display: none; }
+  @media (max-width: 767.98px) {
+    .map-svg--wide { display: none; }
+    .map-svg--tall { display: block; }
+  }
+  .map-neat { fill: none; stroke: var(--color-line); stroke-width: calc(var(--border-hairline) * var(--hs-k, 1)); }
+  .map-neat--inner { stroke: var(--color-line-subtle); }
+  .map-tick { stroke: var(--color-line); stroke-width: calc(var(--border-hairline) * var(--hs-k, 1)); }
+  .map-contour { fill: none; stroke: var(--color-line); stroke-width: calc(var(--border-hairline) * var(--hs-k, 1)); opacity: 0.8; }
+  .map-contour--index { stroke: var(--color-line-strong); opacity: 0.5; stroke-width: calc(var(--graphic-stroke) * var(--hs-k, 1)); }
+  .map-hatch { stroke: var(--color-line); stroke-width: calc(var(--border-hairline) * var(--hs-k, 1)); }
+  .map-unsurveyed { stroke: none; }
+  .map-void { fill: var(--color-text-muted); font-size: calc(var(--text-sm) * var(--hs-k, 1)); letter-spacing: var(--tracking-cjk-heading); paint-order: stroke; stroke: var(--color-canvas); stroke-width: calc(var(--space-2) * var(--hs-k, 1)); stroke-linejoin: round; }
+  .map-note { fill: var(--color-text-muted); font-size: calc(var(--text-xs) * var(--hs-k, 1)); paint-order: stroke; stroke: var(--color-canvas); stroke-width: calc(var(--space-1) * var(--hs-k, 1)); stroke-linejoin: round; }
+  .map-north { fill: var(--color-accent); }
+
+  .map-node, .map-leg, .map-frontier, .map-return { --hs-series: var(--color-data-1); transition: opacity var(--duration-fast) var(--ease-standard); }
+  :is(.map-node, .map-leg, .map-frontier, .map-return)[data-role="mechanism"] { --hs-series: var(--color-data-2); }
+  :is(.map-node, .map-leg, .map-frontier, .map-return)[data-role="evidence"] { --hs-series: var(--color-data-4); }
+  :is(.map-node, .map-leg, .map-frontier, .map-return)[data-role="boundary"] { --hs-series: var(--color-data-3); }
+
+  .map-leg {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: calc(var(--graphic-stroke-bold) * var(--hs-k, 1));
+    stroke-linecap: round;
+    transition: stroke var(--duration-fast) var(--ease-standard), stroke-width var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+  }
+  /* The one orchestrated motion: the route is drawn once, leg after leg, within one story duration.
+     Gated exactly like motion.css (.hs-motion-ready + full) — reduce or no JS shows the whole route. */
+  :root.hs-motion-ready[data-motion-state="full"] .map-leg.hs-draw {
+    transition:
+      stroke-dashoffset calc(var(--duration-story) * var(--hs-leg-dur, 1)) var(--hs-leg-ease, var(--ease-in-out)) calc(var(--duration-story) * var(--hs-leg-start, 0)),
+      stroke var(--duration-fast) var(--ease-standard), stroke-width var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+  }
+  .map-leg[data-active] { stroke: var(--hs-series); stroke-width: calc(var(--graphic-stroke-bold) * 1.6 * var(--hs-k, 1)); }
+  .map-frontier { fill: none; stroke: var(--hs-series); stroke-width: calc(var(--graphic-stroke) * var(--hs-k, 1)); stroke-dasharray: calc(var(--space-2) * var(--hs-k, 1)) calc(var(--space-1) * 1.5 * var(--hs-k, 1)); }
+  .map-frontier[data-active] { stroke-width: calc(var(--graphic-stroke-bold) * var(--hs-k, 1)); }
+  .map-return { fill: none; stroke: var(--color-text-muted); stroke-width: calc(var(--graphic-stroke) * var(--hs-k, 1)); stroke-linecap: round; stroke-dasharray: 0 calc(var(--space-2) * var(--hs-k, 1)); }
+  .map-return[data-active] { stroke: var(--hs-series); }
+
+  .map-halo { fill: var(--hs-series); opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+  .map-node[data-active] .map-halo { opacity: 0.2; }
+  .map-mark { fill: var(--color-canvas); stroke: var(--hs-series); stroke-width: calc(var(--graphic-stroke-bold) * var(--hs-k, 1)); stroke-linejoin: round; }
+  .map-mark--ghost { stroke: none; }
+  .map-pass { fill: none; stroke: var(--hs-series); stroke-width: calc(var(--graphic-stroke-bold) * var(--hs-k, 1)); stroke-linecap: round; }
+  .map-dot { fill: var(--hs-series); }
+  .map-name {
+    fill: var(--color-text-strong);
+    font-family: var(--font-serif);
+    font-size: calc(var(--text-lg) * var(--hs-k, 1));
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-cjk-heading);
+    paint-order: stroke;
+    stroke: var(--color-canvas);
+    stroke-width: calc(var(--space-2) * var(--hs-k, 1));
+    stroke-linejoin: round;
+  }
+  .map-sub { fill: var(--color-text-muted); font-size: calc(var(--text-xs) * var(--hs-k, 1)); paint-order: stroke; stroke: var(--color-canvas); stroke-width: calc(var(--space-1) * 1.5 * var(--hs-k, 1)); stroke-linejoin: round; }
+  /* Highlight by subtraction: the other stations recede; their names stay readable. */
+  .map-svg:has([data-active]) :is(.map-leg, .map-return, .map-frontier):not([data-active]),
+  .map-svg:has([data-active]) .map-node:not([data-active]) :is(.map-mark, .map-pass, .map-dot) { opacity: 0.28; }
+  .map-svg:has([data-active]) .map-node:not([data-active]) :is(.map-name, .map-sub) { opacity: 0.55; }
+  .map-mark, .map-pass, .map-dot, .map-name, .map-sub { transition: opacity var(--duration-fast) var(--ease-standard); }
+
+  /* ===== A run of prose with a sticky locator map in the margin lane (≥ 1200px) ===== */
+  .essay-run { margin-top: var(--space-9); }
+  .essay-locator { display: none; }
+  @media (min-width: 1200px) {
+    .essay-run { grid-column: text-start / margin-end; display: grid; grid-template-columns: subgrid; align-content: start; }
+    .essay-run > * { grid-column: text; }
+    .essay-run > .essay-locator {
+      display: grid;
+      gap: var(--space-2);
+      grid-column: margin;
+      grid-row: 1 / span 60;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-7));
+      margin-top: var(--space-2);
+    }
+  }
+  .essay .essay-locator__note { color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--leading-snug); }
+  .map-svg--locator .map-name { font-size: calc(var(--text-sm) * var(--hs-k, 1)); }
+
+  /* ===== Small editorial details ===== */
+  .essay-epigraph { margin-top: var(--space-8); padding: 0; border: 0; }
+  .essay-epigraph + .hs-dropcap { margin-top: var(--space-7); }
+  .essay .hs-key { font-family: var(--font-sans); font-size: 0.94em; }
+  .walk-step > .hs-key:first-child { margin-inline-end: var(--space-2); }
+  .essay .hs-spine__role::after, .essay .hs-slots dt::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-start: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--hs-series, transparent);
+    vertical-align: 0.08em;
+  }
+  .essay [data-role="problem"] { --hs-series: var(--color-data-1); }
+  .essay [data-role="mechanism"] { --hs-series: var(--color-data-2); }
+  .essay [data-role="evidence"] { --hs-series: var(--color-data-4); }
+  .essay [data-role="limits"], .essay [data-role="boundary"] { --hs-series: var(--color-data-3); }
+  .essay .hs-claim-card .hs-slots dd { font-size: var(--text-sm); }
+  .essay .hs-evidence-links { margin-top: var(--space-1); }
+  .note-field { font-size: var(--text-sm); }
+  .essay .note-field { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text); }
+  .note-field b { margin-inline-end: var(--space-3); color: var(--color-text-strong); font-family: var(--font-sans); font-weight: var(--weight-semibold); }
+  .essay-open { display: grid; gap: var(--space-5); }
+  .essay-open dt { font-family: var(--font-serif); font-size: var(--text-lg); }
+  .essay-open dd { margin-top: var(--space-2); color: var(--color-text); }
+  .essay .hs-sidenote, .essay .hs-margin { font-family: var(--font-sans); }
+  .essay .hs-asterism + * { margin-top: 0; }
+  .essay .hs-annotated:has(> .hs-claim-card) { margin-top: var(--space-6); }
+  .note-field + .note-field { margin-top: var(--space-3); }
+  .essay-template > summary { color: var(--color-accent); font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .essay-template[open] > summary { margin-bottom: var(--space-3); }
+  .essay .hs-footnotes { margin-top: var(--space-9); padding-top: var(--space-6); border-top: var(--border-hairline) solid var(--color-line); }
+  .essay .hs-footnotes > p { margin-bottom: var(--space-4); }
+  .essay .hs-bibliography { margin-top: var(--space-8); }
+
+  @media print {
+    .essay-run { display: block; }
+    .essay-locator, .essay-depth, .map-svg--tall { display: none !important; }
+    .map-svg--wide { display: block !important; }
+    [data-depth] [data-layer] { display: revert !important; }
+  }
+}
+</style>
+<script src="../../skills/html-style/assets/js/html-style.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-navigation.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-reading.js" defer></script>
+<script src="../../skills/html-style/assets/js/hs-motion.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="../index.html"><span class="hs-brand__mark" aria-hidden="true">✦</span>html-style<span class="hs-brand__sub">design system</span></a>
+    <nav class="hs-nav" aria-label="示例">
+      <a href="../flagship/index.html">温度</a>
+      <a href="index.html" aria-current="page">随笔</a>
+      <a href="../paper-notes/index.html">论文笔记</a>
+      <a href="../tutorial/index.html">教程</a>
+      <a href="../motion-lab/index.html">动效</a>
+      <a href="../interaction-lab/index.html">交互</a>
+    </nav>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<article class="hs-article essay" id="essay" data-voice="serif" data-hs="keys" data-hs-anchors aria-labelledby="essay-title">
+
+  <header class="essay-head">
+    <p class="hs-kicker"><span>随笔</span><span>读论文的方法</span></p>
+    <h1 class="essay-title" id="essay-title"><span>把论文</span><span>读成地图</span></h1>
+    <p class="hs-dek">读完一篇论文，我们常常只带走一个结论。这篇随笔想换一种读法：把它读成一张只有四个地名的地图——问题、机制、证据、边界；再顺着这张地图，提议一种记笔记的格式。</p>
+    <dl class="essay-byline">
+      <div><dt>作者</dt><dd>html-style 示例</dd></div>
+      <div><dt>写于</dt><dd><time datetime="2026-11-23">2026-11-23</time></dd></div>
+      <div><dt>篇幅</dt><dd>约 {{chars.deep}} 字</dd></div>
+    </dl>
+    <div class="essay-depth" data-hs="depth" data-target="#essay" role="radiogroup" aria-labelledby="depth-label" aria-describedby="depth-hint">
+      <span class="essay-depth__label" id="depth-label">阅读深度</span>
+      <div class="hs-segmented">
+        <label><input type="radio" name="depth" value="skim"><span>略读</span></label>
+        <label><input type="radio" name="depth" value="read" checked><span>通读</span></label>
+        <label><input type="radio" name="depth" value="deep"><span>细读</span></label>
+      </div>
+      <p class="essay-depth__hint" id="depth-hint">略读只留每节的主张，约 {{chars.skim}} 字；通读约 {{chars.read}} 字；细读再展开几段旁支。</p>
+    </div>
+  </header>
+
+  <!--@count:start-->
+  <figure class="hs-figure hs-figure--wide essay-map" id="map" data-hs="draw">
+    <div class="hs-figure__frame"><!--@svg:map-wide--><!--@svg:map-tall--></div>
+    <figcaption><span class="hs-label">图 1</span>一篇论文的地形（示意）。路线从<span class="hs-key" data-series="1" data-hs-target=".map-svg [data-role=problem]">问题</span>出发，翻过<span class="hs-key" data-series="2" data-hs-target=".map-svg [data-role=mechanism]">机制</span>所在的山口，登上<span class="hs-key" data-series="4" data-hs-target=".map-svg [data-role=evidence]">证据</span>所在的测量点，停在<span class="hs-key" data-series="3" data-hs-target=".map-svg [data-role=boundary]">边界</span>旁；边界以外是未勘察的空白。点状的回程线留到结尾再说。等高线只为构图而画，不代表任何数据。</figcaption>
+  </figure>
+
+  <div class="hs-epigraph hs-lane-page essay-epigraph">
+    <p>地图并不是它所描绘的疆域；可是一张画对了的地图，与疆域有着相似的结构——地图的用处，正来自这里。</p>
+    <footer>大意译自 Alfred Korzybski《<span lang="en">Science and Sanity</span>》（1933）<a class="hs-cite" href="#ref-korzybski">1</a></footer>
+  </div>
+
+  <p class="hs-dropcap">合上一篇论文的时候，我们手里通常只剩下一句话：某个方法，在某个任务上，比别的方法好。这句话被抄进笔记，几个月后再翻到，它几乎什么也说不出来——它记下了终点，却没有记下这个终点是怎样走到的，也没有记下从这里还能走到哪里。</p>
+
+  <p data-layer="read">这不全怪记性。论文本来就是按“结论优先”写成的：摘要把最亮眼的结果放在最前面，引言用一段话宣布贡献，读者的目光自然被引向终点。可是一个孤立的终点没有方向。等到真的需要它——想复现，想比较，想决定要不要用——我们只好重新打开 PDF，从山脚再爬一遍。</p>
+
+  <div class="hs-annotated" data-layer="read">
+    <div>
+      <p>Chris Olah 和 Shan Carter 在《<span lang="en">Research Debt</span>》里描述过一种相近的处境：一个领域里如果没有人花力气把想法解释清楚，每个后来的人就得独自付一遍理解的代价，这些代价会像债务一样越积越多<a class="hs-cite" href="#ref-olah">2</a><a class="hs-noteref" href="#sn-1" aria-label="注释 1">1</a>。他们谈的是写作者和整个领域；落到一个读者身上，我想也有一笔小小的债：读完一篇论文，如果没有把理解留成一个可以重走的形状，下一次就得再付一遍。<span class="hs-claim" data-claim="inferred">我的引申</span></p>
+    </div>
+    <aside class="hs-sidenote" id="sn-1" data-n="1">这篇文章发表在 Distill 上。两位作者主张，把已有的想法解释清楚——他们称之为“提炼”——本身就是一种研究工作。</aside>
+  </div>
+
+  <p>这篇随笔想说的，就是这个“可以重走的形状”。我现在试着把每一篇论文都读成一张地图。地图上只有四个地名，而且总按同一个顺序走过。</p>
+
+  <div class="essay-run hs-flow">
+    <h2 id="four-places">四个地名</h2>
+
+    <p>第一站是<span class="hs-key" data-series="1" data-hs-target=".map-svg [data-role=problem]">问题</span>。这里的问题不是论文的“任务”，而是那个让人不满足的缺口：在这篇论文之前，什么做不到，什么做得太慢，什么做到了却说不清为什么。读出问题，就知道作者从哪里出发，又为什么非走这一趟不可。</p>
+
+    <p>第二站是<span class="hs-key" data-series="2" data-hs-target=".map-svg [data-role=mechanism]">机制</span>。机制回答“为什么这样做会有用”。它不是那张架构图，而是架构图背后的那个“因为”：哪一个改动，经由哪一条因果链，填上了哪一个缺口。一篇论文可以有很多部件，真正承重的往往只有一两个<a class="hs-noteref" href="#fn-2" id="fnref-2" aria-label="注释 2">2</a>。</p>
+
+    <p>第三站是<span class="hs-key" data-series="4" data-hs-target=".map-svg [data-role=evidence]">证据</span>。证据回答“我们怎么知道”。终点处更高的分数是一种证据，但它只证明了终点，没有证明路线。更有分量的，是那些检验机制的实验：假如机制是错的，哪一个实验会得出不一样的结果？</p>
+
+    <p>最后一站是<span class="hs-key" data-series="3" data-hs-target=".map-svg [data-role=boundary]">边界</span>。机制依赖假设，证据只覆盖有限的条件；把这些假设和条件连起来，就是边界。边界以内，结论有证据撑着；边界以外，并不是“结论不成立”，而是“还没有人去看过”。</p>
+
+    <p data-layer="read">Bret Victor 在《<span lang="en">Explorable Explanations</span>》里写到主动的读者：他们提问，设想别的可能，质疑作者的假设，把具体的例子推广开，也为抽象的结论找一个具体的例子<a class="hs-cite" href="#ref-victor">3</a>。放在这张地图上，这些动作大多发生在边界附近。读到边界，读者才真正开始和作者说话。</p>
+
+    <p class="hs-pullquote">一篇论文读完之后留下的，不该只是一个结论，而该是一条还能再走一遍的路。</p>
+
+    <p data-layer="read">为什么是地图，不是摘要？摘要像一张明信片，只拍下终点的风景；地图不在乎风景，它在乎哪里连着哪里。题记里 Korzybski 提醒过：地图不是疆域，我的笔记当然也不是论文本身。可地图之所以有用，正因为它保留了结构——下一次，顺着它就能自己走回去。</p>
+
+    <p data-layer="deep">这四站并不新鲜。Stephen Toulmin 在 1958 年的《<span lang="en">The Uses of Argument</span>》里，把一个论证拆成主张、根据、保证、支撑、限定与反驳<a class="hs-cite" href="#ref-toulmin">4</a>。拿来对照：机制像“保证”，是把根据和主张连起来的那个“因为”；终点的分数是“根据”；检验机制的实验更像“支撑”，它撑住的是保证本身；边界则对应“限定”与“反驳”。这只是我自己的对照，Toulmin 讨论的是一般的论证，不是论文。</p>
+
+    <p data-layer="deep">它也不打算取代别的读法。S. Keshav 在《<span lang="en">How to Read a Paper</span>》里建议把一篇论文读三遍，一遍比一遍深<a class="hs-cite" href="#ref-keshav">5</a>。三遍读法回答“读多深”，地图回答“读到的东西放在哪里”。这一页开头的阅读深度开关，借的就是前一个意思。</p>
+
+    <h2 id="walk">试走一次：《<span lang="en">Attention Is All You Need</span>》</h2>
+
+    <p>拿一篇几乎人人都读过的论文来试：Vaswani 等人发表在 2017 年 NeurIPS（当时还叫 NIPS）上的 Transformer 论文<a class="hs-cite" href="#ref-vaswani">6</a>。我只写定性的路线，不复述任何分数；括号里是原文的章节与表格编号，方便回去核对。</p>
+
+    <p class="walk-step" id="walk-problem" data-layer="read"><span class="hs-key" data-series="1" data-hs-target=".map-svg [data-role=problem]">问题</span>当时做机器翻译这一类序列转导任务，主流模型建立在循环网络之上，再配上注意力。循环意味着计算必须沿着序列一个位置接一个位置地进行，同一个训练样本内部很难并行，序列越长，这个限制越要紧（§1）。另一层不满是，相距很远的两个位置之间，信号要经过很多步才能传到（§4）。</p>
+
+    <p class="walk-step" id="walk-mechanism" data-layer="read"><span class="hs-key" data-series="2" data-hs-target=".map-svg [data-role=mechanism]">机制</span>论文的回答是把循环和卷积都拿掉，只留下注意力。自注意力让每个位置一步就能看到所有位置，于是同一层里的计算可以并行，任意两个位置之间的路径也缩短为常数步（§4，表 1）。拿掉了循环，顺序信息就要靠额外加入的位置编码来提供（§3.5）。</p>
+
+    <p data-layer="deep">细看，还有两个小部件也在承重。一是缩放：点积在进入 softmax 之前要除以 <math><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></math>，<math><msub><mi>d</mi><mi>k</mi></msub></math> 是键向量的维度。作者的理由是：若查询与键的各分量是均值为 0、方差为 1 的独立随机变量，它们点积的方差就是 <math><msub><mi>d</mi><mi>k</mi></msub></math>；维度一大，点积的数值随之变大，会把 softmax 推进梯度极小的区域（§3.2.1）。二是多头：把注意力拆成几组并行的“头”，让模型能同时关注来自不同表示子空间的信息（§3.2.2）。</p>
+
+    <p class="walk-step" id="walk-evidence" data-layer="read"><span class="hs-key" data-series="4" data-hs-target=".map-svg [data-role=evidence]">证据</span>证据分两类。第一类检验终点：在 WMT 2014 的英德、英法两个翻译任务上，英德的成绩超过了此前报告的最好结果，连集成模型也算在内；英法的成绩超过了此前所有的单模型；训练成本只是文献中最好模型的一小部分（§6.1，表 2）<a class="hs-noteref" href="#fn-3" id="fnref-3" aria-label="注释 3">3</a>。第二类检验路线：表 3 在英德开发集上逐项改动模型——只用一个注意力头时，质量比最好的设置差，头太多也会变差；把键的维度调小，质量下降；把正弦位置编码换成可学习的位置嵌入，结果几乎没有变化（§6.2）。</p>
+
+    <p data-layer="read">我更愿意记下第二类。第一类告诉我 Transformer 到了哪里；第二类告诉我，路上哪几段真的承重，哪几段换一条路也能到——正弦编码就属于后者。<span class="hs-claim" data-claim="inferred">我的判断</span></p>
+
+    <p class="walk-step" id="walk-boundary" data-layer="read"><span class="hs-key" data-series="3" data-hs-target=".map-svg [data-role=boundary]">边界</span>论文自己也画了几条线。自注意力每层的计算量随序列长度按平方增长；作者指出，当序列长度小于表示维度时，它比循环层更快——这在当时句子级的翻译里通常成立；对于很长的输入，他们建议只在一个局部邻域里做注意力，并把它留给以后的工作（§4）。证据集中在文本上，即翻译，加上英语成分句法分析；推广到图像、音频、视频，在结论里被列为计划（§6.3，§7）。还有一处我会标成“未勘察”<a class="hs-noteref" href="#fn-4" id="fnref-4" aria-label="注释 4">4</a>：作者选择正弦编码，是因为它“可能”让模型外推到比训练时更长的序列——这是一个理由，不是实验结果（§3.5）。</p>
+
+    <hr class="hs-asterism">
+
+    <p>回头看，这张地图上最有用的不是那几个分数，而是机制与证据之间的那一段路：哪些“因为”被实验检验过，哪些只给了理由。在这篇论文里，多头有消融；缩放和正弦编码的外推，给出的是理由，不是对照实验。下次再听到“注意力能处理任意长的序列”，我会先回到边界那一站看看。</p>
+
+    <aside class="essay-locator" aria-hidden="true" data-hs-fit-scope>
+      <!--@svg:locator-->
+      <p class="essay-locator__note">位置图。正文里带色点的词，会在这里点亮对应的一站。</p>
+    </aside>
+  </div>
+
+  <h2 id="proposal">一种笔记格式（提议）</h2>
+
+  <p>由此，我想提议一种很小的笔记格式，暂且叫它“地图笔记”。它只有两层：上面一条链，四行，每行一句话，对应四个地名；下面是几张主张卡，每张只记一个主张，和支撑它的那一段路。</p>
+
+  <p data-layer="read">链负责方向感。读完先写它：写不出来，说明还没读懂；写得出来，以后扫一眼，就知道这篇论文从哪里出发、在哪里停下。主张卡负责可核查：每张卡写明主张依赖哪一个机制，证据在原文的什么位置，边界在哪里，以及我对它有几分把握——是引述作者的结论，是我自己的推断，还是只是猜测。</p>
+
+  <p data-layer="deep">主张卡的想法，有一部分来自 Niklas Luhmann 的卡片盒。这位社会学家用卡片做了几十年笔记：每张卡片有固定的编号，新卡片可以插在相关的卡片后面长出分支，卡片之间靠编号互相指引。他在 1981 年的一篇文章里，把卡片盒描述成一个可以与之交流的伙伴<a class="hs-cite" href="#ref-luhmann">8</a>。我借来的只有一点：一条笔记有多大用处，很大程度上取决于它连着什么。所以整份笔记的最后留一格“路标”，写它和哪些别的地图相连。</p>
+
+  <h3 id="note-example">示例：《<span lang="en">Attention Is All You Need</span>》的地图笔记</h3>
+
+  <div class="hs-annotated">
+    <ol class="hs-spine" aria-label="链：这篇论文的四站">
+      <li data-role="problem"><span class="hs-spine__role">问题</span><span class="hs-spine__text">循环网络只能逐位置计算，样本内部难以并行；远处的两个位置之间路径太长。<a href="#walk-problem" aria-label="回到上文：问题">上文</a></span></li>
+      <li data-role="mechanism"><span class="hs-spine__role">机制</span><span class="hs-spine__text">只用注意力：任意两个位置一步相连，同一层可以并行；顺序靠位置编码补上。<a href="#walk-mechanism" aria-label="回到上文：机制">上文</a></span></li>
+      <li data-role="evidence"><span class="hs-spine__role">证据</span><span class="hs-spine__text">翻译质量与训练成本（表 2）检验终点；变体实验（表 3）检验多头与键的维度。<a href="#walk-evidence" aria-label="回到上文：证据">上文</a></span></li>
+      <li data-role="limits"><span class="hs-spine__role">边界</span><span class="hs-spine__text">计算量随序列长度平方增长；证据只覆盖文本；正弦编码的外推没有检验。<a href="#walk-boundary" aria-label="回到上文：边界">上文</a></span></li>
+    </ol>
+    <aside class="hs-margin">四站的颜色与图 1 一致。每行末尾的“上文”，回到试走时对应的那一段。</aside>
+  </div>
+
+  <div class="hs-annotated" data-layer="read">
+    <article class="hs-claim-card" aria-labelledby="card-1">
+      <p class="hs-claim-card__claim" id="card-1">只用注意力、不用循环，也能把翻译做好，而且训练可以在序列内部并行。</p>
+      <dl class="hs-slots">
+        <div data-role="mechanism"><dt>机制</dt><dd>自注意力让任意两个位置一步相连；没有循环，同一层之内没有先后依赖。</dd></div>
+        <div data-role="evidence"><dt>证据</dt><dd>两项翻译任务的质量与训练成本（§6.1，表 2）。复杂度与路径长度的对比（§4，表 1）是分析，不是实验。</dd></div>
+        <div data-role="boundary"><dt>边界</dt><dd>每层计算量随序列长度平方增长；很长的输入怎么办，留作以后的工作（§4）。</dd></div>
+        <div><dt>把握</dt><dd><span class="hs-claim" data-claim="cited">引述</span>结论来自原文的实验，我没有复现。</dd></div>
+      </dl>
+      <p class="hs-evidence-links"><span class="hs-visually-hidden">证据位置：</span><a href="#ref-vaswani">原文 §6.1 表 2</a><a href="#ref-vaswani">原文 §4 表 1</a><a href="#walk-evidence">上文的“证据”一段</a></p>
+    </article>
+    <aside class="hs-margin">主张卡只记一个主张。写成一句能被反驳的话，后面几格才有东西可填。</aside>
+  </div>
+
+  <div class="hs-annotated" data-layer="read">
+    <article class="hs-claim-card" aria-labelledby="card-2">
+      <p class="hs-claim-card__claim" id="card-2">多头注意力比单头好，但头并不是越多越好。</p>
+      <dl class="hs-slots">
+        <div data-role="mechanism"><dt>机制</dt><dd>几个头并行，模型可以同时关注不同表示子空间里的信息（§3.2.2）。</dd></div>
+        <div data-role="evidence"><dt>证据</dt><dd>表 3 的（A）组：单头比最好的设置差，头太多质量也下降（§6.2）。</dd></div>
+        <div data-role="boundary"><dt>边界</dt><dd>比较只在英德开发集上做，并保持计算量不变：头数变化时，键和值的维度随之调整。</dd></div>
+        <div><dt>把握</dt><dd><span class="hs-claim" data-claim="cited">引述</span>原文的消融结果。</dd></div>
+      </dl>
+      <p class="hs-evidence-links"><span class="hs-visually-hidden">证据位置：</span><a href="#ref-vaswani">原文 §6.2 表 3</a><a href="#walk-evidence">上文的“证据”一段</a></p>
+    </article>
+  </div>
+
+  <div class="hs-annotated" data-layer="read">
+    <article class="hs-claim-card" aria-labelledby="card-3">
+      <p class="hs-claim-card__claim" id="card-3">正弦位置编码可能让模型外推到比训练时更长的序列。</p>
+      <dl class="hs-slots">
+        <div data-role="mechanism"><dt>机制</dt><dd>每个位置的编码由一组不同频率的正弦与余弦给出；作者认为这能让模型容易学会按相对位置去关注（§3.5）。</dd></div>
+        <div data-role="evidence"><dt>证据</dt><dd>原文没有检验外推。表 3 的（E）组只说明，换成可学习的位置嵌入，结果几乎相同（§6.2）。</dd></div>
+        <div data-role="boundary"><dt>边界</dt><dd>未勘察。</dd></div>
+        <div><dt>把握</dt><dd><span class="hs-claim" data-claim="speculation">猜测</span>这是作者给出的理由，不是实验结论。</dd></div>
+      </dl>
+      <p class="hs-evidence-links"><span class="hs-visually-hidden">证据位置：</span><a href="#ref-vaswani">原文 §3.5</a><a href="#ref-vaswani">原文 §6.2 表 3</a></p>
+    </article>
+    <aside class="hs-margin">把握写“猜测”，并不是在批评作者——原文用的词本来就是“可能”。</aside>
+  </div>
+
+  <p class="note-field"><b>未勘察</b>很长的序列上表现如何？正弦编码能否外推？换到文本以外的模态又会怎样？</p>
+  <p class="note-field"><b>路标</b>上游是原文第 1、2 节提到的循环网络、卷积模型与更早的注意力工作；下游，留给以后的地图。</p>
+
+  <details class="essay-template" data-layer="read">
+  <summary>空白模板：可以直接复制的 Markdown</summary>
+  <figure class="hs-code" data-wrap>
+    <figcaption class="hs-code__head"><span class="hs-code__file">地图笔记.md</span><span class="hs-code__lang">Markdown 模板</span><span class="hs-code__actions"><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制模板</span></button></span></figcaption>
+    <pre><code># 标题（作者，年份，出处）
+
+## 链
+问题：
+机制：
+证据：
+边界：
+
+## 主张卡
+### 主张：一句能被反驳的话
+- 机制：它依赖哪一段“因为”
+- 证据：原文位置（节、图、表）
+- 边界：假设、条件、没测过的地方
+- 把握：引述 | 推断 | 猜测
+
+## 未勘察
+- 原文没有回答、我也拿不准的问题
+
+## 路标
+- 和哪些别的地图相连</code></pre>
+  </figure>
+  </details>
+
+  <p data-layer="read">写主张卡时，最常遇到的是“证据”那一格写不满。这不一定是论文的问题——有时是我把作者的理由当成了证据。这张卡最大的用处，也许就是让这种混淆被看见。</p>
+
+  <h2 id="open">我还不确定的地方</h2>
+
+  <p>这个格式还很粗糙。有几件事我没有想清楚，写在这里，也算给这个提议本身画一条边界。</p>
+
+  <div class="hs-annotated">
+    <dl class="essay-open">
+      <div>
+        <dt>不是每篇论文都有机制。</dt>
+        <dd data-layer="read">综述、数据集、理论证明、负结果，各自的“机制”长什么样？数据集论文的机制也许是采集与标注的流程，理论论文的证据就是证明本身。四个地名可能要换名字，我还不确定要不要为它们另画几种地图<a class="hs-noteref" href="#sn-5" aria-label="注释 5">5</a>。</dd>
+      </div>
+      <div>
+        <dt>机制常常是事后讲的故事。</dt>
+        <dd data-layer="read">作者给出的“因为”，有时是先有了结果，再找的解释。地图笔记要不要把“作者给的机制”和“被实验检验过的机制”分开画？上面的主张卡用“把握”一栏做了一点区分，但还远远不够。</dd>
+      </div>
+      <div>
+        <dt>边界最难写。</dt>
+        <dd data-layer="read">作者很少写，读者又常常缺少背景去判断。把“没有测过”写成“不成立”，或者干脆略过不写，都太容易了。</dd>
+      </div>
+    </dl>
+    <aside class="hs-sidenote" id="sn-5" data-n="5" data-layer="read">Keshav 的第一遍阅读要回答五个问题，第一个就是“类别”：这是一篇什么样的论文<a class="hs-cite" href="#ref-keshav">5</a>。</aside>
+  </div>
+
+  <div class="hs-annotated">
+    <dl class="essay-open">
+      <div>
+        <dt>它值不值得花这个时间。</dt>
+        <dd data-layer="read">我猜这样的笔记能让人记得更久、找得更快，但我没有测量过，也没有找到直接检验这种格式的研究。<span class="hs-claim" data-claim="speculation">猜测</span></dd>
+      </div>
+      <div>
+        <dt>地图会不会代替疆域。</dt>
+        <dd data-layer="read">笔记写得越顺手，越容易只读自己的地图，不再回到原文。题记里那句提醒，对画地图的人同样有效。</dd>
+      </div>
+    </dl>
+    <aside class="hs-margin" data-layer="read">真要检验，大概需要两组读者用两种格式为同一批论文做笔记，隔一段时间再比较回忆与查找。这只是设想，我没有做过。</aside>
+  </div>
+
+  <hr class="hs-asterism">
+
+  <p>回到开头那张地图。路线停在边界，我却在边界和问题之间多画了一条点状的线。这条线不属于任何一篇论文：一篇论文的边界，常常就是下一篇论文的问题。Transformer 的边界上写着“很长的序列”，后来有许多工作正是从那里出发，去想办法降低那份平方的代价。</p>
+
+  <p>所以我不太在意一张地图画得全不全。它只要诚实：走过的路画成实线，没走过的地方留白，拿不准的地方写上“未勘察”。下一次翻开它，我希望自己不必从山脚再爬一遍，只要找到上次停下的地方，接着往前走。</p>
+  <!--@count:end-->
+
+  <section class="hs-footnotes" aria-labelledby="notes-title">
+    <h2 id="notes-title">注释</h2>
+    <p class="hs-small hs-muted">注释与边注共用一套编号：短的放在正文旁边（窄屏时紧跟段落），长的收在这里。</p>
+    <ol>
+      <li id="fn-2" value="2">判断一个部件是否“承重”，最直接的办法是拿掉它，看结论还站不站得住。这正是下一站——证据——要回答的事。<a class="hs-backref" href="#fnref-2" aria-label="回到正文中注释 2 的位置">↩</a></li>
+      <li id="fn-3" value="3" data-layer="read">这里的“成绩”指 BLEU：机器翻译常用的自动评价指标，按机器译文与参考译文之间 n-gram 的重合程度打分<a class="hs-cite" href="#ref-papineni">7</a>。<a class="hs-backref" href="#fnref-3" aria-label="回到正文中注释 3 的位置">↩</a></li>
+      <li id="fn-4" value="4" data-layer="read">“未勘察”借的是地图上的说法：原文既没有检验、也没有否定的区域。它和“已经被证伪”不是一回事。<a class="hs-backref" href="#fnref-4" aria-label="回到正文中注释 4 的位置">↩</a></li>
+    </ol>
+  </section>
+
+  <section class="hs-bibliography" aria-labelledby="refs-title">
+    <h2 id="refs-title">参考文献</h2>
+    <ol>
+      <li id="ref-korzybski">Korzybski, A. (1933). <span class="hs-ref__title">Science and Sanity: An Introduction to Non-Aristotelian Systems and General Semantics</span>. 题记为大意转述，不是原文引语。</li>
+      <li id="ref-olah">Olah, C., &amp; Carter, S. (2017). <span class="hs-ref__title">Research Debt</span>. <span class="hs-ref__venue">Distill</span>.<span class="hs-ref__links"><a href="https://distill.pub/2017/research-debt/">distill.pub</a></span></li>
+      <li id="ref-victor">Victor, B. (2011). <span class="hs-ref__title">Explorable Explanations</span>.<span class="hs-ref__links"><a href="https://worrydream.com/ExplorableExplanations/">worrydream.com</a></span></li>
+      <li id="ref-toulmin">Toulmin, S. E. (1958). <span class="hs-ref__title">The Uses of Argument</span>. <span class="hs-ref__venue">Cambridge University Press</span>.</li>
+      <li id="ref-keshav">Keshav, S. (2007). <span class="hs-ref__title">How to Read a Paper</span>. <span class="hs-ref__venue">ACM SIGCOMM Computer Communication Review</span>, 37(3), 83–84.</li>
+      <li id="ref-vaswani">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <span class="hs-ref__title">Attention Is All You Need</span>. <span class="hs-ref__venue">Advances in Neural Information Processing Systems 30 (NIPS 2017)</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1706.03762">arXiv</a></span></li>
+      <li id="ref-papineni">Papineni, K., Roukos, S., Ward, T., &amp; Zhu, W.-J. (2002). <span class="hs-ref__title">BLEU: a Method for Automatic Evaluation of Machine Translation</span>. <span class="hs-ref__venue">Proceedings of the 40th Annual Meeting of the ACL</span>, 311–318.</li>
+      <li id="ref-luhmann">Luhmann, N. (1981). <span class="hs-ref__title">Kommunikation mit Zettelkästen: Ein Erfahrungsbericht</span>. In H. Baier, H. M. Kepplinger &amp; K. Reumann (Hrsg.), <span class="hs-ref__venue">Öffentliche Meinung und sozialer Wandel</span>, 222–228. Westdeutscher Verlag.</li>
+    </ol>
+  </section>
+
+  <nav class="hs-pager" aria-label="继续阅读">
+    <a href="../flagship/index.html" rel="prev"><span class="hs-pager__dir">上一篇</span><span class="hs-pager__title">温度：一个除法如何改变整个分布</span></a>
+    <a href="../paper-notes/index.html" rel="next"><span class="hs-pager__dir">下一篇</span><span class="hs-pager__title">论文笔记：Adam 与它的一个反例</span></a>
+  </nav>
+</article>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版。正文、地图与注释都不依赖脚本；脚本只负责路线的一次描绘、彩色词与地图的联动、阅读深度和注释预览，并遵循“减少动态效果”设置。地图由 build.py 生成；页面上的字数按汉字加西文单词计，也由它从源文件统计。</p>
+    <div><h2>本页源文件</h2><ul><li><a href="index.src.html">index.src.html</a></li><li><a href="build.py">build.py</a></li></ul></div>
+    <div><h2>系统</h2><ul><li><a href="../index.html">全部示例</a></li><li><a href="../../skills/html-style/SKILL.md">SKILL.md</a></li></ul></div>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+</body>
+</html>

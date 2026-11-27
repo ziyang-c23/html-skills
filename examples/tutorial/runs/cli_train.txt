@@ -1,0 +1,4 @@
+$ python3 bpe.py train corpus.txt --vocab-size 512 -o bpe-512.json
+learned 256 merges, vocab size 512
+3651 bytes -> 1681 tokens (2.17 bytes/token)
+saved bpe-512.json

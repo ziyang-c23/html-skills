@@ -1,0 +1,6907 @@
+{
+ "schema": 1,
+ "measuredAt": "2026-11-25T16:23:00.396Z",
+ "browser": "Chromium 159.0.8154.6（Playwright 1.65.1 自带，无头模式）",
+ "playwright": "1.65.1",
+ "page": "examples/stress/index.html",
+ "pageSha256": "1661207892d25f81d03f723d080f830bdd48b200d4d2c6bf92fb3a11a1a55986",
+ "configs": [
+  {
+   "id": "1440",
+   "width": 1440,
+   "height": 900,
+   "scheme": "light"
+  },
+  {
+   "id": "1280",
+   "width": 1280,
+   "height": 900,
+   "scheme": "light"
+  },
+  {
+   "id": "768",
+   "width": 768,
+   "height": 1024,
+   "scheme": "light"
+  },
+  {
+   "id": "390",
+   "width": 390,
+   "height": 844,
+   "scheme": "light"
+  },
+  {
+   "id": "390d",
+   "width": 390,
+   "height": 844,
+   "scheme": "dark"
+  },
+  {
+   "id": "print",
+   "width": 673,
+   "height": 950,
+   "scheme": "light",
+   "media": "print"
+  }
+ ],
+ "contrastCheck": {
+  "tokens": 70,
+  "maxChannelDiff": 0,
+  "maxContrastDiff": 0,
+  "worst": null
+ },
+ "print": {
+  "pages": 44,
+  "bytes": 6685217
+ },
+ "results": {
+  "390": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "hidden": true
+      },
+      {
+       "label": "行内目录",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "面包屑样本",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rail": null,
+      "inline": {
+       "overflowX": 0
+      },
+      "command": {
+       "results": 1,
+       "overflowX": 0,
+       "listOverflowX": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "rail-no-x",
+       "label": "目录栏没有横向滚动",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "inline-toc-no-x",
+       "label": "行内目录没有横向溢出",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "command-no-x",
+       "label": "命令菜单中的长标题不越界",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 313.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 68.140625,
+      "chip": {
+       "count": "0 / 17",
+       "visible": true,
+       "restored": 17,
+       "total": 17
+      }
+     },
+     "checks": [
+      {
+       "id": "chip-empty",
+       "label": "筛选为空时显示空状态与“0 / 全部”计数",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "chip-restore",
+       "label": "清除筛选后复原全部行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       7,
+       5,
+       4
+      ],
+      "longWordLines": 3
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 2.0234375,
+      "manualGap": 3.359375,
+      "bothGap": 3.359375,
+      "fontSize": 16.175,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 347.390625,
+       "wrap": 347
+      },
+      "tablePlain": {
+       "table": 347.390625,
+       "wrap": 347
+      },
+      "caption": {
+       "lines": 4,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 1572,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 948,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 1917,
+       "clientWidth": 345,
+       "focusable": true,
+       "role": "region",
+       "wrapLines": 7
+      },
+      "inlineLines": 2
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div.hs-table-wrap",
+         "overflow": 207,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 2,
+       "咖啡因": 2,
+       "葡萄糖": 2,
+       "布洛芬": 2,
+       "扩展B": 1,
+       "emoji": 2,
+       "2²⁵⁶": 2,
+       "边栏英文": 1,
+       "边栏德文": 2,
+       "边栏数字": 2
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math",
+         "overflow": 166,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 24,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 120,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 444,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 102,
+         "focusable": true
+        },
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 77,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 313.390625,
+       "container": 313.390625
+      },
+      "inlineText": {
+       "width": 347.390625,
+       "container": 347.390625
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#ct-wrap.hs-table-wrap",
+         "overflow": 2684,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "covers": {
+       "total": 27,
+       "mismatched": 0,
+       "examples": []
+      },
+      "sticky": {
+       "scrolled": 200,
+       "row1": 0,
+       "row2": 27.84375,
+       "overlap": 0
+      },
+      "numSpread": 0,
+      "filter": {
+       "colspan": 29,
+       "columns": 29,
+       "textLeft": 0,
+       "textRight": 347,
+       "visible": 347,
+       "shown": true
+      }
+     },
+     "checks": [
+      {
+       "id": "cover-color",
+       "label": "表格滚动阴影的遮罩色与所在表面一致",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "sticky-rows",
+       "label": "两行表头吸顶后都可见",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "num-align",
+       "label": "数值列右缘对齐",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "freeze",
+       "label": "横滚时行头保持可见",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "filter-visible",
+       "label": "筛选无结果的提示在可见区内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "filter-colspan",
+       "label": "提示行的 colspan 等于列数",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div.hs-chart__canvas",
+         "overflow": 285,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 12,
+       "collisions": 0,
+       "k": 1,
+       "cells": 588
+      },
+      "panelCols": 2,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 490,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div",
+         "overflow": 114,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 453,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       16.175,
+       17.1455,
+       18.1742
+      ],
+      "tabs": {
+       "after": "JavaScript（measure.mjs）",
+       "panel": true,
+       "focused": true
+      },
+      "popover": {
+       "width": 358,
+       "left": 20,
+       "rightGap": 12,
+       "scrollHeight": 394,
+       "clientHeight": 394,
+       "focusInside": true
+      }
+     },
+     "checks": [
+      {
+       "id": "tabs-keyboard",
+       "label": "标签页可用方向键切换",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "popover-in-viewport",
+       "label": "脚注预览完整位于视口内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        21.828125,
+        46.890625,
+        71.953125,
+        97.015625,
+        122.078125
+       ],
+       "width5": 222.0775
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#nm-table.hs-table-wrap",
+         "overflow": 554,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 56.03125,
+       "bodyZeros": 106.078125,
+       "tableOnes": 82.609375,
+       "tableZeros": 82.609375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    }
+   },
+   "global": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflow": 0,
+    "height": 52442,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  },
+  "768": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "hidden": true
+      },
+      {
+       "label": "行内目录",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "面包屑样本",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rail": null,
+      "inline": {
+       "overflowX": 0
+      },
+      "command": {
+       "results": 1,
+       "overflowX": 0,
+       "listOverflowX": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "rail-no-x",
+       "label": "目录栏没有横向滚动",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "inline-toc-no-x",
+       "label": "行内目录没有横向溢出",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "command-no-x",
+       "label": "命令菜单中的长标题不越界",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 654.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 273.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 273.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 88.4375,
+      "chip": {
+       "count": "0 / 17",
+       "visible": true,
+       "restored": 17,
+       "total": 17
+      }
+     },
+     "checks": [
+      {
+       "id": "chip-empty",
+       "label": "筛选为空时显示空状态与“0 / 全部”计数",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "chip-restore",
+       "label": "清除筛选后复原全部行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       5,
+       5,
+       3
+      ],
+      "longWordLines": 3
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 2.125,
+      "manualGap": 3.53125,
+      "bothGap": 3.53125,
+      "fontSize": 17,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 273.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 273.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 273.359375,
+       "wrap": 273
+      },
+      "tablePlain": {
+       "table": 273.359375,
+       "wrap": 273
+      },
+      "caption": {
+       "lines": 5,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 1216,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 592,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 1917,
+       "clientWidth": 701,
+       "focusable": true,
+       "role": "region",
+       "wrapLines": 3
+      },
+      "inlineLines": 1
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 1,
+       "咖啡因": 1,
+       "葡萄糖": 1,
+       "布洛芬": 2,
+       "扩展B": 1,
+       "emoji": 2,
+       "2²⁵⁶": 2,
+       "边栏英文": 1,
+       "边栏德文": 1,
+       "边栏数字": 2
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math",
+         "overflow": 220,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 390.28125,
+       "container": 572.71875
+      },
+      "inlineText": {
+       "width": 473.4375,
+       "container": 606.71875
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#ct-wrap.hs-table-wrap",
+         "overflow": 2328,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "covers": {
+       "total": 27,
+       "mismatched": 0,
+       "examples": []
+      },
+      "sticky": {
+       "scrolled": 200,
+       "row1": 0,
+       "row2": 27.84375,
+       "overlap": 0
+      },
+      "numSpread": 0,
+      "filter": {
+       "colspan": 29,
+       "columns": 29,
+       "textLeft": 0,
+       "textRight": 703,
+       "visible": 703,
+       "shown": true
+      }
+     },
+     "checks": [
+      {
+       "id": "cover-color",
+       "label": "表格滚动阴影的遮罩色与所在表面一致",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "sticky-rows",
+       "label": "两行表头吸顶后都可见",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "num-align",
+       "label": "数值列右缘对齐",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "freeze",
+       "label": "横滚时行头保持可见",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "filter-visible",
+       "label": "筛选无结果的提示在可见区内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "filter-colspan",
+       "label": "提示行的 colspan 等于列数",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 11.995142207278482,
+       "collisions": 0,
+       "k": 0.899,
+       "cells": 588
+      },
+      "panelCols": 4,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 702.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 232,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 207,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       17,
+       18.02,
+       19.1012
+      ],
+      "tabs": {
+       "after": "JavaScript（measure.mjs）",
+       "panel": true,
+       "focused": true
+      },
+      "popover": {
+       "width": 384,
+       "left": 376,
+       "rightGap": 8,
+       "scrollHeight": 353,
+       "clientHeight": 353,
+       "focusInside": true
+      }
+     },
+     "checks": [
+      {
+       "id": "tabs-keyboard",
+       "label": "标签页可用方向键切换",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "popover-in-viewport",
+       "label": "脚注预览完整位于视口内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        22.9375,
+        49.265625,
+        75.59375,
+        101.921875,
+        128.25
+       ],
+       "width5": 475.06875
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#nm-table.hs-table-wrap",
+         "overflow": 294,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 58.90625,
+       "bodyZeros": 111.53125,
+       "tableOnes": 82.609375,
+       "tableZeros": 82.609375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 606.7,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    }
+   },
+   "global": {
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "overflow": 0,
+    "height": 39111,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  },
+  "1280": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "width": 200,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "行内目录",
+       "hidden": true
+      },
+      {
+       "label": "面包屑样本",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rail": {
+       "width": 200,
+       "overflowX": 0,
+       "maxLines": 4
+      },
+      "inline": null,
+      "command": {
+       "results": 1,
+       "overflowX": 0,
+       "listOverflowX": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "rail-no-x",
+       "label": "目录栏没有横向滚动",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "inline-toc-no-x",
+       "label": "行内目录没有横向溢出",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "command-no-x",
+       "label": "命令菜单中的长标题不越界",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 878,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 326.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 326.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 68.140625,
+      "chip": {
+       "count": "0 / 17",
+       "visible": true,
+       "restored": 17,
+       "total": 17
+      }
+     },
+     "checks": [
+      {
+       "id": "chip-empty",
+       "label": "筛选为空时显示空状态与“0 / 全部”计数",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "chip-restore",
+       "label": "清除筛选后复原全部行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       6,
+       6,
+       3
+      ],
+      "longWordLines": 3
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 2.125,
+      "manualGap": 3.53125,
+      "bothGap": 3.53125,
+      "fontSize": 17,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 326.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 326.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 326.8125,
+       "wrap": 327
+      },
+      "tablePlain": {
+       "table": 326.8125,
+       "wrap": 327
+      },
+      "caption": {
+       "lines": 4,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 962,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 338,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 1917,
+       "clientWidth": 955,
+       "focusable": true,
+       "role": "region",
+       "wrapLines": 3
+      },
+      "inlineLines": 1
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 1,
+       "咖啡因": 1,
+       "葡萄糖": 1,
+       "布洛芬": 2,
+       "扩展B": 1,
+       "emoji": 1,
+       "2²⁵⁶": 2,
+       "边栏英文": 2,
+       "边栏德文": 2,
+       "边栏数字": 3
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math",
+         "overflow": 113,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 174,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 216,
+       "container": 216
+      },
+      "inlineText": {
+       "width": 473.4375,
+       "container": 713.625
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#ct-wrap.hs-table-wrap",
+         "overflow": 2074,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "covers": {
+       "total": 27,
+       "mismatched": 0,
+       "examples": []
+      },
+      "sticky": {
+       "scrolled": 200,
+       "row1": 0,
+       "row2": 27.84375,
+       "overlap": 0
+      },
+      "numSpread": 0,
+      "filter": {
+       "colspan": 29,
+       "columns": 29,
+       "textLeft": 0,
+       "textRight": 957,
+       "visible": 957,
+       "shown": true
+      }
+     },
+     "checks": [
+      {
+       "id": "cover-color",
+       "label": "表格滚动阴影的遮罩色与所在表面一致",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "sticky-rows",
+       "label": "两行表头吸顶后都可见",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "num-align",
+       "label": "数值列右缘对齐",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "freeze",
+       "label": "横滚时行头保持可见",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "filter-visible",
+       "label": "筛选无结果的提示在可见区内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "filter-colspan",
+       "label": "提示行的 colspan 等于列数",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 12.008602452531646,
+       "collisions": 0,
+       "k": 0.661,
+       "cells": 588
+      },
+      "panelCols": 6,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 125,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 131,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       17,
+       18.02,
+       19.1012
+      ],
+      "tabs": {
+       "after": "JavaScript（measure.mjs）",
+       "panel": true,
+       "focused": true
+      },
+      "popover": {
+       "width": 384,
+       "left": 496.84375,
+       "rightGap": 399.15625,
+       "scrollHeight": 353,
+       "clientHeight": 353,
+       "focusInside": true
+      }
+     },
+     "checks": [
+      {
+       "id": "tabs-keyboard",
+       "label": "标签页可用方向键切换",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "popover-in-viewport",
+       "label": "脚注预览完整位于视口内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        22.9375,
+        49.265625,
+        75.59375,
+        101.921875,
+        128.25
+       ],
+       "width5": 581.975
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 956.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#nm-table.hs-table-wrap",
+         "overflow": 187,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 58.90625,
+       "bodyZeros": 111.53125,
+       "tableOnes": 82.609375,
+       "tableZeros": 82.609375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 713.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    }
+   },
+   "global": {
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "overflow": 0,
+    "height": 37033,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  },
+  "1440": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "width": 200,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "行内目录",
+       "hidden": true
+      },
+      {
+       "label": "面包屑样本",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rail": {
+       "width": 200,
+       "overflowX": 0,
+       "maxLines": 4
+      },
+      "inline": null,
+      "command": {
+       "results": 1,
+       "overflowX": 0,
+       "listOverflowX": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "rail-no-x",
+       "label": "目录栏没有横向滚动",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "inline-toc-no-x",
+       "label": "行内目录没有横向溢出",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "command-no-x",
+       "label": "命令菜单中的长标题不越界",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 910.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 344,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 344,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 68.140625,
+      "chip": {
+       "count": "0 / 17",
+       "visible": true,
+       "restored": 17,
+       "total": 17
+      }
+     },
+     "checks": [
+      {
+       "id": "chip-empty",
+       "label": "筛选为空时显示空状态与“0 / 全部”计数",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "chip-restore",
+       "label": "清除筛选后复原全部行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       5,
+       6,
+       3
+      ],
+      "longWordLines": 3
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 2.125,
+      "manualGap": 3.53125,
+      "bothGap": 3.53125,
+      "fontSize": 17,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 344,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 344,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 344,
+       "wrap": 344
+      },
+      "tablePlain": {
+       "table": 344,
+       "wrap": 344
+      },
+      "caption": {
+       "lines": 4,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 926,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 302,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 1917,
+       "clientWidth": 991,
+       "focusable": true,
+       "role": "region",
+       "wrapLines": 2
+      },
+      "inlineLines": 1
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 1,
+       "咖啡因": 1,
+       "葡萄糖": 1,
+       "布洛芬": 2,
+       "扩展B": 1,
+       "emoji": 1,
+       "2²⁵⁶": 1,
+       "边栏英文": 2,
+       "边栏德文": 2,
+       "边栏数字": 3
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math",
+         "overflow": 79,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 174,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 216,
+       "container": 216
+      },
+      "inlineText": {
+       "width": 473.4375,
+       "container": 748
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#ct-wrap.hs-table-wrap",
+         "overflow": 2038,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "covers": {
+       "total": 27,
+       "mismatched": 0,
+       "examples": []
+      },
+      "sticky": {
+       "scrolled": 200,
+       "row1": 0,
+       "row2": 27.84375,
+       "overlap": 0
+      },
+      "numSpread": 0,
+      "filter": {
+       "colspan": 29,
+       "columns": 29,
+       "textLeft": 0,
+       "textRight": 993,
+       "visible": 993,
+       "shown": true
+      }
+     },
+     "checks": [
+      {
+       "id": "cover-color",
+       "label": "表格滚动阴影的遮罩色与所在表面一致",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "sticky-rows",
+       "label": "两行表头吸顶后都可见",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "num-align",
+       "label": "数值列右缘对齐",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "freeze",
+       "label": "横滚时行头保持可见",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "filter-visible",
+       "label": "筛选无结果的提示在可见区内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "filter-colspan",
+       "label": "提示行的 colspan 等于列数",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 12.007815367879747,
+       "collisions": 0,
+       "k": 0.637,
+       "cells": 588
+      },
+      "panelCols": 6,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 90,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 100,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       17,
+       18.02,
+       19.1012
+      ],
+      "tabs": {
+       "after": "JavaScript（measure.mjs）",
+       "panel": true,
+       "focused": true
+      },
+      "popover": {
+       "width": 384,
+       "left": 497.234375,
+       "rightGap": 558.765625,
+       "scrollHeight": 353,
+       "clientHeight": 353,
+       "focusInside": true
+      }
+     },
+     "checks": [
+      {
+       "id": "tabs-keyboard",
+       "label": "标签页可用方向键切换",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "popover-in-viewport",
+       "label": "脚注预览完整位于视口内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        22.9375,
+        49.265625,
+        75.59375,
+        101.921875,
+        128.25
+       ],
+       "width5": 616.35
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 992.8,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#nm-table.hs-table-wrap",
+         "overflow": 153,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 58.90625,
+       "bodyZeros": 111.53125,
+       "tableOnes": 82.609375,
+       "tableZeros": 82.609375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 748,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    }
+   },
+   "global": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflow": 0,
+    "height": 36695,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  },
+  "390d": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "hidden": true
+      },
+      {
+       "label": "行内目录",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "面包屑样本",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rail": null,
+      "inline": {
+       "overflowX": 0
+      },
+      "command": {
+       "results": 1,
+       "overflowX": 0,
+       "listOverflowX": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "rail-no-x",
+       "label": "目录栏没有横向滚动",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "inline-toc-no-x",
+       "label": "行内目录没有横向溢出",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "command-no-x",
+       "label": "命令菜单中的长标题不越界",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 313.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 68.140625,
+      "chip": {
+       "count": "0 / 17",
+       "visible": true,
+       "restored": 17,
+       "total": 17
+      }
+     },
+     "checks": [
+      {
+       "id": "chip-empty",
+       "label": "筛选为空时显示空状态与“0 / 全部”计数",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "chip-restore",
+       "label": "清除筛选后复原全部行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       7,
+       5,
+       4
+      ],
+      "longWordLines": 3
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 2.0234375,
+      "manualGap": 3.359375,
+      "bothGap": 3.359375,
+      "fontSize": 16.175,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 347.390625,
+       "wrap": 347
+      },
+      "tablePlain": {
+       "table": 347.390625,
+       "wrap": 347
+      },
+      "caption": {
+       "lines": 4,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 1572,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 948,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 1917,
+       "clientWidth": 345,
+       "focusable": true,
+       "role": "region",
+       "wrapLines": 7
+      },
+      "inlineLines": 2
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div.hs-table-wrap",
+         "overflow": 207,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 2,
+       "咖啡因": 2,
+       "葡萄糖": 2,
+       "布洛芬": 2,
+       "扩展B": 1,
+       "emoji": 2,
+       "2²⁵⁶": 2,
+       "边栏英文": 1,
+       "边栏德文": 2,
+       "边栏数字": 2
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math",
+         "overflow": 166,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 24,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 120,
+         "focusable": true
+        },
+        {
+         "label": "math",
+         "overflow": 444,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 102,
+         "focusable": true
+        },
+        {
+         "label": "math.hs-math-scroll",
+         "overflow": 77,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 313.390625,
+       "container": 313.390625
+      },
+      "inlineText": {
+       "width": 347.390625,
+       "container": 347.390625
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#ct-wrap.hs-table-wrap",
+         "overflow": 2684,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "covers": {
+       "total": 27,
+       "mismatched": 0,
+       "examples": []
+      },
+      "sticky": {
+       "scrolled": 200,
+       "row1": 0,
+       "row2": 27.84375,
+       "overlap": 0
+      },
+      "numSpread": 0,
+      "filter": {
+       "colspan": 29,
+       "columns": 29,
+       "textLeft": 0,
+       "textRight": 347,
+       "visible": 347,
+       "shown": true
+      }
+     },
+     "checks": [
+      {
+       "id": "cover-color",
+       "label": "表格滚动阴影的遮罩色与所在表面一致",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "sticky-rows",
+       "label": "两行表头吸顶后都可见",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "num-align",
+       "label": "数值列右缘对齐",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "freeze",
+       "label": "横滚时行头保持可见",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "filter-visible",
+       "label": "筛选无结果的提示在可见区内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "filter-colspan",
+       "label": "提示行的 colspan 等于列数",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div.hs-chart__canvas",
+         "overflow": 285,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 12,
+       "collisions": 0,
+       "k": 1,
+       "cells": 588
+      },
+      "panelCols": 2,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "pre",
+         "overflow": 490,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div",
+         "overflow": 114,
+         "focusable": true
+        },
+        {
+         "label": "pre",
+         "overflow": 453,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       16.175,
+       17.1455,
+       18.1742
+      ],
+      "tabs": {
+       "after": "JavaScript（measure.mjs）",
+       "panel": true,
+       "focused": true
+      },
+      "popover": {
+       "width": 358,
+       "left": 20,
+       "rightGap": 12,
+       "scrollHeight": 394,
+       "clientHeight": 394,
+       "focusInside": true
+      }
+     },
+     "checks": [
+      {
+       "id": "tabs-keyboard",
+       "label": "标签页可用方向键切换",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "popover-in-viewport",
+       "label": "脚注预览完整位于视口内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        21.828125,
+        46.890625,
+        71.953125,
+        97.015625,
+        122.078125
+       ],
+       "width5": 222.0775
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [
+        {
+         "label": "div#nm-table.hs-table-wrap",
+         "overflow": 554,
+         "focusable": true
+        }
+       ],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 56.03125,
+       "bodyZeros": 106.078125,
+       "tableOnes": 82.609375,
+       "tableZeros": 82.609375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 347.4,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    }
+   },
+   "global": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflow": 0,
+    "height": 52442,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  },
+  "print": {
+   "cases": {
+    "toc": {
+     "boxes": [
+      {
+       "label": "目录栏",
+       "hidden": true
+      },
+      {
+       "label": "行内目录",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "面包屑样本",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "empty": {
+     "boxes": [
+      {
+       "label": "结果矩阵的筛选",
+       "width": 630.6,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "空 tbody",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带提示行",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "外部请求",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "rawHeight": 60.140625
+     },
+     "checks": []
+    },
+    "titles": {
+     "boxes": [
+      {
+       "label": "三个标题",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "lines": [
+       4,
+       4,
+       3
+      ],
+      "longWordLines": 2
+     },
+     "checks": [
+      {
+       "id": "nu-together",
+       "label": "数字与单位留在同一行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "mixed": {
+     "boxes": [
+      {
+       "label": "四个段落",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "autospaceSupported": true,
+      "autospaceGap": 1.75,
+      "manualGap": 2.90625,
+      "bothGap": 2.90625,
+      "fontSize": 14,
+      "punct": {
+       "——": 2.04,
+       "……": 2.04,
+       "“": 0.56,
+       "”": 0.56,
+       "·": 0.52
+      }
+     },
+     "checks": [
+      {
+       "id": "autospace",
+       "label": "中西文之间自动加间距",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "cjk-punct",
+       "label": "中文破折号与省略号占两个汉字宽",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "inline": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0
+    },
+    "url": {
+     "boxes": [
+      {
+       "label": "正文段落",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "链接表",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纯文本表",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "tableLink": {
+       "table": 673,
+       "wrap": 673
+      },
+      "tablePlain": {
+       "table": 673,
+       "wrap": 673
+      },
+      "caption": {
+       "lines": 3,
+       "beyond": 0
+      }
+     },
+     "checks": [
+      {
+       "id": "link-url",
+       "label": "链接形式的 URL 在单元格内换行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "plain-url",
+       "label": "纯文本 URL 不撑宽表格",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "caption-url",
+       "label": "表题不越出容器可见区",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "code": {
+     "boxes": [
+      {
+       "label": "代码区",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "pre": {
+       "scrollWidth": 671,
+       "clientWidth": 671,
+       "focusable": false,
+       "role": null,
+       "wrapLines": 3
+      },
+      "inlineLines": 1
+     },
+     "checks": [
+      {
+       "id": "inline-code-fit",
+       "label": "行内代码的背景不越出段落",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "pre-focusable",
+       "label": "溢出的代码块可用键盘聚焦",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "words": {
+     "boxes": [
+      {
+       "label": "正文与边栏",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "emoji 表",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "words": {
+       "英文": 1,
+       "德文": 1,
+       "咖啡因": 1,
+       "葡萄糖": 1,
+       "布洛芬": 1,
+       "扩展B": 1,
+       "emoji": 1,
+       "2²⁵⁶": 1,
+       "边栏英文": 1,
+       "边栏德文": 1,
+       "边栏数字": 1
+      },
+      "graphemes": {
+       "units": 31,
+       "clusters": 4
+      }
+     },
+     "checks": []
+    },
+    "math": {
+     "boxes": [
+      {
+       "label": "块级公式",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "正文与边栏",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "inline": {
+       "width": 315.453125,
+       "container": 661.93333
+      },
+      "inlineText": {
+       "width": 390.28125,
+       "container": 673
+      },
+      "alignSpread": 0
+     },
+     "checks": [
+      {
+       "id": "inline-fit",
+       "label": "行内公式不越出所在栏",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "align",
+       "label": "多行推导按等号对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "table": {
+     "boxes": [
+      {
+       "label": "表 2 的滚动容器",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {},
+     "checks": []
+    },
+    "charts": {
+     "boxes": [
+      {
+       "label": "图 1 小面板",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 2 散点",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "图 3 热图",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "heatmap": {
+       "font": 12.778481012658226,
+       "collisions": 0,
+       "k": 0.939,
+       "cells": 588
+      },
+      "panelCols": 4,
+      "nodes": {
+       "svg": 14,
+       "circles": 2400,
+       "text": 720
+      }
+     },
+     "checks": [
+      {
+       "id": "heatmap-collide",
+       "label": "热图格内数字互不重叠",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "heatmap-font",
+       "label": "热图数字不小于设计字号 11 px",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "degenerate": {
+     "boxes": [
+      {
+       "label": "退化数据小图",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "degenerate": [
+       {
+        "id": "const",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "4.0 4.5 5.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "single",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "6.0 6.5 7.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0,
+         "dots": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "empty",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0.0 0.2 0.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 0
+        }
+       },
+       {
+        "id": "gaps",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 2,
+        "dots": 1,
+        "textOut": [],
+        "ticks": 7,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 2,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 2,
+         "dots": 1,
+         "dashes": 2
+        }
+       },
+       {
+        "id": "inf",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 2,
+        "subpaths": 0,
+        "dots": 2,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "1.0 1.2 1.4",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "dots": 2,
+         "dashes": 0
+        }
+       },
+       {
+        "id": "bar-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 3,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "stack-zero",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 4,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "-1.0 -0.5 0.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "ticks": true
+        }
+       },
+       {
+        "id": "huge",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 6,
+        "tickText": "0 2e14 4e14",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "tiny",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "900,000 950,000 1,000,000",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "domain",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 1,
+        "subpaths": 1,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 5,
+        "tickText": "1.0 1.5 2.0",
+        "tableDash": 0,
+        "tableBad": 0,
+        "expect": {
+         "subpaths": 1,
+         "ticks": true
+        }
+       },
+       {
+        "id": "heat",
+        "drawn": true,
+        "bad": 0,
+        "firstBad": "",
+        "marks": 6,
+        "subpaths": 0,
+        "dots": 0,
+        "textOut": [],
+        "ticks": 2,
+        "tickText": "r1 r2",
+        "tableDash": 1,
+        "tableBad": 0,
+        "expect": {
+         "dashes": 1
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "id": "degen-drawn",
+       "label": "每组退化数据都画出了图",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-nan",
+       "label": "SVG 属性与数据表里没有 NaN 或 Infinity",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-gap",
+       "label": "空值把折线断开，而不是连过去",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dots",
+       "label": "孤立的点画成圆点",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-text",
+       "label": "刻度文字留在图内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "degen-dash",
+       "label": "数据表把缺失值写成“—”",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "degen-axis",
+       "label": "单一取值时坐标轴仍有刻度",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "combo": {
+     "boxes": [
+      {
+       "label": "提示框",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "带侧注的图",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "嵌套引文",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "纸面板与标签页",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "定理与定义",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "脚注区",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "quoteSizes": [
+       14,
+       14.84,
+       15.7304
+      ]
+     },
+     "checks": []
+    },
+    "nesting": {
+     "boxes": [
+      {
+       "label": "五层列表",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "levels": {
+       "indent": [
+        18.890625,
+        40.578125,
+        62.265625,
+        83.953125,
+        105.640625
+       ],
+       "width5": 564.559375
+      }
+     },
+     "checks": []
+    },
+    "numbers": {
+     "boxes": [
+      {
+       "label": "KPI 带",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "表 3",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      },
+      {
+       "label": "正文里的 100!",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "decimalSpread": 0,
+      "tabular": {
+       "bodyOnes": 48.515625,
+       "bodyZeros": 91.84375,
+       "tableOnes": 66.859375,
+       "tableZeros": 66.859375
+      },
+      "kpiLines": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "kpiOver": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "checks": [
+      {
+       "id": "kpi-overlap",
+       "label": "KPI 数值留在自己的格子里",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "decimal-align",
+       "label": "小数点上下对齐",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      },
+      {
+       "id": "kpi-split",
+       "label": "KPI 数字不拆行",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    },
+    "rtl": {
+     "boxes": [
+      {
+       "label": "三个段落",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "order": {
+       "plainDigitLeft": true,
+       "bdiDigitLeft": false,
+       "arPlainDigitLeft": true,
+       "arBdiDigitLeft": false
+      }
+     },
+     "checks": [
+      {
+       "id": "bdi-order",
+       "label": "<bdi> 隔离后数字留在 RTL 词之后",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      }
+     ]
+    },
+    "print": {
+     "boxes": [
+      {
+       "label": "打印说明",
+       "width": 673,
+       "overflow": 0,
+       "pageOverflow": 0,
+       "worst": "",
+       "scrollers": [],
+       "clipped": []
+      }
+     ],
+     "pageOverflow": 0,
+     "facts": {
+      "printFacts": {
+       "onlyPrint": "block",
+       "rail": "none",
+       "header": "none",
+       "litBg": "rgb(255, 255, 255)",
+       "litScheme": "light",
+       "preWs": "pre-wrap",
+       "linkAfter": "打出 URL",
+       "tables": [],
+       "codes": [],
+       "maths": []
+      }
+     },
+     "checks": [
+      {
+       "id": "print-tables",
+       "label": "表格完整印在纸面内",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "print-math",
+       "label": "块级公式打印时不被裁切",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "print-code",
+       "label": "代码块打印时不被裁切",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "only-print",
+       "label": ".hs-only-print 在打印时显示",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "lit-paper",
+       "label": "发光板按纸面打印",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "rail-hidden",
+       "label": "目录栏与页眉不打印",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "pre-wrap",
+       "label": "代码在打印时折行",
+       "ok": true,
+       "severity": "fail",
+       "detail": ""
+      },
+      {
+       "id": "link-url",
+       "label": "外链后打出 URL",
+       "ok": true,
+       "severity": "defect",
+       "detail": ""
+      }
+     ]
+    }
+   },
+   "global": {
+    "scrollWidth": 673,
+    "clientWidth": 673,
+    "overflow": 0,
+    "height": 36185,
+    "nodes": 9795,
+    "console": [],
+    "pageErrors": [],
+    "external": [],
+    "failed": []
+   }
+  }
+ }
+}

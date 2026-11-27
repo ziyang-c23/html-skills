@@ -1,0 +1,13 @@
+@charset "utf-8";
+/* entry: layer order first, then imports with every modifier the exporter must keep */
+@layer base, parts, late;
+@import url("sub/a.css") layer(base);
+@import 'sub/b.css' layer(parts) supports(display: grid) screen and (min-width: 480px);
+@import url(sub/c.css) print;
+@import "sub/d.css" layer;
+/* a comment with url(missing.png) and @import "nope.css"; must be ignored */
+.main { background: url("../img%20dir/bg.png?v=3#frag") no-repeat; }
+.set { background-image: image-set("../img dir/dot 1.png" 1x, url("../img dir/dot-2x.png") 2x); }
+.str::after { content: "url(not-a-file.png)"; }
+.keep { background: url(data:image/gif;base64,R0lGODlhAQABAAAAACw=); mask: url(#clip); }
+@import url("late.css");

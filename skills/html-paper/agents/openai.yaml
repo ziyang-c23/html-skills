@@ -1,0 +1,7 @@
+interface:
+  display_name: "HTML 论文精读"
+  short_description: "多源取材或复用上游源码与共享原图，为一篇论文制作离线三层 HTML 精读页（略读/通读/细读）并提取分享文字稿"
+  default_prompt: "使用 $html-paper，通过六层多源取材协议收齐或复用论文 TeX/PDF、共享原图库、官方代码与评审记录，用 build_paper.py 制作离线三层 HTML 精读页（含四维讨论与 PC vs Society 判定），完成 lint 与 Chromium 验收并提取分享文字稿 talk.md。"
+
+policy:
+  allow_implicit_invocation: true

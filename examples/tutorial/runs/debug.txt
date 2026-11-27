@@ -1,0 +1,12 @@
+$ python3 run_steps.py debug
+把第一版 merge（buggy_merge.py）换进 bpe.py，再跑 test_bpe.py：
+  FAIL  test_merge_overlapping_run
+        AssertionError: Lists differ: [256] != [256, 97]
+  ok    test_merges_shorten_text
+  FAIL  test_round_trip（text='Hmm...'）
+        AssertionError: 'Hmm..' != 'Hmm...'
+  ok    test_vocab_size_below_256
+用第一版 merge 训练（vocab_size=512），再往返 3 个句子：
+  ok    'Wait... 1000 个 aaa' -> 'Wait... 1000 个 aaa'
+  FAIL  'Hmm...' -> 'Hmm..'
+  FAIL  'the city was still waking up...' -> 'the city was still waking up..'

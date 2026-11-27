@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script data-hs-boot></script>
+<meta name="color-scheme" content="light dark">
+<title>Transformer：完全基于注意力的序列转换架构 · 论文精读</title>
+<meta name="description" content="Vaswani 等《Attention Is All You Need》（NIPS 2017）的三层离线精读页：覆盖纯注意力架构、公式推导、训练动力学与官方实现核对、五组实验、实证边界、评审评估、写作分析与研究演进脉络，并可提炼为分享文字稿。">
+<link rel="stylesheet" href="html-style:assets/css/html-style.css">
+<style>
+@layer page {
+  /* 1. 全篇主线与关键结果：单一边界（纸面靠色差与画布分离，关键结果用凹陷底色 + 左强调竖条，不套双框）。 */
+  #map .hs-spine {
+    --hs-spine-w: 11.5rem;
+  }
+  #map .hs-spine > li {
+    align-items: baseline;
+    padding: var(--space-3) var(--space-3);
+    margin-inline: calc(var(--space-3) * -1);
+    border-radius: var(--radius-md);
+    transition: background var(--duration-fast) var(--ease-standard);
+  }
+  #map .hs-spine > li:hover {
+    background: var(--color-accent-wash);
+  }
+  #map .hs-spine__role {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-text-strong);
+    font-weight: var(--weight-semibold);
+  }
+  #map .hs-spine__role::before {
+    content: counter(hs-spine);
+    flex-shrink: 0;
+    min-inline-size: 1.25rem;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  #map .hs-spine__text {
+    color: var(--color-text);
+    line-height: var(--leading-body);
+  }
+  #map .hs-spine__text > strong:first-child {
+    display: inline-block;
+    padding: 0.04em var(--space-2);
+    margin-inline-end: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-surface);
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  #map .hs-spine__text > a[href^="#"] {
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    white-space: nowrap;
+  }
+  #map .hs-spine__text > a[href^="#"]:hover {
+    color: var(--color-accent-strong);
+    border-bottom-color: var(--color-accent-strong);
+  }
+  #map #key-result {
+    position: relative;
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + var(--border-accent));
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-well);
+  }
+  #map #key-result::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-3);
+    inset-inline-start: var(--space-3);
+    inline-size: var(--border-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+  @media print, (min-width: 768px) {
+    #map .hs-spine > li { gap: var(--space-3) var(--space-5); }
+    /* 图 2：原文中（a）约为（b）的一半宽。 */
+    #fig-2 .hs-panels { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  }
+
+  /* 2. 研究脉络标题行与关系徽章对齐。 */
+  #value-lineage ~ .hs-timeline .hs-timeline__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* 3. 作者与团队卡片：靠纸面色差立界、收窄字段标签栏、以细线分隔来源页脚，避免三栏挤压。 */
+  #authors ~ .hs-case,
+  #authors ~ * .hs-case {
+    padding: var(--space-5) var(--space-6);
+    gap: var(--space-4) var(--space-6);
+  }
+  #authors ~ .hs-case .hs-case__meta,
+  #authors ~ * .hs-case .hs-case__meta {
+    gap: var(--space-2);
+    line-height: var(--leading-snug);
+  }
+  #authors ~ .hs-case .hs-slots > div,
+  #authors ~ * .hs-case .hs-slots > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+  @media (min-width: 768px) {
+    #authors ~ .hs-case .hs-slots > div,
+    #authors ~ * .hs-case .hs-slots > div {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+  @media (min-width: 1024px) {
+    #authors ~ .hs-case,
+    #authors ~ * .hs-case {
+      grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr);
+    }
+    #authors ~ .hs-case .hs-case__meta,
+    #authors ~ * .hs-case .hs-case__meta {
+      padding-inline-end: var(--space-5);
+      border-inline-end: var(--border-hairline) solid var(--color-line-subtle);
+    }
+  }
+  #authors ~ .hs-case .hs-source,
+  #authors ~ * .hs-case .hs-source {
+    padding-top: var(--space-3);
+    border-top: var(--border-hairline) solid var(--color-line-subtle);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* 4. 图与图注对齐：自然尺寸原图置于占满文字栏宽的纸面衬底居中，图注与图框左右齐平；多面板图底边对齐、标签居中。 */
+  .hs-figure > figcaption { max-width: 100%; }
+  .hs-figure:not(.hs-figure--wide):not(.hs-figure--full) > .hs-figure__frame[data-fit="natural"] {
+    inline-size: 100%;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    display: grid;
+    place-items: center;
+  }
+  .hs-figure:not(.hs-figure--wide):not(.hs-figure--full) > .hs-figure__frame[data-fit="natural"] > :is(.hs-thumb, img) {
+    max-inline-size: min(100%, var(--hs-figure-max, 28rem));
+  }
+  .hs-figure .hs-panels .hs-panel { grid-template-rows: 1fr auto; align-items: stretch; justify-items: center; }
+  .hs-figure .hs-panels .hs-panel > .hs-thumb {
+    display: grid;
+    place-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .hs-figure .hs-panels .hs-panel > .hs-thumb img {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 22rem;
+    object-fit: contain;
+  }
+  .hs-figure .hs-panels .hs-panel__tag { text-align: center; }
+  table.hs-results td[colspan] { text-align: center; }
+  table.hs-matrix :is(th, td):last-child { text-align: start; }
+
+  /* 5. 三层阅读深度切换（略读 / 通读 / 细读）：宽屏放左侧边栏，窄屏放首屏之后；无 JS 与打印隐藏。 */
+  .paper-depth { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .paper-depth__label { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .paper-depth--rail { margin-bottom: var(--space-5); }
+  .paper-depth--rail .paper-depth__label { flex-basis: 100%; }
+  @media (min-width: 1024px) { .paper-depth--head { display: none; } }
+  :root:not(.hs-js) .paper-depth { display: none; }
+  @media print { .paper-depth { display: none; } }
+}
+</style>
+<script src="html-style:assets/js/html-style.js" defer></script>
+<script src="html-style:assets/js/hs-navigation.js" defer></script>
+<script src="html-style:assets/js/hs-reading.js" defer></script>
+<script src="html-style:assets/js/hs-media.js" defer></script>
+<script src="html-style:assets/js/hs-motion.js" defer></script>
+<script src="html-style:assets/js/hs-data.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="#top"><span class="hs-brand__mark" aria-hidden="true">✦</span>论文精读</a>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="hs-main">
+<div class="hs-shell hs-shell--longform">
+  <div class="hs-rail hs-rail--sticky">
+    <div class="paper-depth paper-depth--rail" data-hs="depth" data-target="#paper" role="radiogroup" aria-labelledby="depth-label-rail">
+      <span class="paper-depth__label" id="depth-label-rail">阅读深度</span>
+      <div class="hs-segmented">
+        <label><input type="radio" name="depth-rail" value="skim"><span>略读</span></label>
+        <label><input type="radio" name="depth-rail" value="read"><span>通读</span></label>
+        <label><input type="radio" name="depth-rail" value="deep" checked><span>细读</span></label>
+      </div>
+    </div>
+    <nav aria-label="本文目录">
+      <p class="hs-rail__title">目录</p>
+      <div class="hs-toc" data-hs="toc"><ol data-toc="3"></ol></div>
+      <p class="hs-toc__meta">按 <kbd>/</kbd> 或 <kbd>⌘K</kbd> 检索全文</p>
+    </nav>
+  </div>
+
+  <article class="hs-article" id="paper" data-hs-anchors data-numbered>
+
+    <!-- ================================================= 快速层：文首 -->
+    <header class="hs-annotated" id="top">
+      <div>
+        <p class="hs-kicker"><span>论文精读</span><span>序列建模</span></p>
+        <h1 class="hs-title">Transformer：<wbr>完全基于注意力的<wbr>序列转换架构</h1>
+        <p class="hs-dek" lang="en">Attention Is All You Need</p>
+        <dl class="hs-meta">
+          <div><dt>作者</dt><dd>Ashish Vaswani 等 8 人，贡献相同、署名顺序随机</dd></div>
+          <div><dt>发表</dt><dd>NIPS 2017（展示类别未核实）</dd></div>
+          <div><dt>依据版本</dt><dd>arXiv 1706.03762v7（2023-08-02），对照 NIPS 2017 论文集 PDF</dd></div>
+          <div><dt>阅读状态</dt><dd>正文第 1–7 节、表 1–4、官方 tensor2tensor 仓库与 Google Research 博客已核对；附录注意力可视化（图 3–5）未核对</dd></div>
+        </dl>
+      </div>
+      <aside class="hs-margin" aria-label="论文与多源资料">
+        <dl class="hs-meta">
+          <div><dt>论文</dt><dd><a href="https://arxiv.org/abs/1706.03762v7">arXiv 1706.03762v7</a></dd></div>
+          <div><dt>论文集</dt><dd><a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">NIPS 2017</a></dd></div>
+          <div><dt>代码</dt><dd><a href="https://github.com/tensorflow/tensor2tensor">tensor2tensor</a>（原文 §7）</dd></div>
+          <div><dt>作者解读</dt><dd><a href="https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html">Google Research 博客（2017）</a></dd></div>
+          <div><dt>引用</dt><dd><a href="#cite">BibTeX</a></dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <!-- ================================================= 快速层：TL;DR + 原文 Abstract -->
+    <section class="hs-abstract" id="overview" aria-labelledby="overview-label">
+      <span class="hs-abstract__label" id="overview-label">TL;DR</span>
+      <p>2017 年主流神经机器翻译依赖循环或卷积 Encoder–Decoder：循环逐位递推阻碍单句内并行，远距离依赖路径随句长增长。本文彻底移除循环与卷积，改以 Multi-Head Attention（多头注意力）和 Position-wise FFN（逐位置前馈网络）堆叠，并以正弦 Positional Encoding（位置编码）补回词序、以 Causal Mask（因果掩码）维持自回归生成。任意两位置因此在一层内以 O(1) 路径直连并释放训练并行度，代价是每层计算量随序列长度平方增长；在 WMT 2014 英德与英法基准上，它以显著更低的估算训练成本超越既有全部对照系统（表 4）。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </section>
+
+    <details id="original-abstract">
+      <summary>论文原文摘要（Original Abstract，保留英文原文）</summary>
+      <blockquote lang="en">
+        <p>The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.</p>
+      </blockquote>
+    </details>
+
+    <!-- ================================================= 快速层：全篇主线 + 关键结果 -->
+    <section class="hs-summary" id="map" aria-labelledby="map-title">
+      <h2 id="map-title" data-unnumbered data-hs-no-anchor data-toc-skip>全篇主线</h2>
+      <ol class="hs-spine">
+        <li data-role="mechanism"><span class="hs-spine__role">编码器—解码器结构</span><span class="hs-spine__text"><strong>6 + 6 层 · 宽 512</strong>编码器将源句映射为上下文表示；解码器先在已生成前缀上做掩码自注意力，再经交叉注意力读取编码器输出预测下一词。<a href="#m-stack">§2.1</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">缩放点积注意力</span><span class="hs-spine__text"><strong>除以 <span data-tex="\sqrt{d_k}"></span></strong>查询与键的点积按 <span data-tex="1/\sqrt{d_k}"></span> 缩放、可选掩码置 <span data-tex="-\infty"></span> 后经 softmax 归一化，对值向量加权求和。<a href="#m-scaled">§2.2</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">多头注意力三种用法</span><span class="hs-spine__text"><strong>8 头 × 64 维</strong>线性投影至 8 个低维子空间并行计算注意力再拼接，同一算子统一承担编码器自注意力、解码器掩码自注意力与交叉注意力。<a href="#m-multihead">§2.3</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">位置编码</span><span class="hs-spine__text"><strong>多频正弦 · 无参数</strong>向输入嵌入叠加几何级数波长的正弦与余弦信号，为置换等变的纯注意力层显式注入词序与相对偏移结构。<a href="#m-position">§2.4</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">训练与解码配置</span><span class="hs-spine__text"><strong>8× P100 · 12 小时</strong>Adam 配合 4000 步 Warmup（学习率预热）、Residual Dropout 与 Label Smoothing（标签平滑）训练；推理采用 Beam Search（束搜索）与 Checkpoint Averaging（检查点平均）。<a href="#m-training">§2.5</a></span></li>
+      </ol>
+      <div class="hs-insight" id="key-result">
+        <p class="hs-insight__figure">28.4 BLEU</p>
+        <p class="hs-insight__text">WMT 2014 英德 newstest2014 上 Transformer Big（大模型）的测试分数，高出原文表 2 中此前最强系统 ConvS2S 集成（26.36）2.04 BLEU。此项属整系统跨论文对比，单组件作用需看开发集消融。<span class="hs-claim" data-claim="cited">引述</span></p>
+        <p class="hs-insight__basis">条件：Beam Search 束宽 4、长度惩罚 0.6、平均最后 20 个检查点；8×P100 训练 3.5 天。依据：原文表 2，见 <a href="#e-ende">§3.1</a>。</p>
+      </div>
+    </section>
+
+    <div class="paper-depth paper-depth--head" data-hs="depth" data-target="#paper" role="radiogroup" aria-labelledby="depth-label-head">
+      <span class="paper-depth__label" id="depth-label-head">阅读深度</span>
+      <div class="hs-segmented">
+        <label><input type="radio" name="depth-head" value="skim"><span>略读</span></label>
+        <label><input type="radio" name="depth-head" value="read"><span>通读</span></label>
+        <label><input type="radio" name="depth-head" value="deep" checked><span>细读</span></label>
+      </div>
+    </div>
+
+    <details class="hs-toc hs-toc--inline hs-rail--inline-only">
+      <summary>目录</summary>
+      <ol data-toc></ol>
+    </details>
+
+    <!-- ================================================= 1 背景与动机 -->
+    <h2 id="background">背景与动机</h2>
+    <p>此前神经机器翻译主流架构以循环或卷积层配合跨端注意力建模序列：循环层逐时间步递推隐状态，阻碍单句内并行且在长句显存约束下限制批量规模；卷积层虽可并行，但关联远距离位置所需的计算步数随距离增长（ConvS2S 为线性、ByteNet 为对数）。本文提出完全舍弃循环与卷积、仅以注意力机制构建序列转换模型。<a class="hs-cite" href="#ref-paper">1，§1–2</a></p>
+
+    <div class="hs-source-pair hs-lane-wide" data-layer="read" data-fold="原文摘录与精读解读（§1–2：顺序计算与远距离路径）">
+      <div class="hs-source-pair__original" data-label="原文摘录（§1–2）">
+        <p lang="en">This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples. […] In these models [ByteNet and ConvS2S], the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention.</p>
+      </div>
+      <div class="hs-source-pair__reading">
+        <p>这段原文明确区分两项正交约束：训练期单句内并行能力（最少顺序操作数），以及远距离信号交互所需的路径长度（最大路径长度）。单层 Self-Attention 使任意两位置直接交互，将两项同时降至常数阶，但作者同时指出其代价——按注意力权重求平均会降低有效分辨率，这也是后续引入 Multi-Head Attention 的直接动因（<a href="#m-multihead">§2.3</a>）。<span class="hs-claim" data-claim="inferred">推断</span></p>
+      </div>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="表 1 渐近复杂度对比与 n < d 适用条件">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-complexity-cap">
+        <table class="hs-table" id="tab-complexity">
+          <caption id="tab-complexity-cap"><span class="hs-label">表 1</span>三类序列层在同一组渐近维度上的比较。n 为序列长度，d 为表示维度，k 为卷积核宽，r 为局部受限自注意力的邻域窗口。<span class="hs-source">据原文表 1（arXiv v7 第 6 页）。</span></caption>
+          <thead><tr><th scope="col">层类型</th><th scope="col">每层计算量</th><th scope="col">顺序操作数</th><th scope="col">最大路径长度</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">自注意力</th><td>O(n<sup>2</sup>·d)</td><td>O(1)</td><td>O(1)</td></tr>
+            <tr><th scope="row">循环</th><td>O(n·d<sup>2</sup>)</td><td>O(n)</td><td>O(n)</td></tr>
+            <tr><th scope="row">卷积</th><td>O(k·n·d<sup>2</sup>)</td><td>O(1)</td><td>O(log<sub>k</sub>(n))</td></tr>
+            <tr><th scope="row">受限自注意力</th><td>O(r·n·d)</td><td>O(1)</td><td>O(n/r)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hs-annotated">
+        <div>
+          <p>表 1 是渐近复杂度而非实测耗时，关键交叉点在 <span data-tex="n &lt; d"></span>：机器翻译采用 WordPiece 或 BPE（Byte-Pair Encoding）子词后，句长 n 通常远小于隐藏维度 d（512 或 1024），Self-Attention 在每层计算量与句内并行度上均占优；一旦序列长度超过 d，O(n<sup>2</sup>·d) 计算开销便高于循环层。作者在表末列出邻域窗口为 r 的受限自注意力（O(r·n·d)）作为后续方向，正文未作实测；表内卷积的对数路径亦仅对空洞卷积成立，常规卷积需 O(n/k) 层<a class="hs-noteref" href="#sn-blog">1</a>。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§4</a></p>
+        </div>
+        <aside class="hs-sidenote" data-n="1" id="sn-blog">共同作者 Jakob Uszkoreit 在 2017 年 8 月的 Google Research 官方博客中将核心动机概括为“拆开序列长度与计算深度的耦合”，并同步公开了官方 tensor2tensor 训练入口（作者解读语境，不替代正文证据）<a class="hs-cite" href="#ref-blog">2</a>。</aside>
+      </div>
+    </div>
+
+    <div class="hs-block" data-kind="question" id="rq">
+      <p class="hs-block__head"><span class="hs-block__kind">研究问题</span></p>
+      <p class="hs-block__body">彻底移除循环与卷积、仅以注意力构建 Encoder–Decoder，能否在翻译质量上超越现有最优系统并大幅缩短训练时间？</p>
+    </div>
+
+    <!-- ================================================= 2 方法与机制 -->
+    <h2 id="method">方法与机制</h2>
+    <p>Transformer 保留标准 Encoder–Decoder 框架，将序列内部的跨位置交互全部替换为注意力机制。移除循环与卷积对应五项相互关联的设计选择：堆叠残差与 Post-LN 骨架、缩放高维点积尺度、以多头子空间维持表示分辨率、显式注入 Positional Encoding，以及配套的优化与解码配置。<a class="hs-cite" href="#ref-paper">1，§3</a></p>
+
+    <h3 id="m-stack">编码器—解码器结构</h3>
+    <p>编码器与解码器各堆叠 <span data-tex="N=6"></span> 个结构相同的层，全模型嵌入与子层输出统一为 <span data-tex="d_{\text{model}}=512"></span> 维。编码器每层包含 Multi-Head Self-Attention 与 Position-wise FFN 两个子层；解码器在其间再插入一层面向编码器输出的交叉注意力，每个子层外接残差连接与 Post-LN（残差后层归一化）。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.1</a></p>
+
+    <figure class="hs-figure" id="fig-1" data-hs="lightbox">
+      <div class="hs-figure__frame" data-fit="natural" style="--hs-figure-max: 28rem">
+        <button class="hs-thumb" type="button"><img src="figures/fig1-transformer.png" width="1520" height="2239" alt="Transformer 结构图。左侧编码器自下而上：输入嵌入加位置编码，进入重复 N 次的层，每层是多头注意力和前馈网络，各接一个 Add &amp; Norm。右侧解码器自下而上：右移一位的输出嵌入加位置编码，进入重复 N 次的层，每层依次是带掩码的多头注意力、接收编码器输出的多头注意力、前馈网络，各接一个 Add &amp; Norm；顶部是 Linear 与 Softmax，输出概率。"></button>
+      </div>
+      <figcaption><span class="hs-label">图 1</span>沿三条信息流读清架构耦合：编码器（左）最终输出注入解码器（右）每一层的第二个注意力子层；解码器底层自注意力带 Causal Mask；目标嵌入右移一位（shifted right）确保位置 i 仅依赖 i 之前的已生成词。<span class="hs-source">图源：原文图 1（arXiv v7 第 3 页），取自 arXiv 源文件，透明底转白底。原文首页允许注明出处的学术复制。</span></figcaption>
+    </figure>
+
+    <div class="hs-flow" data-layer="read" data-fold="Post-LN、FFN 公式 (1) 与训练/推理五步信息流">
+      <p>每个子层输出写为 <span data-tex="\mathrm{LayerNorm}(x+\mathrm{Sublayer}(x))"></span>（Post-LN，先残差相加再归一化）。Position-wise FFN 对序列中每个位置施加相同参数的双层全连接变换，中间升维至 <span data-tex="d_{\text{ff}}=2048"></span>，相当于核宽为 1 的两层一维卷积：<a class="hs-cite" href="#ref-paper">1，§3.3</a></p>
+      <div class="hs-equation" id="eq-ffn">
+        <div data-tex="\mathrm{FFN}(x)=\max(0,\,xW_1+b_1)\,W_2+b_2" data-display="true"></div>
+        <span class="hs-equation__num">(1)</span>
+        <p class="hs-equation__note">原文式 (2)。负责在注意力完成跨位置混合后，对单个位置的通道特征做非线性重映射；同层各位置共享权重，层间独立。</p>
+      </div>
+
+      <p>前向计算从源句词元到目标词概率依次经历五步：（1）源句词元查表乘 <span data-tex="\sqrt{d_{\text{model}}}"></span> 并叠加位置编码（<a href="#m-position">§2.4</a>）；（2）经 6 层编码器得到源句记忆表示；（3）目标句右移一位后进入解码器，首层掩码自注意力阻断未来位置；（4）交叉注意力以解码器状态为查询、编码器输出为键和值取回源句对齐信息；（5）顶层线性投影与 softmax 输出词表概率。训练时目标句全长并行前向，推理时仍需逐词自回归生成。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.1、§3.4</a></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="实现细节：参数分布、三处权重共享与自回归 KV-Cache 约束">
+      <p><strong>参数结构与 1:2 比例</strong>：按原文 §3.1 与 §3.3 维度核算，Base 模型（<span data-tex="d_{\text{model}}=512,\ d_{\text{ff}}=2048"></span>）每个编码器层中，Multi-Head Self-Attention 四个投影矩阵共占 <span data-tex="4d_{\text{model}}^2\approx 1.05\text{M}"></span> 参数，而两层 Position-wise FFN 占 <span data-tex="2d_{\text{model}}d_{\text{ff}}=8d_{\text{model}}^2\approx 2.10\text{M}"></span> 参数——<strong>FFN 占编码器块三分之二的参数量</strong>；解码器因增加 Cross-Attention 使两者比例接近 1:1。汇总 6+6 层主体约 44M，加上共享 37K BPE 词表约 19M，与表 3 报告的 65M 总参数一致。<span class="hs-claim" data-claim="fact">事实</span></p>
+      <p><strong>三处权重共享与 <span data-tex="\sqrt{d_{\text{model}}}"></span> 缩放</strong>：原文 §3.4 让编码器输入嵌入、解码器输入嵌入及 softmax 前线性层共用同一权重矩阵，既减少词表参数，也使词嵌入初始化范数随 <span data-tex="1/\sqrt{d_{\text{model}}}"></span> 缩小；乘以 <span data-tex="\sqrt{d_{\text{model}}}"></span> 使语义嵌入与正弦 Positional Encoding（<span data-tex="[-1,1]"></span>）在初始化阶段保持相近量级，避免语义信号相对位置信号过弱。<span class="hs-claim" data-claim="inferred">推断</span></p>
+      <p><strong>训练并行与推理串行的不对称</strong>：O(1) 顺序步数仅存在于训练期与编码端；自回归解码期每步依赖前序生成词，仍需 O(n) 串行步，且为避免重复计算须缓存各层历史 Key–Value 张量（KV-Cache），使长上下文推理转为显存带宽受限。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <h3 id="m-scaled">缩放点积注意力</h3>
+    <p>注意力机制将查询（Query）与一组键—值对（Key–Value）映射为值的加权和，权重由查询与各键的相似度经 softmax 归一化得到。本文采用 Scaled Dot-Product Attention（缩放点积注意力），在 softmax 之前将点积除以 <span data-tex="\sqrt{d_k}"></span>，以防止高维点积幅值膨胀导致 softmax 饱和。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.2.1</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="定义 1、式 (2)、图 2 与加性 / 点积注意力权衡">
+      <div class="hs-block" data-kind="definition" id="def-sdpa">
+        <p class="hs-block__head"><span class="hs-block__kind">定义 1</span> <span class="hs-block__name">Scaled Dot-Product Attention（缩放点积注意力）</span></p>
+        <div class="hs-block__body">
+          <p>对打包为矩阵的查询 <span data-tex="Q"></span>、键 <span data-tex="K"></span>（列宽 <span data-tex="d_k"></span>）与值 <span data-tex="V"></span>（列宽 <span data-tex="d_v"></span>），先计算 <span data-tex="QK^{\top}/\sqrt{d_k}"></span>，在解码器自注意力中将非法未来位置置为 <span data-tex="-\infty"></span>，再按行经 softmax 得到归一化权重并对 <span data-tex="V"></span> 加权求和（式 (2)）。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.2.1</a></p>
+        </div>
+      </div>
+
+      <div class="hs-equation" id="eq-attention">
+        <div data-tex="\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V" data-display="true"></div>
+        <span class="hs-equation__num">(2)</span>
+        <p class="hs-equation__note">原文式 (1)。矩阵化写法把所有查询与键的两两匹配合并为单次 GEMM（通用矩阵乘法），利于在 GPU 上高效并行执行。</p>
+      </div>
+
+      <figure class="hs-figure" id="fig-2" data-hs="lightbox">
+        <div class="hs-panels">
+          <figure class="hs-panel">
+            <button class="hs-thumb" type="button"><img src="figures/fig2a-scaled-dot-product.png" width="445" height="884" alt="缩放点积注意力：Q 与 K 进入矩阵乘法，之后依次是 Scale、可选的 Mask、SoftMax，结果与 V 再做一次矩阵乘法。"></button>
+            <figcaption class="hs-panel__tag">（a）Scaled Dot-Product Attention</figcaption>
+          </figure>
+          <figure class="hs-panel">
+            <button class="hs-thumb" type="button"><img src="figures/fig2b-multi-head.png" width="835" height="1090" alt="多头注意力：V、K、Q 各经一组线性层，进入 h 个并行的缩放点积注意力，输出拼接（Concat）后再经过一个线性层。"></button>
+            <figcaption class="hs-panel__tag">（b）Multi-Head Attention</figcaption>
+          </figure>
+        </div>
+        <figcaption><span class="hs-label">图 2</span>对照两张计算图：（a）两次矩阵乘法之间串接缩放、可选掩码与 softmax；（b）将（a）并行复制 h 份并前置独立线性投影，输出拼接后经终投影回 <span data-tex="d_{\text{model}}"></span>。<span class="hs-source">图源：原文图 2（arXiv v7 第 4 页），取自 arXiv 源文件，透明底转白底，（b）裁去底部空白。</span></figcaption>
+      </figure>
+
+      <p data-hs-trace="#eq-attention, #fig-2">与 Bahdanau 等的单隐层加性注意力相比，点积注意力在理论复杂度相近的前提下可直接用高度优化的矩阵乘法库实现，实际更快且更省显存。原文引述既有经验称：<span data-tex="d_k"></span> 较小时两者持平，<span data-tex="d_k"></span> 较大时不缩放点积落后于加性注意力；作者推测原因是点积幅值随维度扩大把 softmax 推入梯度极小的饱和区，需注意原文表 3 并未单独报告“去缩放点积”消融行。<span class="hs-claim" data-claim="cited">引述</span></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="推导：独立同分布假定下点积方差为何为 d_k 与例 1 手算">
+      <p>原文脚注 4 给出方差直觉：若查询 <span data-tex="q"></span> 与键 <span data-tex="k"></span> 的各分量独立且均值为 0、方差为 1，则缩放恰好将点积方差稳定回 1：</p>
+      <ol class="hs-derivation" id="deriv-scale" aria-label="推导：独立同分布假定下点积方差为 d_k，除以 √d_k 后方差归 1">
+        <li><div class="hs-derivation__expr"><span data-tex="q\cdot k=\sum_{i=1}^{d_k} q_i k_i" data-display="true"></span></div><p class="hs-derivation__why">点积展开为 <span data-tex="d_k"></span> 个分量乘积之和</p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="\mathrm{E}[q_i k_i]=\mathrm{E}[q_i]\,\mathrm{E}[k_i]=0" data-display="true"></span></div><p class="hs-derivation__why">分量独立且零均值</p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="\mathrm{Var}(q_i k_i)=\mathrm{E}[q_i^2]\,\mathrm{E}[k_i^2]-\big(\mathrm{E}[q_i k_i]\big)^2=1" data-display="true"></span></div><p class="hs-derivation__why">独立性加零均值 <span data-tex="\mathrm{E}[q_i^2]=\mathrm{Var}(q_i)=1"></span>，代入<strong>第 2 行</strong></p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="\mathrm{Var}(q\cdot k)=\sum_{i=1}^{d_k}\mathrm{Var}(q_i k_i)=d_k" data-display="true"></span></div><p class="hs-derivation__why">独立项方差可加，随维度线性膨胀</p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="\mathrm{Var}\!\left(\frac{q\cdot k}{\sqrt{d_k}}\right)=\frac{d_k}{d_k}=1" data-display="true"></span></div><p class="hs-derivation__why">除以 <span data-tex="\sqrt{d_k}"></span> 使 logits 尺度与 <span data-tex="d_k"></span> 解耦</p></li>
+      </ol>
+      <p>需保持证据分寸：该推导建立在独立同分布假定上，原文并未实测训练过程中 logits 的真实分布，因此“梯度饱和导致性能下降”属于合理解释而非受控实证结论。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+      <div class="hs-block" data-kind="example" id="ex-1">
+        <p class="hs-block__head"><span class="hs-block__kind">例 1</span> <span class="hs-block__name">缩放与因果掩码手算</span></p>
+        <div class="hs-block__body">
+          <p>设 <span data-tex="d_k=4"></span>，某查询与两个键的点积为 <span data-tex="[2,\,0]"></span>（示例值）。除以 <span data-tex="\sqrt{4}=2"></span> 得 <span data-tex="[1,\,0]"></span>，经 softmax 得权重 <span data-tex="\left[\tfrac{e}{e+1},\,\tfrac{1}{e+1}\right]\approx[0.73,\,0.27]"></span>，输出约 <span data-tex="0.73\,v_1+0.27\,v_2"></span>；若第二个键属于解码器未来位置，Causal Mask 将其置为 <span data-tex="-\infty"></span>，权重收敛为 <span data-tex="[1,\,0]"></span>，输出严格等于 <span data-tex="v_1"></span>。<span class="hs-claim" data-claim="fact">事实</span></p>
+        </div>
+        <p class="hs-block__foot">教学演算，输入为示例值，非原文实验数据。</p>
+      </div>
+    </div>
+
+    <h3 id="m-multihead">多头注意力三种用法</h3>
+    <p>单头注意力按单一权重分布求平均会模糊不同语义或句法关系。Multi-Head Attention 将查询、键、值线性投影至 <span data-tex="h=8"></span> 个 64 维子空间并行计算 <a class="hs-term" href="#def-sdpa" data-hs-def="#def-sdpa">Scaled Dot-Product Attention</a>，再拼接投影回 512 维，以与单头相近的总计算量换取多子空间并行聚焦能力。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.2.2</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="式 (3)、表 2 记号表与表 3 三种注意力用法">
+      <div class="hs-equation" id="eq-multihead">
+        <div data-tex="\begin{aligned}\mathrm{MultiHead}(Q,K,V)&amp;=\mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_h)\,W^{O}\\ \mathrm{head}_i&amp;=\mathrm{Attention}(QW_i^{Q},\,KW_i^{K},\,VW_i^{V})\end{aligned}" data-display="true"></div>
+        <span class="hs-equation__num">(3)</span>
+        <p class="hs-equation__note">原文 §3.2.2 未编号公式；Attention 见式 (2)。</p>
+      </div>
+
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-notation-cap">
+        <table class="hs-table hs-notation" id="tab-notation">
+          <caption id="tab-notation-cap"><span class="hs-label">表 2</span>Multi-Head Attention 记号与基础模型（Base）取值。<span class="hs-source">据原文 §3.2.2。</span></caption>
+          <thead><tr><th scope="col">记号</th><th scope="col">含义</th><th scope="col">形状或取值</th></tr></thead>
+          <tbody>
+            <tr><td><span data-tex="h"></span></td><td>并行注意力头数</td><td>8（大模型 16）</td></tr>
+            <tr><td><span data-tex="d_k,\ d_v"></span></td><td>单头键维度与值维度</td><td><span data-tex="d_{\text{model}}/h=64"></span></td></tr>
+            <tr><td><span data-tex="W_i^{Q},\ W_i^{K}"></span></td><td>第 i 个头的查询、键投影矩阵</td><td><span data-tex="d_{\text{model}}\times d_k"></span></td></tr>
+            <tr><td><span data-tex="W_i^{V}"></span></td><td>第 i 个头的值投影矩阵</td><td><span data-tex="d_{\text{model}}\times d_v"></span></td></tr>
+            <tr><td><span data-tex="W^{O}"></span></td><td>拼接后的输出融合投影</td><td><span data-tex="hd_v\times d_{\text{model}}"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="tab-uses-cap">
+        <table class="hs-table" id="tab-uses">
+          <caption id="tab-uses-cap"><span class="hs-label">表 3</span>同一 Multi-Head Attention 算子在全模型中的三种角色，仅通过来源张量与掩码区分。<span class="hs-source">据原文 §3.2.3 整理。</span></caption>
+          <thead><tr><th scope="col">用法</th><th scope="col">查询 Q 来自</th><th scope="col">键 K 与值 V 来自</th><th scope="col">掩码规则</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">编码器自注意力</th><td>编码器上一层输出</td><td>同左</td><td>无，双向覆盖源句全部位置</td></tr>
+            <tr><th scope="row">解码器掩码自注意力</th><td>解码器上一层输出</td><td>同左</td><td>将当前位置之后置为 <span data-tex="-\infty"></span>（Causal Mask）</td></tr>
+            <tr><th scope="row">编码器—解码器交叉注意力</th><td>解码器上一层输出</td><td>编码器顶层最终输出</td><td>无，解码每步可访问源句全长</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>原文 §4 另附附录可视化称不同注意力头似有句法或指代分工；但单句热图属个例观察，不足以确立功能因果，本页亦未逐一核对附录图 3–5。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <h3 id="m-position">位置编码</h3>
+    <p>不含循环与卷积的自注意力对输入顺序满足 Permutation Equivariance（置换等变性）：打乱词序只会使输出按相同方式重排。作者因此在编码器与解码器底部向词嵌入叠加同维度的多频率正弦与余弦位置编码，且不引入可训练参数，以期同时编码绝对位置与相对偏移。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.5</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="式 (4) 正弦位置编码与相对偏移假设">
+      <div class="hs-equation" id="eq-pe">
+        <div data-tex="\begin{aligned}PE_{(pos,\,2i)}&amp;=\sin\!\left(pos/10000^{2i/d_{\text{model}}}\right)\\ PE_{(pos,\,2i+1)}&amp;=\cos\!\left(pos/10000^{2i/d_{\text{model}}}\right)\end{aligned}" data-display="true"></div>
+        <span class="hs-equation__num">(4)</span>
+        <p class="hs-equation__note">原文 §3.5 未编号公式。pos 为词元位置，i 为维度对下标；各通道波长从 <span data-tex="2\pi"></span> 到 <span data-tex="10000\cdot 2\pi"></span> 呈几何级数分布。</p>
+      </div>
+
+      <p>采用正弦函数基于两条理由：一是对任意固定偏移 k，<span data-tex="PE_{pos+k}"></span> 均可表示为 <span data-tex="PE_{pos}"></span> 的线性变换（可严格证明，见下方细读推导），作者假设这便于模型学习相对位置关注；二是无参数函数天然可计算任意长度位置，作者推测它利于向更长序列外推。两者中只有线性可表示性是数学事实，“更易学习相对关注”与“长序列外推有效”在原文均未做受控检验（常规句长对照见 <a href="#e-position">§3.4</a>）。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <details data-layer="deep" data-fold="补充推导：偏移 k 对应与位置 p 无关的二维旋转矩阵">
+      <summary>补充推导：任意固定偏移 k 均对应只依赖 k 的二维旋转矩阵</summary>
+      <p>记角频率 <span data-tex="\omega_i=1/10000^{2i/d_{\text{model}}}"></span>。由三角和角公式直接展开：</p>
+      <div data-tex="\begin{pmatrix}\sin\omega_i(p+k)\\ \cos\omega_i(p+k)\end{pmatrix}=\begin{pmatrix}\cos\omega_i k&amp;\sin\omega_i k\\ -\sin\omega_i k&amp;\cos\omega_i k\end{pmatrix}\begin{pmatrix}\sin\omega_i p\\ \cos\omega_i p\end{pmatrix}" data-display="true"></div>
+      <p>右侧旋转矩阵仅取决于偏移 k 与通道频率 <span data-tex="\omega_i"></span>，与绝对位置 p 无关；对全部 <span data-tex="d_{\text{model}}/2"></span> 个维度对分块组装，即证 <span data-tex="PE_{p+k}"></span> 是 <span data-tex="PE_{p}"></span> 的固定线性函数。<span class="hs-claim" data-claim="fact">事实</span></p>
+    </details>
+
+    <h3 id="m-training">训练与解码配置</h3>
+    <p>全部翻译模型在单机 8× NVIDIA P100 上训练：Transformer Base（基础模型）训练 10 万步（每步 0.4 秒、共 12 小时），Transformer Big 训练 30 万步（每步 1.0 秒、共 3.5 天）。除网络结构本身外，4000 步 Warmup、Residual Dropout、Label Smoothing 与 Checkpoint Averaging 共同决定了最终精度与训练稳定性。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§5</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="训练与解码完整配置卡与 Noam 学习率公式 (5)">
+      <dl class="hs-setup" id="setup-train" aria-label="翻译模型的训练与解码设置">
+        <div><dt>数据与词表</dt><dd>WMT 2014 英德 450 万句对（共享 37K BPE）；英法 3600 万句对（共享 32K WordPiece）</dd></div>
+        <div><dt>动态分批</dt><dd>按近似句长组批，每批约 25,000 源词元 + 25,000 目标词元</dd></div>
+        <div><dt>模型规模</dt><dd>Base：6 层、<span data-tex="d_{\text{model}}=512"></span>、<span data-tex="d_{\text{ff}}=2048"></span>、8 头、65M 参数；Big：<span data-tex="d_{\text{model}}=1024"></span>、<span data-tex="d_{\text{ff}}=4096"></span>、16 头、213M 参数</dd></div>
+        <div><dt>优化器</dt><dd>Adam（<span data-tex="\beta_1=0.9,\ \beta_2=0.98,\ \epsilon=10^{-9}"></span>），学习率按式 (5) 预热 4000 步后反平方根衰减</dd></div>
+        <div><dt>正则化</dt><dd>Residual Dropout：Base 0.1，Big 英德 0.3 / 英法 0.1；Label Smoothing <span data-tex="\epsilon_{ls}=0.1"></span></dd></div>
+        <div><dt>解码与平均</dt><dd>Beam Search 束宽 4、长度惩罚 0.6、最大长度 = 输入 + 50；Base 平均最后 5 个、Big 平均最后 20 个检查点</dd></div>
+        <div data-wide><dt>随机性</dt><dd data-missing>原文未报告多次重复运行的均值与标准差</dd></div>
+      </dl>
+
+      <div class="hs-equation" id="eq-lrate">
+        <div data-tex="\mathrm{lrate}=d_{\text{model}}^{-0.5}\cdot\min\!\left(\mathit{step}^{-0.5},\ \mathit{step}\cdot\mathit{warmup}^{-1.5}\right)" data-display="true"></div>
+        <span class="hs-equation__num">(5)</span>
+        <p class="hs-equation__note">原文式 (3)（俗称 Noam 调度），<span data-tex="\mathit{warmup}=4000"></span>。前 4000 步线性爬升、之后按 <span data-tex="\mathit{step}^{-0.5}"></span> 衰减，两支在 <span data-tex="\mathit{step}=\mathit{warmup}"></span> 处连续衔接。</p>
+      </div>
+
+      <div class="hs-predict hs-plate hs-plate--outline" data-hs="predict" id="predict-ls"
+           data-right="判断准确：关闭 Label Smoothing（ε_ls = 0）后，开发集 Perplexity 从 4.92 改善至 4.67，但 BLEU 反降 0.5（25.8 → 25.3）。"
+           data-wrong="实际结果反直觉：关闭 Label Smoothing（ε_ls = 0）使开发集 Perplexity 改善（4.92 → 4.67），BLEU 却下降 0.5（25.8 → 25.3）。">
+        <p><strong>先预测再看结论</strong>：在英德开发集上关闭 Label Smoothing（将 <span data-tex="\epsilon_{ls}"></span> 从 0.1 设为 0），Perplexity（困惑度）与 BLEU 会如何变化？</p>
+        <div class="hs-predict__options" role="group" aria-label="预测关闭 Label Smoothing 对 Perplexity 与 BLEU 的影响">
+          <button class="hs-chip" type="button" data-option="both-worse">两者同步变差</button>
+          <button class="hs-chip" type="button" data-option="split" data-correct>PPL 变好，BLEU 反降</button>
+          <button class="hs-chip" type="button" data-option="both-better">两者同步提升</button>
+        </div>
+        <p class="hs-predict__verdict"></p>
+        <div class="hs-predict__reveal">
+          <p>原文表 3 D 组显示：关闭 Label Smoothing 让模型输出更确信的目标分布，因此交叉熵与 Perplexity（4.67 vs 4.92）下降，但过度自信会削弱 Beam Search 对候选译文的校准，使 BLEU 反降 0.5。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="机理拓展：为何 Post-LN 离不开 Warmup，以及 Residual Dropout 消融">
+      <p><strong>Post-LN 梯度动力学（外部理论拓展）</strong>：本文采用把 LayerNorm 置于残差相加之后的 Post-LN，一旦省略 4000 步 Warmup，训练极易在初期发散。Xiong 等（ICML 2020）用平均场理论证明，初始化阶段 Post-LN 靠近输出层的子层梯度幅值被显著放大，必须靠极小初始学习率缓慢预热；而将 LayerNorm 移入残差支路内部的 Pre-LN 可在初始化即保持各层梯度均衡，从而无需 Warmup 即可稳定收敛 <a class="hs-cite" href="#ref-xiong">3</a>。<span class="hs-claim" data-claim="cited">引述</span></p>
+      <p><strong>Residual Dropout 消融量化（原文表 3 D 组）</strong>：在英德开发集上，关闭 Residual Dropout（<span data-tex="P_{\text{drop}}=0.0"></span>）使 Transformer Base 从 25.8 降至 24.6（−1.2 BLEU，Perplexity 升至 5.77），增至 0.2 则小幅回落至 25.5，说明纯注意力架构在百万级语料上对正则强度较为敏感。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§5.4、表 3</a></p>
+    </div>
+
+    <aside class="hs-callout" data-kind="info">
+      <p class="hs-callout__title"><span class="hs-callout__kind">代码—论文核对</span>官方实现 tensorflow/tensor2tensor</p>
+      <p>原文 §7 指定官方仓库 <a href="https://github.com/tensorflow/tensor2tensor">tensorflow/tensor2tensor</a>，完整包含按词元动态组批、Noam 学习率调度、Label Smoothing 与检查点平均脚本 <a class="hs-cite" href="#ref-t2t">4</a>。复现时须严格对齐动态 token 批大小与 4000 步 Warmup，否则 Post-LN 训练轨迹与正文结果不可直接对比。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </aside>
+
+    <!-- ================================================= 3 实验与分析 -->
+    <h2 id="experiments">实验与分析</h2>
+    <p>评测覆盖三套独立基准：WMT 2014 英德（450 万句对）与英法（3600 万句对）翻译（newstest2014，BLEU）、英德开发集结构与正则化消融（newstest2013，不做检查点平均），以及 WSJ 英语成分句法分析（第 23 节，F1）。各组数据划分与评价口径不同，数字仅限组内对照；本页全部数值核对自原文 TeX 源文件，未做本地重训。<a class="hs-cite" href="#ref-paper">1，§6</a></p>
+
+    <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="experiment-map-cap">
+      <table class="hs-table" id="experiment-map">
+        <caption id="experiment-map-cap">实验图谱：五组实验各自检验的论证环节。行与下方小节同名同序。</caption>
+        <thead><tr><th scope="col">实验问题</th><th scope="col">设置与对照</th><th scope="col">关键结果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#e-ende">英德翻译</a></th><td>WMT 2014 英→德 newstest2014，BLEU；对照原文表 2 单模型与集成系统及估算 FLOPs</td><td>Big 28.4、Base 27.3；此前最强 ConvS2S 集成 26.36</td></tr>
+          <tr><th scope="row"><a href="#e-enfr">英法翻译</a></th><td>WMT 2014 英→法 newstest2014，BLEU；3600 万句大规模语料，Big 降 dropout 至 0.1</td><td>arXiv v7 摘要/表 2 为 41.8，正文 §6.1 与 NIPS 终稿为 41.0；ConvS2S 集成 41.29</td></tr>
+          <tr><th scope="row"><a href="#e-heads">头数与容量消融</a></th><td>英德开发集 newstest2013；原文表 3 A/B 组变头数与 <span data-tex="d_k"></span>，C 组变深度与宽度</td><td>单头 24.9，8/16 头 25.8，32 头回落至 25.4；容量放大持续增至 26.2–26.4</td></tr>
+          <tr><th scope="row"><a href="#e-position">位置表示</a></th><td>英德开发集；原文表 3 E 行将正弦编码替换为可学习位置嵌入</td><td>25.8 对 25.7（Perplexity 同为 4.92），常规句长下几乎持平</td></tr>
+          <tr><th scope="row"><a href="#e-parsing">英语成分句法分析</a></th><td>WSJ 第 23 节 F1；4 层 <span data-tex="d_{\text{model}}=1024"></span> 模型，仅 WSJ（4 万句）与半监督（1700 万句）</td><td>仅 WSJ 91.3（次于 RNN 语法 91.7）；半监督 92.7 居同组最优</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="e-ende">英德翻译</h3>
+    <p>在 450 万句对的 WMT 2014 英德测试集上，Transformer 基础模型（27.3 BLEU）与大模型（28.4 BLEU）双双超越此前所有单模型与集成系统，同时估算训练算力较最强基线低一个数量级。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§6.1，表 2</a></p>
+
+    <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="tab-wmt-cap">
+      <table class="hs-table hs-results" id="tab-wmt">
+        <caption id="tab-wmt-cap"><span class="hs-label">表 4</span>WMT 2014 newstest2014 的 BLEU 与估算训练成本（FLOPs）。▲ 表示该列最优（成本越低越好）；Transformer 两行成本在原表中跨英德、英法两列合写，空格表示原表未报。<span class="hs-source">据原文表 2（arXiv v7 第 8 页）。</span></caption>
+        <thead><tr><th scope="col">系统</th><th scope="col" class="hs-num" data-align="decimal">英德 BLEU ↑</th><th scope="col" class="hs-num" data-align="decimal">英法 BLEU ↑</th><th scope="col" class="hs-num">英德成本 ↓</th><th scope="col" class="hs-num">英法成本 ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ByteNet</th><td class="hs-num">23.75</td><td class="hs-num"></td><td class="hs-num"></td><td class="hs-num"></td></tr>
+          <tr><th scope="row">Deep-Att + PosUnk</th><td class="hs-num"></td><td class="hs-num">39.2</td><td class="hs-num"></td><td class="hs-num">1.0 × 10<sup>20</sup></td></tr>
+          <tr><th scope="row">GNMT + RL</th><td class="hs-num">24.6</td><td class="hs-num">39.92</td><td class="hs-num">2.3 × 10<sup>19</sup></td><td class="hs-num">1.4 × 10<sup>20</sup></td></tr>
+          <tr><th scope="row">ConvS2S</th><td class="hs-num">25.16</td><td class="hs-num">40.46</td><td class="hs-num">9.6 × 10<sup>18</sup></td><td class="hs-num">1.5 × 10<sup>20</sup></td></tr>
+          <tr><th scope="row">MoE</th><td class="hs-num">26.03</td><td class="hs-num">40.56</td><td class="hs-num">2.0 × 10<sup>19</sup></td><td class="hs-num">1.2 × 10<sup>20</sup></td></tr>
+          <tr data-group-start><th scope="row">Deep-Att + PosUnk 集成</th><td class="hs-num"></td><td class="hs-num">40.4</td><td class="hs-num"></td><td class="hs-num">8.0 × 10<sup>20</sup></td></tr>
+          <tr><th scope="row">GNMT + RL 集成</th><td class="hs-num">26.30</td><td class="hs-num">41.16</td><td class="hs-num">1.8 × 10<sup>20</sup></td><td class="hs-num">1.1 × 10<sup>21</sup></td></tr>
+          <tr><th scope="row">ConvS2S 集成</th><td class="hs-num">26.36</td><td class="hs-num">41.29</td><td class="hs-num">7.7 × 10<sup>19</sup></td><td class="hs-num">1.2 × 10<sup>21</sup></td></tr>
+          <tr data-group-start><th scope="row">Transformer（基础）</th><td class="hs-num">27.3</td><td class="hs-num">38.1</td><td class="hs-num" colspan="2" data-best>3.3 × 10<sup>18</sup></td></tr>
+          <tr><th scope="row">Transformer（大）</th><td class="hs-num" data-best>28.4</td><td class="hs-num" data-best>41.8</td><td class="hs-num" colspan="2">2.3 × 10<sup>19</sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="翻译评测口径与跨系统对比归因边界">
+      <dl class="hs-setup" id="setup-ende" aria-label="英德与英法翻译实验的设置">
+        <div><dt>数据与指标</dt><dd>WMT 2014 英→德、英→法 newstest2014；BLEU ↑、训练成本 FLOPs ↓</dd></div>
+        <div><dt>成本估算口径</dt><dd>训练时长 × GPU 数 × 标称持续单精度算力（P100 按 9.5 TFLOPS 计），非硬件实测运算量</dd></div>
+        <div><dt>对照来源</dt><dd>表 4 基线数字直接引自各自原始论文，分词、正则化与解码超参并不统一</dd></div>
+        <div><dt>随机性</dt><dd data-missing>全表均为单次运行结果，未报告多种子标准差</dd></div>
+      </dl>
+      <p data-hs-trace="#tab-wmt">因此表 4 支持的是整系统层面的精度与算力优势，不能将 +2.04 BLEU 单独归因于 Self-Attention 算子，也未剥离硬件实际利用率差异；单组件作用须对照开发集消融（表 5–6）。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <h3 id="e-enfr">英法翻译</h3>
+    <p>将训练语料放大 8 倍至 3600 万句对后，Transformer Big（Residual Dropout 从 0.3 下调至 0.1）在英法 newstest2014 上创下单模型新高，而估算训练成本不足此前最强单模型或集成系统的四分之一。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§6.1</a></p>
+
+    <aside class="hs-callout" data-kind="warning">
+      <p class="hs-callout__title"><span class="hs-callout__kind">版本差异</span>英法大模型 BLEU：arXiv v7 摘要与表 2 为 41.8，正文 §6.1 与 NIPS 终稿为 41.0</p>
+      <p>跨版本逐项核对发现：arXiv v7 摘要与原文表 2 均报告 41.8，但同文件 §6.1 正文仍保留 41.0；NIPS 2017 论文集 PDF 三处统一写 41.0，而论文集网页摘要残留更早草稿数字（英德 27.5、英法 41.1）。<span class="hs-claim" data-claim="cited">引述</span> 无论取 41.8 还是 41.0，均超越表 4 所有单模型，但仅 41.8 高于 ConvS2S 集成（41.29）；本页表 4 沿用 v7 的 41.8，二次引用务必注明版本。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </aside>
+
+    <h3 id="e-heads">头数与容量消融</h3>
+    <p>在英德开发集 newstest2013 上，原文表 3 控制计算量不变逐项变动头数 h（A 组）、单缩小键维度 <span data-tex="d_k"></span>（B 组）及缩放模型深度与宽度（C 组）：多头明显优于单头但 32 头反降，键维度缩小持续降低翻译质量，而扩大容量则稳定带来增益。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§6.2，表 3</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="表 5 头数与键维度消融（A/B 组）与趋势解读">
+      <div class="hs-table-wrap" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-heads-cap">
+        <table class="hs-table hs-ablation" id="tab-heads">
+          <caption id="tab-heads-cap"><span class="hs-label">表 5</span>英德开发集上头数（A 组）与键维度（B 组）消融。高亮项为相对 Base 的改动；Perplexity 按 BPE 词元计。<span class="hs-source">据原文表 3 基础行、A 组与 B 组（arXiv v7 第 9 页）。</span></caption>
+          <thead><tr><th scope="col" data-sort="text">配置</th><th scope="col" class="hs-num" data-sort="num">h</th><th scope="col" class="hs-num" data-sort="num"><i>d</i><sub>k</sub></th><th scope="col" class="hs-num" data-sort="num"><i>d</i><sub>v</sub></th><th scope="col" class="hs-num" data-align="decimal" data-sort="num">Perplexity ↓</th><th scope="col" class="hs-num" data-align="decimal" data-sort="num">BLEU ↑</th><th scope="col" class="hs-num" data-sort="num">参数（百万）</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base（基础）</th><td class="hs-num">8</td><td class="hs-num">64</td><td class="hs-num">64</td><td class="hs-num">4.92</td><td class="hs-num">25.8</td><td class="hs-num">65</td></tr>
+            <tr data-group-start><th scope="row">A：单头</th><td class="hs-num" data-changed>1</td><td class="hs-num" data-changed>512</td><td class="hs-num" data-changed>512</td><td class="hs-num">5.29</td><td class="hs-num">24.9</td><td class="hs-num">65</td></tr>
+            <tr><th scope="row">A：4 头</th><td class="hs-num" data-changed>4</td><td class="hs-num" data-changed>128</td><td class="hs-num" data-changed>128</td><td class="hs-num">5.00</td><td class="hs-num">25.5</td><td class="hs-num">65</td></tr>
+            <tr><th scope="row">A：16 头</th><td class="hs-num" data-changed>16</td><td class="hs-num" data-changed>32</td><td class="hs-num" data-changed>32</td><td class="hs-num">4.91</td><td class="hs-num">25.8</td><td class="hs-num">65</td></tr>
+            <tr><th scope="row">A：32 头</th><td class="hs-num" data-changed>32</td><td class="hs-num" data-changed>16</td><td class="hs-num" data-changed>16</td><td class="hs-num">5.01</td><td class="hs-num">25.4</td><td class="hs-num">65</td></tr>
+            <tr data-group-start><th scope="row">B：<span data-tex="d_k=16"></span></th><td class="hs-num">8</td><td class="hs-num" data-changed>16</td><td class="hs-num">64</td><td class="hs-num">5.16</td><td class="hs-num">25.1</td><td class="hs-num">58</td></tr>
+            <tr><th scope="row">B：<span data-tex="d_k=32"></span></th><td class="hs-num">8</td><td class="hs-num" data-changed>32</td><td class="hs-num">64</td><td class="hs-num">5.01</td><td class="hs-num">25.4</td><td class="hs-num">60</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p data-hs-trace="#tab-heads">A 组呈现清晰的倒 U 型曲线：单头比最优（8/16 头）低 0.9 BLEU，验证了多子空间注意力的必要性；但增至 32 头时每头仅剩 16 维，质量反降 0.4 BLEU。B 组将键维度单独压缩至 16/32 后分数降至 25.1/25.4，作者据此推测“判定语义匹配并非易事，比点积更精细的匹配函数或有收益”，不过未做实验验证。此外，全表均为单次运行，0.1–0.4 BLEU 差值是否超出随机噪声无法判定。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="原文表 3 C 组容量缩放补遗">
+      <p>原文表 3 C 组进一步检验了架构的容量缩放特性：将层数减至 <span data-tex="N=2"></span>，开发集 BLEU 降至 23.7（Perplexity 6.11）；宽度减半（<span data-tex="d_{\text{model}}=256,\ d_{\text{ff}}=1024"></span>）得 24.5；将宽度翻倍至 <span data-tex="d_{\text{model}}=1024,\ d_{\text{ff}}=4096"></span>（10 万步）升至 26.0–26.2，延长至 30 万步的完整 Big 配置达 26.4，呈现随容量单调提升的经验趋势。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，表 3</a></p>
+    </div>
+
+    <h3 id="e-position">位置表示</h3>
+    <p>将无参数的正弦 Positional Encoding 替换为可学习位置嵌入（原文表 3 E 行），英德开发集 Perplexity（困惑度）完全一致（4.92），BLEU 仅差 0.1（25.8 对 25.7），表明在常规句长范围内位置表示的具体参数化形式并非瓶颈。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.5、§6.2</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="表 6：正弦编码 vs 可学习位置嵌入及外推边界">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-pos-cap">
+        <table class="hs-table hs-ablation" id="tab-pos">
+          <caption id="tab-pos-cap"><span class="hs-label">表 6</span>正弦位置编码与可学习位置嵌入对照（英德开发集）。<span class="hs-source">据原文表 3 基础行与 E 行。</span></caption>
+          <thead><tr><th scope="col">配置</th><th scope="col">位置表示</th><th scope="col" class="hs-num" data-align="decimal">Perplexity ↓</th><th scope="col" class="hs-num" data-align="decimal">BLEU ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base</th><td>正弦位置编码，式 (4)</td><td class="hs-num">4.92</td><td class="hs-num">25.8</td></tr>
+            <tr><th scope="row">E</th><td data-changed>可学习位置嵌入</td><td class="hs-num">4.92</td><td class="hs-num">25.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p data-hs-trace="#tab-pos">表 6 只证明了分布内句长上的等价性，并不构成对作者核心取舍理由——“正弦编码能外推至超长序列”——的实证检验，因为原文未报告任何超长测试集评估。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <h3 id="e-parsing">英语成分句法分析</h3>
+    <p>为检验架构能否脱离翻译泛化到强结构约束、输出远长于输入的任务，作者在 WSJ 英语成分句法分析上几乎不调参即训练了一个 4 层模型：仅用 4 万句判别式训练得 91.3 F1，半监督扩展至 1700 万句后升至 92.7 F1，证实了跨任务迁移力。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§6.3</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="表 7 WSJ 句法分析分组对照与结论口径">
+      <div class="hs-table-wrap" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-parsing-cap">
+        <table class="hs-table hs-results" id="tab-parsing">
+          <caption id="tab-parsing-cap"><span class="hs-label">表 7</span>WSJ 第 23 节 F1，按训练范式分组（仅组内比较有效）。<span class="hs-source">据原文表 4（arXiv v7 第 10 页）。</span></caption>
+          <thead><tr><th scope="col" data-sort="text">训练范式</th><th scope="col" data-sort="text">系统</th><th scope="col" class="hs-num" data-align="decimal" data-sort="num">F1 ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">只用 WSJ，判别式</th><td>Vinyals &amp; Kaiser 等（2014）</td><td class="hs-num">88.3</td></tr>
+            <tr><th scope="row">只用 WSJ，判别式</th><td>Petrov 等（2006）</td><td class="hs-num">90.4</td></tr>
+            <tr><th scope="row">只用 WSJ，判别式</th><td>Zhu 等（2013）</td><td class="hs-num">90.4</td></tr>
+            <tr><th scope="row">只用 WSJ，判别式</th><td>Dyer 等（2016），RNN 语法</td><td class="hs-num">91.7</td></tr>
+            <tr><th scope="row">只用 WSJ，判别式</th><td>Transformer（4 层）</td><td class="hs-num">91.3</td></tr>
+            <tr data-group-start><th scope="row">半监督</th><td>Zhu 等（2013）</td><td class="hs-num">91.3</td></tr>
+            <tr><th scope="row">半监督</th><td>Huang &amp; Harper（2009）</td><td class="hs-num">91.3</td></tr>
+            <tr><th scope="row">半监督</th><td>McClosky 等（2006）</td><td class="hs-num">92.1</td></tr>
+            <tr><th scope="row">半监督</th><td>Vinyals &amp; Kaiser 等（2014）</td><td class="hs-num">92.1</td></tr>
+            <tr><th scope="row">半监督</th><td>Transformer（4 层）</td><td class="hs-num">92.7</td></tr>
+            <tr data-group-start><th scope="row">多任务</th><td>Luong 等（2015）</td><td class="hs-num">93.0</td></tr>
+            <tr><th scope="row">生成式</th><td>Dyer 等（2016）</td><td class="hs-num">93.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-hs-trace="#tab-parsing">需要精准界定原文“除 RNN 语法外优于此前全部模型”的适用范围：该陈述仅限于“仅用 WSJ 的判别式”分组；若横向看表末，多任务（93.0）与生成式（93.3）专用句法模型仍高于 Transformer。因此本组实验确立的是“无需任务特定架构改动即可实现跨任务迁移”，而非“句法分析新 SOTA”。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="句法分析具体训练与解码配置">
+      <dl class="hs-setup" id="setup-parsing" aria-label="句法分析实验的设置">
+        <div><dt>数据与词表</dt><dd>WSJ 约 4 万句（16K 词表）；半监督另加高置信度与 BerkeleyParser 语料共约 1700 万句（32K 词表）</dd></div>
+        <div><dt>调参与架构</dt><dd>4 层、<span data-tex="d_{\text{model}}=1024"></span>；仅在 WSJ 第 22 节开发集微调 dropout、学习率与束宽，其余沿用英德基础配置</dd></div>
+        <div data-wide><dt>解码协议</dt><dd>最大输出长度 = 输入 + 300，束宽 21，长度惩罚 <span data-tex="\alpha=0.3"></span>；对照数字取自各自原论文</dd></div>
+      </dl>
+    </div>
+
+    <!-- ================================================= 4 总结与讨论 -->
+    <h2 id="value">总结与讨论</h2>
+    <p>本文以一次聚焦而彻底的算子替换，确立了全矩阵化、可大规模并行的序列建模范式：它用二次注意力复杂度与对 Warmup 的训练敏感性换取了远距离直连与高吞吐训练，并在原文未闭合的稳定性、位置外推与长上下文显存瓶颈上直接牵引了后续七年的架构演进。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <h3 id="value-contribution">贡献边界与可复现性</h3>
+    <p>在翻译精度、训练并行度与跨任务迁移三项核心贡献之上（本页未做本地重训），跨系统归因混淆、单次运行缺方差与二次长度复杂度划定了本文的实证有效边界。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-block" data-kind="limitation" id="limitations">
+      <p class="hs-block__head"><span class="hs-block__kind">局限与有效性威胁</span> <span class="hs-block__name">Threats to Validity</span></p>
+      <div class="hs-block__body">
+        <ul>
+          <li><strong>Internal Validity（内部效度）</strong>：表 4 缺少固定分词、优化器与正则化的纯算子隔离对照（<a href="#e-ende">§3.1</a>）；全篇为单次运行、未报告多种子方差；英法 BLEU 在 arXiv v7（41.8）与 NIPS 终稿（41.0）存在版本差异（<a href="#e-enfr">§3.2</a>）。</li>
+          <li><strong>External Validity（外部效度）</strong>：全对 Self-Attention 的 <span data-tex="O(n^2\cdot d)"></span> 复杂度制约长文档与高分辨率模态（受限自注意力仅列于表 1 未实测）；正弦 Positional Encoding 的长度外推未作实验验证（<a href="#e-position">§3.4</a>）。</li>
+          <li><strong>Compute &amp; Stability（算力口径与训练稳定性）</strong>：表 4 训练成本按 GPU 标称峰值估算而非硬件实测；Post-LN 强依赖 4000 步 Warmup 与 ~25K 动态分批，加深层数易发散（<a href="#m-training">§2.5</a>）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 8 REFORMS 可复现与透明性核查（Science Advances 2024 口径）">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-repro-cap">
+        <table class="hs-table hs-matrix" id="tab-repro">
+          <caption id="tab-repro-cap"><span class="hs-label">表 8</span>可复现与透明性核查（依据 REFORMS 报告规范 <a class="hs-cite" href="#ref-reforms">5</a>、AI 评测报告建议 <a class="hs-cite" href="#ref-burnell">6</a> 及官方仓库实查）。<span class="hs-source">据 [1, 4–6] 实查整理。</span></caption>
+          <thead><tr><th scope="col">REFORMS 核查维度</th><th scope="col">透明状态</th><th scope="col">产物与披露核查</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">数据来源与划分透明</th><td><span class="hs-yes">完整</span></td><td>WMT 2014 与 WSJ 均为公开基准，明确披露 37K BPE / 32K WordPiece 词表及验证/测试集划分</td></tr>
+            <tr><th scope="row">模型、超参与算力披露</th><td><span class="hs-yes">完整</span></td><td>完整给出 8×P100、单步耗时、总步数、Adam 超参、Dropout、Label Smoothing 与检查点平均数</td></tr>
+            <tr><th scope="row">评测与不确定性报告</th><td><span class="hs-no">缺失</span></td><td>翻译主表、开发集消融与句法分析均缺多种子标准差或显著性检验，难以界定 0.1–0.4 BLEU 的噪声门槛</td></tr>
+            <tr><th scope="row">官方代码与产物公开</th><td><span class="hs-yes">完整</span></td><td>官方仓库 <code>tensorflow/tensor2tensor</code> 开源完整训练、动态分批、Noam 调度与 Beam Search 实现</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="value-review">创新模式与审稿评估</h3>
+    <p>从顶会审稿视角看，本文属于聚焦而彻底的核心算子替换：原创性与架构复用价值突出，内部结构消融覆盖较全，但在去缩放实证与推理端实测上仍留有明确的机制追问。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="创新模式参照（ResearchStudio-Idea）与 NeurIPS/ICLR 评审评估">
+      <div class="hs-block" data-kind="case" id="review-appraisal">
+        <p class="hs-block__head"><span class="hs-block__kind">评审视角</span> <span class="hs-block__name" lang="en">Innovation Pattern &amp; Peer-Review Appraisal</span></p>
+        <div class="hs-block__body">
+          <dl class="hs-slots">
+            <div><dt>创新模式</dt><dd><strong>Substitute the Operator or Representation</strong>（子簇 <em>C14 All-Pairs Attention Operator Replacement</em> <a class="hs-cite" href="#ref-rsi">7</a>）：以全对 Self-Attention 替代 RNN/CNN 混合层并补回位置编码与因果掩码。原表统计（2021–2025 年 482 篇 Oral / 172 篇高被引 / 367 篇拒稿）：Oral 11.8%、高被引 12.2%、拒稿 10.6%（ΔOR = +1.2、ΔOH = −0.4 百分点；本文早于语料，属按定义事后对应，不代表录用概率；NIPS 2017 展示类别未核实）</dd></div>
+            <div><dt>Originality</dt><dd>首次证明完全移除循环与卷积即可在翻译质量与训练速度上同步超越主流混合架构，确立纯注意力序列转换范式</dd></div>
+            <div><dt>Soundness</dt><dd>表 3 系统覆盖头数、键维、容量、位置表示与正则化消融，但缺少去 <span data-tex="1/\sqrt{d_k}"></span> 消融与同硬件解码基准实测，限制了单个机制的精确归因</dd></div>
+            <div><dt>Significance</dt><dd>结构高度简洁且全基于标准 GEMM，使编码器、解码器与多头注意力块可直接拆解并跨模态复用</dd></div>
+            <div><dt>PC vs Society</dt><dd><strong>偏向 Society（兼具结构洞察，高被引生态主导）</strong>：表 1 复杂度对照与表 3 多维消融支撑算子替换洞察（对应模式 ΔOH = −0.4 百分点，略偏高被引轴）；更核心的长期价值在于纯 GEMM 模块化骨架成为跨语言、视觉与科学建模的通用基础设施（论文当时受控证据与事后生态复用分别陈述）</dd></div>
+          </dl>
+        </div>
+        <p class="hs-block__foot">依据 ResearchStudio-Idea（arXiv 2607.04439，§5–§7、表 3 与表 7）<a class="hs-cite" href="#ref-rsi">7</a> 与 NLPeer / NeurIPS–ICLR 评审标准 <a class="hs-cite" href="#ref-nlpeer">8</a>。</p>
+      </div>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="审稿深度质询：去缩放方差假定与解码端带宽瓶颈">
+      <div class="hs-block" data-kind="case" id="peer-review-qa">
+        <p class="hs-block__head"><span class="hs-block__kind">审稿质询</span> <span class="hs-block__name">Peer-Review Stress-Test</span></p>
+        <div class="hs-block__body">
+          <dl class="hs-slots">
+            <div><dt>质询 1 · 去缩放实证</dt><dd>§3.2.1 将 <span data-tex="1/\sqrt{d_k}"></span> 缩放归因于避免 softmax 梯度饱和，为何表 3 未补测不缩放点积或实测训练期 logits 方差？核查：原文仅在脚注 4 给出独立同分布方差推导（<a href="#m-scaled">§2.2</a>），缺少直接受控消融，属理论直觉强于实验验证的留白。</dd></div>
+            <div><dt>质询 2 · 推理带宽成本</dt><dd>正文强调 O(1) 顺序步数与低训练 FLOPs，为何未报告同硬件自回归解码吞吐与显存占用？核查：表 4 仅估算训练算力；自回归解码仍为 O(n) 串行并依赖 KV-Cache（<a href="#m-stack">§2.1</a>），使长上下文解码带宽成为后续系统优化的焦点。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="value-writing">叙事结构与写作分析</h3>
+    <p>从科学写作与学术传播视角看，本文以简洁的复杂度对照切入、公式直连可执行计算、对未验证假说显式使用限定措辞，呈现高度克制且易于核查的写作风格；批判阅读时只需校准标题的修辞外延。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 9 科学写作与论证规范分析（Troubling Trends / RIGOURATE / ML Communication Norms）">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-writing-cap">
+        <table class="hs-table hs-matrix" id="tab-writing">
+          <caption id="tab-writing-cap"><span class="hs-label">表 9</span>论文叙事结构、论断校准与写作规范分析（依据 Troubling Trends in ML Scholarship <a class="hs-cite" href="#ref-troubling">9</a>、RIGOURATE <a class="hs-cite" href="#ref-rigourate">10</a> 与 ML Communication Norms <a class="hs-cite" href="#ref-commnorms">11</a>）。<span class="hs-source">据原文精确英文措辞与图表编排核查。</span></caption>
+          <thead><tr><th scope="col">写作分析维度</th><th scope="col">表现</th><th scope="col">原文措辞与编排核对</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claim–Evidence Calibration</th><td><span class="hs-yes">对齐</span></td><td>强论断（<span lang="en">“dispensing with recurrence and convolutions entirely”</span>、<span lang="en">“superior in quality”</span>）直接绑定表 4 实测；未作消融的假说主动使用限定词——§3.2.1 写 <span lang="en">“We suspect that for large values of d_k…”</span>，§3.5 写 <span lang="en">“we hypothesized…”</span> 与 <span lang="en">“may allow the model to extrapolate…”</span></td></tr>
+            <tr><th scope="row">Narrative &amp; Visual Clarity</th><td><span class="hs-yes">清晰</span></td><td>展开公式前先以表 1 确立三项可比复杂度维度；图 1 宏架构与图 2 微算子分层解耦、张量流向自明；全文缩写密度低，可读性清晰</td></tr>
+            <tr><th scope="row">Formalism vs. Speculation</th><td><span class="hs-yes">克制</span></td><td>无装饰性“mathiness”：式 (1)–(5) 均对应真实张量运算，独立同分布方差直觉置于脚注 4 而非包装成定理；引言主动交代加权平均降低有效分辨率的代价</td></tr>
+            <tr><th scope="row">Terminology &amp; Framing</th><td><span class="hs-partial">需留意</span></td><td>术语精确无拟人渲染；唯一需校准的是标题 <span lang="en">“Attention Is All You Need”</span> 的修辞提喻——编码器三分之二参数位于 FFN（<a href="#m-stack">§2.1</a>），且训练收敛高度依赖残差连接、Post-LN 与 Warmup</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="value-lineage">研究脉络与后续演进</h3>
+    <p>按技术继承与引用功能（SciCite <a class="hs-cite" href="#ref-scicite">12</a>）梳理，本文承接 Bahdanau 加性注意力与 ConvS2S 并行建模两条前驱，随后分化为仅解码器（GPT）、仅编码器（BERT）与视觉（ViT）三条主干；原文遗留的五项瓶颈则在后续研究中逐一获得针对性改进。</p>
+
+    <ol class="hs-timeline hs-timeline--dated">
+      <li><time datetime="2014">2014</time><div><p class="hs-timeline__title">Bahdanau 注意力（Bahdanau 等） <span class="hs-badge" data-tone="neutral">直接前驱</span></p><p class="hs-timeline__body">为循环 Encoder–Decoder 引入跨端加性注意力，消除定长上下文瓶颈；原文 §3.2.1 与其对比点积效率。<a class="hs-cite" href="#ref-bahdanau">13</a></p></div></li>
+      <li><time datetime="2017-05">2017</time><div><p class="hs-timeline__title">ConvS2S（Gehring 等） <span class="hs-badge" data-tone="neutral">同期替代</span></p><p class="hs-timeline__body">以门控卷积并行化序列编码，关联远距位置操作数随距离线性增长；是表 4 中最强对比基线。<a class="hs-cite" href="#ref-convs2s">14</a></p></div></li>
+      <li aria-current="true"><time datetime="2017-06">2017</time><div><p class="hs-timeline__title">Transformer（本文，NIPS 2017） <span class="hs-badge">本文</span></p><p class="hs-timeline__body">彻底移除循环与卷积，确立纯 Multi-Head Attention 序列转换范式。</p></div></li>
+      <li><time datetime="2018-02">2018</time><div><p class="hs-timeline__title">Image Transformer（Parmar 等） <span class="hs-badge" data-tone="neutral">同团队延续</span></p><p class="hs-timeline__body">将架构迁至图像生成并实现本文结论提出的二维局部受限自注意力。<a class="hs-cite" href="#ref-image-transformer">15</a></p></div></li>
+      <li><time datetime="2018-06">2018</time><div><p class="hs-timeline__title">GPT-1（Radford 等，OpenAI） <span class="hs-badge" data-tone="neutral">解码器复用</span></p><p class="hs-timeline__body">单独保留因果掩码解码器做大规模自回归语言预训练，开启生成式预训练路线。<a class="hs-cite" href="#ref-gpt1">16</a></p></div></li>
+      <li><time datetime="2018-10">2018</time><div><p class="hs-timeline__title">BERT（Devlin 等） <span class="hs-badge" data-tone="neutral">编码器复用</span></p><p class="hs-timeline__body">单独保留双向编码器做掩码语言建模，确立自然语言理解预训练—微调范式。<a class="hs-cite" href="#ref-bert">17</a></p></div></li>
+      <li><time datetime="2020">2020</time><div><p class="hs-timeline__title">Vision Transformer（Dosovitskiy 等） <span class="hs-badge" data-tone="neutral">跨模态迁移</span></p><p class="hs-timeline__body">将图像切分为 16×16 patch 序列输入标准编码器，在大规模视觉分类上替代卷积主干（Uszkoreit 参与）。<a class="hs-cite" href="#ref-vit">18</a></p></div></li>
+    </ol>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 10 原文瓶颈与后续改进对照表（与时间线互补）">
+      <div class="hs-table-wrap" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-lineage-cap">
+        <table class="hs-table" id="tab-lineage">
+          <caption id="tab-lineage-cap"><span class="hs-label">表 10</span>原文遗留的五项瓶颈及其后续改进方案（与上方历史时间线互补而不重复）。<span class="hs-source">据 [3, 19–22] 各自原文整理。</span></caption>
+          <thead><tr><th scope="col" data-sort="text">本文未解瓶颈</th><th scope="col" class="hs-num" data-sort="num">年份</th><th scope="col" data-sort="text">后续改进工作</th><th scope="col" data-sort="text">改进机制与实证变化</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">绝对正弦 PE 缺相对建模与外推验证</th><td class="hs-num" data-value="2018">2018</td><td>Relative PE（Shaw 等，NAACL 2018）<a class="hs-cite" href="#ref-shaw">19</a></td><td>在自注意力中显式注入截断相对位置偏置，WMT14 英德进一步提升 BLEU（Uszkoreit、Vaswani 参与）</td></tr>
+            <tr><th scope="row">Post-LN 深层发散、强依赖 Warmup</th><td class="hs-num" data-value="2020">2020</td><td>Pre-LN 理论分析（Xiong 等，ICML 2020）<a class="hs-cite" href="#ref-xiong">3</a></td><td>证明 Post-LN 输出端初始化梯度过大，改用 Pre-LN 可省去 Warmup 并稳定深层训练</td></tr>
+            <tr><th scope="row">绝对 PE 难以自然外推长上下文</th><td class="hs-num" data-value="2021">2021</td><td>RoPE / RoFormer（Su 等，2021）<a class="hs-cite" href="#ref-rope">20</a></td><td>以二维旋转矩阵乘性作用 Q、K，使点积仅依赖相对距离，成为主流大模型位置编码</td></tr>
+            <tr><th scope="row">精确注意力 <span data-tex="O(n^2)"></span> 显存占用</th><td class="hs-num" data-value="2022">2022</td><td>FlashAttention（Dao 等，NeurIPS 2022）<a class="hs-cite" href="#ref-flash">21</a></td><td>分块（tiling）与在线 softmax 重缩放避免 HBM 写回 <span data-tex="N\times N"></span> 矩阵，数学等价且显存降至 <span data-tex="O(n)"></span></td></tr>
+            <tr><th scope="row">自回归推理多头 KV-Cache 带宽瓶颈</th><td class="hs-num" data-value="2023">2023</td><td>GQA（Ainslie 等，2023）<a class="hs-cite" href="#ref-gqa">22</a></td><td>多组查询头共享单组键—值头，显著降低解码 KV-Cache 占用同时保持接近多头质量</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="跨领域范式外溢：蛋白质结构预测与扩散生成">
+      <p><strong>跨领域范式外溢（Cross-Domain Paradigm Spillover）</strong>：由于 Self-Attention 本质上是对集合元素执行可微分消息传递，其适用范围延伸至自然语言之外：结构生物学领域的 <strong>AlphaFold 2</strong>（Jumper 等，<em>Nature</em> 2021）以双轨注意力块 Evoformer 联合迭代多序列比对（MSA）与残基对几何表示 <a class="hs-cite" href="#ref-alphafold2">23</a>；视觉生成领域的 <strong>DiT</strong>（Peebles &amp; Xie，ICCV 2023）以潜在 patch 序列上的 Transformer 替代卷积 U-Net，证实生成质量随计算量平滑缩放 <a class="hs-cite" href="#ref-dit">24</a>。<span class="hs-claim" data-claim="cited">引述</span></p>
+    </div>
+
+    <!-- ================================================= 资料：作者与团队 -->
+    <h2 id="authors" data-unnumbered>作者与团队</h2>
+    <p>八位作者声明贡献相同、排名随机，并在脚注中逐人给出精确分工；发表时分属 Google Brain、Google Research 与多伦多大学。表 4 对照系统 MoE 由 Shazeer 领衔，表 7 句法基线亦有 Kaiser 参与；下文仅记录公开来源可核实的后续任职，其余标明未核实。</p>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="核心作者与 Google Brain / Research 团队详卡">
+    <article class="hs-case hs-lane-wide" aria-labelledby="author-vaswani">
+      <div class="hs-case__meta">
+        <p><strong id="author-vaswani">Ashish Vaswani</strong>发表时：Google Brain</p>
+        <p>2024 年 1 月新闻稿为 Essential AI 首席执行官</p>
+      </div>
+      <div class="hs-flow">
+        <p>贡献声明：与 Polosukhin 一起设计并实现了最早的 Transformer 模型，参与了这项工作的各个方面。</p>
+        <dl class="hs-slots">
+          <div><dt>代表工作</dt><dd>Tensor2Tensor for Neural Machine Translation（2018，第一作者）；Image Transformer（2018，合作者）</dd></div>
+        </dl>
+        <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://www.googlecloudpresscorner.com/2024-01-29-Essential-AI-Chooses-Google-Cloud-to-Power-Enterprise-Decision-Making-with-Generative-AI">Google Cloud 新闻稿（2024-01-29）</a>；<a href="https://arxiv.org/abs/1803.07416">Tensor2Tensor</a>。</p>
+      </div>
+    </article>
+
+    <article class="hs-case hs-lane-wide" aria-labelledby="author-shazeer">
+      <div class="hs-case__meta">
+        <p><strong id="author-shazeer">Noam Shazeer</strong>发表时：Google Brain</p>
+        <p>之后的任职本页未核实</p>
+      </div>
+      <div class="hs-flow">
+        <p>贡献声明：提出了缩放点积注意力、多头注意力和不含参数的位置表示，并参与了几乎所有细节。</p>
+        <dl class="hs-slots">
+          <div><dt>代表工作</dt><dd>稀疏门控专家混合层（Outrageously Large Neural Networks，2017，第一作者），即表 4 对照 MoE；Image Transformer（2018，合作者）</dd></div>
+        </dl>
+        <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://arxiv.org/abs/1701.06538">MoE 论文</a>。</p>
+      </div>
+    </article>
+
+    <article class="hs-case hs-lane-wide" aria-labelledby="author-uszkoreit">
+      <div class="hs-case__meta">
+        <p><strong id="author-uszkoreit">Jakob Uszkoreit</strong>发表时：Google Research</p>
+        <p>之后的任职本页未核实</p>
+      </div>
+      <div class="hs-flow">
+        <p>贡献声明：提出用自注意力替换循环神经网络，并发起了对这个想法的评估。</p>
+        <dl class="hs-slots">
+          <div><dt>代表工作</dt><dd>Self-Attention with Relative Position Representations（2018，合作者）；Image Transformer（2018）；Vision Transformer（2020）</dd></div>
+        </dl>
+        <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://arxiv.org/abs/1803.02155">Relative PE</a>；<a href="https://arxiv.org/abs/2010.11929">Vision Transformer</a>。</p>
+      </div>
+    </article>
+
+    <article class="hs-case hs-lane-wide" aria-labelledby="team-google">
+      <div class="hs-case__meta">
+        <p><strong id="team-google">Google Brain 与 Google Research</strong>论文发表时的团队</p>
+        <p>2017 年</p>
+      </div>
+      <div class="hs-flow">
+        <p>Vaswani、Shazeer、Kaiser 署名 Google Brain，Parmar、Uszkoreit、Jones 署名 Google Research；Gomez 当时在多伦多大学、工作于 Google Brain，Polosukhin 工作于 Google Research。共同的工程底座是 tensor2tensor，2018 年其论文由八位作者中的七位与其他同事共同署名。</p>
+        <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文署名、脚注与第 7 节</a>；<a href="https://arxiv.org/abs/1803.07416">Tensor2Tensor 作者列表</a>。</p>
+      </div>
+    </article>
+
+    <details class="hs-flow">
+      <summary>展开其余 5 位同等贡献作者详细分工与代表工作（Niki Parmar、Llion Jones、Aidan N. Gomez、Łukasz Kaiser、Illia Polosukhin）</summary>
+      <article class="hs-case" aria-labelledby="author-parmar">
+        <div class="hs-case__meta">
+          <p><strong id="author-parmar">Niki Parmar</strong>发表时：Google Research</p>
+          <p>之后的任职本页未核实</p>
+        </div>
+        <div class="hs-flow">
+          <p>贡献声明：在最初的代码库和 tensor2tensor 中设计、实现、调优并评估了大量模型变体。</p>
+          <dl class="hs-slots">
+            <div><dt>代表工作</dt><dd>Image Transformer（2018，第一作者），将本架构用于图像生成</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://arxiv.org/abs/1802.05751">Image Transformer</a>。</p>
+        </div>
+      </article>
+
+      <article class="hs-case" aria-labelledby="author-jones">
+        <div class="hs-case__meta">
+          <p><strong id="author-jones">Llion Jones</strong>发表时：Google Research</p>
+          <p>Sakana AI 联合创始人、CTO（2023 年于东京成立）</p>
+        </div>
+        <div class="hs-flow">
+          <p>贡献声明：试验了新的模型变体，负责最初的代码库、高效推理与可视化。</p>
+          <dl class="hs-slots">
+            <div><dt>代表工作</dt><dd>Tensor2Tensor for Neural Machine Translation（2018，合作者）</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://sakana.ai/company-info/?lang=en">Sakana AI 公司信息</a>。</p>
+        </div>
+      </article>
+
+      <article class="hs-case" aria-labelledby="author-gomez">
+        <div class="hs-case__meta">
+          <p><strong id="author-gomez">Aidan N. Gomez</strong>发表时：多伦多大学（工作于 Google Brain）</p>
+          <p>Cohere 联合创始人、CEO</p>
+        </div>
+        <div class="hs-flow">
+          <p>贡献声明：与 Kaiser 一起设计并实现了 tensor2tensor 的多个部分，取代早先代码库，大幅改进结果、加快研究。</p>
+          <dl class="hs-slots">
+            <div><dt>代表工作</dt><dd>The Reversible Residual Network（2017，第一作者）；Tensor2Tensor（2018，合作者）</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文署名与贡献声明</a>；<a href="https://cohere.com/about">Cohere 团队页</a>；<a href="https://arxiv.org/abs/1707.04585">RevNet</a>。</p>
+        </div>
+      </article>
+
+      <article class="hs-case" aria-labelledby="author-kaiser">
+        <div class="hs-case__meta">
+          <p><strong id="author-kaiser">Łukasz Kaiser</strong>发表时：Google Brain</p>
+          <p>之后的任职本页未核实</p>
+        </div>
+        <div class="hs-flow">
+          <p>贡献声明：与 Gomez 一起设计并实现了 tensor2tensor 的多个部分，取代早先代码库，大幅改进结果、加快研究。</p>
+          <dl class="hs-slots">
+            <div><dt>代表工作</dt><dd>Grammar as a Foreign Language（2014 arXiv，NIPS 2015，合作者），即表 7 基线；Tensor2Tensor（2018，合作者）</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文贡献声明</a>；<a href="https://arxiv.org/abs/1412.7449">Grammar as a Foreign Language</a>；<a href="https://arxiv.org/abs/1803.07416">Tensor2Tensor</a>。</p>
+        </div>
+      </article>
+
+      <article class="hs-case" aria-labelledby="author-polosukhin">
+        <div class="hs-case__meta">
+          <p><strong id="author-polosukhin">Illia Polosukhin</strong>工作在 Google Research 完成（原文脚注）</p>
+          <p>之后的任职本页未核实</p>
+        </div>
+        <div class="hs-flow">
+          <p>贡献声明：与 Vaswani 一起设计并实现了最早的 Transformer 模型。除本文外，本页未核实其他代表工作。</p>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/1706.03762v7">原文署名与贡献声明</a>。</p>
+        </div>
+      </article>
+    </details>
+    </div>
+
+    <!-- ================================================= 资料：原始来源 -->
+    <section class="hs-bibliography" aria-labelledby="sources">
+      <h2 id="sources">原始来源</h2>
+      <ol>
+        <li id="ref-paper">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <span class="hs-ref__title" lang="en">Attention Is All You Need</span>. <span class="hs-ref__venue" lang="en">Advances in Neural Information Processing Systems 30 (NIPS 2017)</span>. 本页依据 arXiv 1706.03762v7（2023-08-02）。<span class="hs-ref__links"><a href="https://arxiv.org/abs/1706.03762v7">arXiv v7</a><a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">论文集</a></span></li>
+        <li id="ref-blog">Uszkoreit, J. (2017-08-31). <span class="hs-ref__title" lang="en">Transformer: A Novel Neural Network Architecture for Language Understanding</span>. <span class="hs-ref__venue" lang="en">Google Research Blog</span>. 作者一手解读，用作动机语境。<span class="hs-ref__links"><a href="https://ai.googleblog.com/2017/08/transformer-novel-neural-network.html">官方博客</a></span></li>
+        <li id="ref-xiong">Xiong, R., Yang, Y., He, D., Zheng, K., Zheng, S., Xing, C., Zhang, H., Lan, Y., Wang, L., &amp; Liu, T.-Y. (2020). <span class="hs-ref__title" lang="en">On Layer Normalization in the Transformer Architecture</span>. <span class="hs-ref__venue" lang="en">ICML 2020</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2002.04745">arXiv</a></span></li>
+        <li id="ref-t2t">Vaswani, A. 等 (2018). <span class="hs-ref__title" lang="en">Tensor2Tensor for Neural Machine Translation</span>. arXiv 1803.07416。代码：<a href="https://github.com/tensorflow/tensor2tensor">tensorflow/tensor2tensor</a>。<span class="hs-ref__links"><a href="https://arxiv.org/abs/1803.07416">arXiv</a></span></li>
+        <li id="ref-reforms">Kapoor, S., Cantrell, E. M., Peng, K., 等 &amp; Narayanan, A. (2024). <span class="hs-ref__title" lang="en">REFORMS: Consensus-based Recommendations for Machine-learning-based Science</span>. <span class="hs-ref__venue" lang="en">Science Advances, 10(18):eadk3452</span>.<span class="hs-ref__links"><a href="https://doi.org/10.1126/sciadv.adk3452">Science Advances</a><a href="https://arxiv.org/abs/2308.07832">arXiv</a></span></li>
+        <li id="ref-burnell">Burnell, R., Schellaert, W., Burden, J., 等 &amp; Hernandez-Orallo, J. (2023). <span class="hs-ref__title" lang="en">Rethink reporting of evaluation results in AI</span>. <span class="hs-ref__venue" lang="en">Science, 380(6641):136–138</span>.<span class="hs-ref__links"><a href="https://doi.org/10.1126/science.adf6369">Science</a></span></li>
+        <li id="ref-rsi">Zhao, Q. 等 (2026). <span class="hs-ref__title" lang="en">ResearchStudio-Idea: An Evidence-Grounded Research-Ideation Skill Suite from ML Conference Outcomes</span>. arXiv 2607.04439v1。<span class="hs-ref__links"><a href="https://arxiv.org/abs/2607.04439v1">arXiv</a></span></li>
+        <li id="ref-nlpeer">Dycke, N., Kuznetsov, I., &amp; Gurevych, I. (2023). <span class="hs-ref__title" lang="en">NLPeer: A Unified Resource for the Computational Study of Peer Review</span>. <span class="hs-ref__venue" lang="en">ACL 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2211.06651">arXiv</a></span></li>
+        <li id="ref-troubling">Lipton, Z. C., &amp; Steinhardt, J. (2019). <span class="hs-ref__title" lang="en">Troubling Trends in Machine Learning Scholarship</span>. <span class="hs-ref__venue" lang="en">ACM Queue, 17(1):45–77 (ICML 2018 Debates Workshop)</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1807.03341">arXiv</a></span></li>
+        <li id="ref-rigourate">James, J., Xiao, C., Li, Y., Moosavi, N. S., &amp; Lin, C. (2026). <span class="hs-ref__title" lang="en">RIGOURATE: Quantifying Scientific Exaggeration with Evidence-Aligned Claim Evaluation</span>. <span class="hs-ref__venue" lang="en">ACL 2026</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2601.04350">arXiv</a></span></li>
+        <li id="ref-commnorms">Rangarajan, A. M., &amp; Krishnan, J. (2026). <span class="hs-ref__title" lang="en">Machine Learning Research Has Outpaced Its Communication Norms and NeurIPS Should Act</span>. <span class="hs-ref__venue" lang="en">TMLR / arXiv 2605.08889</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2605.08889">arXiv</a></span></li>
+        <li id="ref-scicite">Cohan, A., Ammar, W., van Zuylen, M., &amp; Cady, F. (2019). <span class="hs-ref__title" lang="en">Structural Scaffolds for Citation Intent Classification in Scientific Publications</span>. <span class="hs-ref__venue" lang="en">NAACL-HLT 2019</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1904.01608">arXiv</a></span></li>
+        <li id="ref-bahdanau">Bahdanau, D., Cho, K., &amp; Bengio, Y. (2014). <span class="hs-ref__title" lang="en">Neural Machine Translation by Jointly Learning to Align and Translate</span>. arXiv 1409.0473。<span class="hs-ref__links"><a href="https://arxiv.org/abs/1409.0473">arXiv</a></span></li>
+        <li id="ref-convs2s">Gehring, J., Auli, M., Grangier, D., Yarats, D., &amp; Dauphin, Y. N. (2017). <span class="hs-ref__title" lang="en">Convolutional Sequence to Sequence Learning</span>. <span class="hs-ref__venue" lang="en">ICML 2017</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1705.03122">arXiv</a></span></li>
+        <li id="ref-image-transformer">Parmar, N., Vaswani, A., Uszkoreit, J., Kaiser, Ł., Shazeer, N., Ku, A., &amp; Tran, D. (2018). <span class="hs-ref__title" lang="en">Image Transformer</span>. <span class="hs-ref__venue" lang="en">ICML 2018</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1802.05751">arXiv</a></span></li>
+        <li id="ref-gpt1">Radford, A., Narasimhan, K., Salimans, T., &amp; Sutskever, I. (2018). <span class="hs-ref__title" lang="en">Improving Language Understanding by Generative Pre-Training</span>. <span class="hs-ref__venue" lang="en">OpenAI Technical Report</span>.<span class="hs-ref__links"><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">PDF</a></span></li>
+        <li id="ref-bert">Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2018). <span class="hs-ref__title" lang="en">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</span>. <span class="hs-ref__venue" lang="en">NAACL 2019</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1810.04805">arXiv</a></span></li>
+        <li id="ref-vit">Dosovitskiy, A. 等 (2020). <span class="hs-ref__title" lang="en">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</span>. <span class="hs-ref__venue" lang="en">ICLR 2021</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2010.11929">arXiv</a></span></li>
+        <li id="ref-shaw">Shaw, P., Uszkoreit, J., &amp; Vaswani, A. (2018). <span class="hs-ref__title" lang="en">Self-Attention with Relative Position Representations</span>. <span class="hs-ref__venue" lang="en">NAACL 2018</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1803.02155">arXiv</a></span></li>
+        <li id="ref-rope">Su, J., Lu, Y., Pan, S., Murtadha, A., Wen, B., &amp; Liu, Y. (2021). <span class="hs-ref__title" lang="en">RoFormer: Enhanced Transformer with Rotary Position Embedding</span>. arXiv 2104.09864。<span class="hs-ref__links"><a href="https://arxiv.org/abs/2104.09864">arXiv</a></span></li>
+        <li id="ref-flash">Dao, T., Fu, D. Y., Ermon, S., Rudra, A., &amp; Ré, C. (2022). <span class="hs-ref__title" lang="en">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2022</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2205.14135">arXiv</a></span></li>
+        <li id="ref-gqa">Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., &amp; Sanghai, S. (2023). <span class="hs-ref__title" lang="en">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</span>. <span class="hs-ref__venue" lang="en">EMNLP 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2305.13245">arXiv</a></span></li>
+        <li id="ref-alphafold2">Jumper, J. 等 (2021). <span class="hs-ref__title" lang="en">Highly accurate protein structure prediction with AlphaFold</span>. <span class="hs-ref__venue" lang="en">Nature, 596:583–589</span>.<span class="hs-ref__links"><a href="https://doi.org/10.1038/s41586-021-03819-2">Nature</a></span></li>
+        <li id="ref-dit">Peebles, W., &amp; Xie, S. (2023). <span class="hs-ref__title" lang="en">Scalable Diffusion Models with Transformers</span>. <span class="hs-ref__venue" lang="en">ICCV 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2212.09748">arXiv</a></span></li>
+        <li id="ref-moe">Shazeer, N. 等 (2017). <span class="hs-ref__title" lang="en">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer</span>. <span class="hs-ref__venue" lang="en">ICLR 2017</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1701.06538">arXiv</a></span></li>
+        <li id="ref-revnet">Gomez, A. N., Ren, M., Urtasun, R., &amp; Grosse, R. B. (2017). <span class="hs-ref__title" lang="en">The Reversible Residual Network: Backpropagation Without Storing Activations</span>. <span class="hs-ref__venue" lang="en">NIPS 2017</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1707.04585">arXiv</a></span></li>
+        <li id="ref-grammar">Vinyals, O., Kaiser, Ł., Koo, T., Petrov, S., Sutskever, I., &amp; Hinton, G. (2014). <span class="hs-ref__title" lang="en">Grammar as a Foreign Language</span>. <span class="hs-ref__venue" lang="en">NIPS 2015</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1412.7449">arXiv</a></span></li>
+        <li id="ref-orgs">作者后续任职的公开页面：<a href="https://www.googlecloudpresscorner.com/2024-01-29-Essential-AI-Chooses-Google-Cloud-to-Power-Enterprise-Decision-Making-with-Generative-AI">Google Cloud 关于 Essential AI 的新闻稿（2024-01-29）</a>；<a href="https://sakana.ai/company-info/?lang=en">Sakana AI 公司信息</a>；<a href="https://cohere.com/about">Cohere 团队页</a>。</li>
+      </ol>
+      <figure class="hs-code" id="cite">
+        <figcaption class="hs-code__head"><span class="hs-code__file">引用本文</span><span class="hs-code__lang">BibTeX</span><span class="hs-code__actions"><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制</span></button></span></figcaption>
+        <pre aria-label="BibTeX 引用格式"><code>@inproceedings{vaswani2017attention,
+  title     = {Attention Is All You Need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and
+               Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and
+               Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  year      = {2017},
+  eprint    = {1706.03762},
+  archivePrefix = {arXiv}
+}</code></pre>
+      </figure>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版，用 html-paper 模板写成。本页依据 arXiv 1706.03762v7 并核对 NIPS 2017 论文集；原文首页允许在注明出处的前提下为学术用途复制图表。原文摘要与 §1–2 引文保留英文原文；主张标签区分引述、事实与笔记作者的推断。</p>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+</body>
+</html>

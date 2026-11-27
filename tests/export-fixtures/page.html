@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Export edge cases</title>
+<!-- <link rel="stylesheet" href="assets/css/commented-out.css"> <script src="assets/js/commented-out.js"></script> -->
+<!--><img src="assets/img dir/after-abrupt-comment.png" alt="a real tag: browsers end the comment at the first &gt; of &lt;!--&gt;">
+<LINK REL="Stylesheet" HREF='assets/css/main.css' media="all">
+<link rel=icon href=assets/img%20dir/icon.png>
+<link rel="preload" href="assets/fonts/test.woff2" as="font">
+<script src = "assets/js/blocking.js"></script>
+<script SRC='assets/js/deferred.js' DEFER></script>
+<script src="assets/js/app.js?cache=1" defer></script>
+<script>var inlineText = "<img src='assets/img dir/missing-in-js.png'>"; /* not a tag */</script>
+<style>
+  .inline { background: url('assets/img dir/tile.png'); }
+  /* url(assets/img dir/missing-in-comment.png) */
+</style>
+</head>
+<body>
+<p title='a "quoted" value' data-x=1>Single-quoted, unquoted and uppercase attributes.</p>
+<img src = "assets/img dir/dot 1.png" alt="spaces around =">
+<IMG SRC='assets/img%20dir/dot-2x.png' ALT='upper case, %-escaped'>
+<img src=assets/img%20dir/tile.png alt=unquoted>
+<picture>
+  <source srcset="assets/img%20dir/dot-2x.png 2x, assets/img%20dir/dot%201.png 1x" type="image/png">
+  <img src="assets/img dir/dot 1.png" srcset="assets/img%20dir/dot-2x.png 480w,assets/img%20dir/tile.png 960w" sizes="50vw" alt="">
+</picture>
+<video poster="assets/img dir/poster.png" controls></video>
+<div style="background-image: url('assets/img dir/bg.png')">inline style</div>
+<svg viewBox="0 0 10 10" role="img" aria-label="svg images">
+  <image href="assets/img dir/dot 1.png" width="5" height="5"/>
+  <image xlink:href='assets/img dir/tile.png' x="5" width="5" height="5"/>
+  <use href="#local-symbol"/>
+  <style>.svg-inner { fill: url(#grad); }</style>
+</svg>
+<textarea><img src="assets/img dir/missing-in-textarea.png"></textarea>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="data URI stays">
+<a href="other.html#part">a link to a sibling page stays relative</a>
+<a href="#top">fragment</a>
+</body>
+</html>

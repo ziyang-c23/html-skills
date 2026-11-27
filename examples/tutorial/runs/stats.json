@@ -1,0 +1,6259 @@
+{
+ "python": "CPython 3.14.2",
+ "platform": "Darwin arm64",
+ "corpus": {
+  "chars": 2201,
+  "bytes": 3651,
+  "paragraphs": 13,
+  "emoji": 2
+ },
+ "pairs": {
+  "total": 3650,
+  "distinct": 961
+ },
+ "vocab_size": 512,
+ "n_merges": 256,
+ "vocab_len": 512,
+ "final_len": 1681,
+ "merges": [
+  {
+   "rank": 1,
+   "id": 256,
+   "pair": [
+    228,
+    184
+   ],
+   "count": 106,
+   "len_after": 3545,
+   "hex": "e4 b8",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 2,
+   "id": 257,
+   "pair": [
+    32,
+    116
+   ],
+   "count": 63,
+   "len_after": 3482,
+   "hex": "20 74",
+   "nbytes": 2,
+   "text": " t"
+  },
+  {
+   "rank": 3,
+   "id": 258,
+   "pair": [
+    239,
+    188
+   ],
+   "count": 41,
+   "len_after": 3441,
+   "hex": "ef bc",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 4,
+   "id": 259,
+   "pair": [
+    256,
+    128
+   ],
+   "count": 37,
+   "len_after": 3404,
+   "hex": "e4 b8 80",
+   "nbytes": 3,
+   "text": "一"
+  },
+  {
+   "rank": 5,
+   "id": 260,
+   "pair": [
+    101,
+    32
+   ],
+   "count": 34,
+   "len_after": 3370,
+   "hex": "65 20",
+   "nbytes": 2,
+   "text": "e "
+  },
+  {
+   "rank": 6,
+   "id": 261,
+   "pair": [
+    256,
+    170
+   ],
+   "count": 32,
+   "len_after": 3338,
+   "hex": "e4 b8 aa",
+   "nbytes": 3,
+   "text": "个"
+  },
+  {
+   "rank": 7,
+   "id": 262,
+   "pair": [
+    257,
+    104
+   ],
+   "count": 31,
+   "len_after": 3307,
+   "hex": "20 74 68",
+   "nbytes": 3,
+   "text": " th"
+  },
+  {
+   "rank": 8,
+   "id": 263,
+   "pair": [
+    258,
+    140
+   ],
+   "count": 30,
+   "len_after": 3277,
+   "hex": "ef bc 8c",
+   "nbytes": 3,
+   "text": "，"
+  },
+  {
+   "rank": 9,
+   "id": 264,
+   "pair": [
+    116,
+    32
+   ],
+   "count": 30,
+   "len_after": 3247,
+   "hex": "74 20",
+   "nbytes": 2,
+   "text": "t "
+  },
+  {
+   "rank": 10,
+   "id": 265,
+   "pair": [
+    227,
+    128
+   ],
+   "count": 27,
+   "len_after": 3220,
+   "hex": "e3 80",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 11,
+   "id": 266,
+   "pair": [
+    265,
+    130
+   ],
+   "count": 27,
+   "len_after": 3193,
+   "hex": "e3 80 82",
+   "nbytes": 3,
+   "text": "。"
+  },
+  {
+   "rank": 12,
+   "id": 267,
+   "pair": [
+    229,
+    173
+   ],
+   "count": 24,
+   "len_after": 3169,
+   "hex": "e5 ad",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 13,
+   "id": 268,
+   "pair": [
+    267,
+    151
+   ],
+   "count": 22,
+   "len_after": 3147,
+   "hex": "e5 ad 97",
+   "nbytes": 3,
+   "text": "字"
+  },
+  {
+   "rank": 14,
+   "id": 269,
+   "pair": [
+    257,
+    111
+   ],
+   "count": 21,
+   "len_after": 3126,
+   "hex": "20 74 6f",
+   "nbytes": 3,
+   "text": " to"
+  },
+  {
+   "rank": 15,
+   "id": 270,
+   "pair": [
+    101,
+    110
+   ],
+   "count": 20,
+   "len_after": 3106,
+   "hex": "65 6e",
+   "nbytes": 2,
+   "text": "en"
+  },
+  {
+   "rank": 16,
+   "id": 271,
+   "pair": [
+    230,
+    136
+   ],
+   "count": 19,
+   "len_after": 3087,
+   "hex": "e6 88",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 17,
+   "id": 272,
+   "pair": [
+    228,
+    187
+   ],
+   "count": 18,
+   "len_after": 3069,
+   "hex": "e4 bb",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 18,
+   "id": 273,
+   "pair": [
+    232,
+    175
+   ],
+   "count": 18,
+   "len_after": 3051,
+   "hex": "e8 af",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 19,
+   "id": 274,
+   "pair": [
+    110,
+    100
+   ],
+   "count": 18,
+   "len_after": 3033,
+   "hex": "6e 64",
+   "nbytes": 2,
+   "text": "nd"
+  },
+  {
+   "rank": 20,
+   "id": 275,
+   "pair": [
+    231,
+    154
+   ],
+   "count": 17,
+   "len_after": 3016,
+   "hex": "e7 9a",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 21,
+   "id": 276,
+   "pair": [
+    228,
+    186
+   ],
+   "count": 17,
+   "len_after": 2999,
+   "hex": "e4 ba",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 22,
+   "id": 277,
+   "pair": [
+    46,
+    32
+   ],
+   "count": 17,
+   "len_after": 2982,
+   "hex": "2e 20",
+   "nbytes": 2,
+   "text": ". "
+  },
+  {
+   "rank": 23,
+   "id": 278,
+   "pair": [
+    115,
+    32
+   ],
+   "count": 17,
+   "len_after": 2965,
+   "hex": "73 20",
+   "nbytes": 2,
+   "text": "s "
+  },
+  {
+   "rank": 24,
+   "id": 279,
+   "pair": [
+    229,
+    136
+   ],
+   "count": 16,
+   "len_after": 2949,
+   "hex": "e5 88",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 25,
+   "id": 280,
+   "pair": [
+    275,
+    132
+   ],
+   "count": 16,
+   "len_after": 2933,
+   "hex": "e7 9a 84",
+   "nbytes": 3,
+   "text": "的"
+  },
+  {
+   "rank": 26,
+   "id": 281,
+   "pair": [
+    259,
+    261
+   ],
+   "count": 15,
+   "len_after": 2918,
+   "hex": "e4 b8 80 e4 b8 aa",
+   "nbytes": 6,
+   "text": "一个"
+  },
+  {
+   "rank": 27,
+   "id": 282,
+   "pair": [
+    101,
+    114
+   ],
+   "count": 15,
+   "len_after": 2903,
+   "hex": "65 72",
+   "nbytes": 2,
+   "text": "er"
+  },
+  {
+   "rank": 28,
+   "id": 283,
+   "pair": [
+    32,
+    119
+   ],
+   "count": 15,
+   "len_after": 2888,
+   "hex": "20 77",
+   "nbytes": 2,
+   "text": " w"
+  },
+  {
+   "rank": 29,
+   "id": 284,
+   "pair": [
+    111,
+    117
+   ],
+   "count": 14,
+   "len_after": 2874,
+   "hex": "6f 75",
+   "nbytes": 2,
+   "text": "ou"
+  },
+  {
+   "rank": 30,
+   "id": 285,
+   "pair": [
+    262,
+    260
+   ],
+   "count": 14,
+   "len_after": 2860,
+   "hex": "20 74 68 65 20",
+   "nbytes": 5,
+   "text": " the "
+  },
+  {
+   "rank": 31,
+   "id": 286,
+   "pair": [
+    230,
+    152
+   ],
+   "count": 13,
+   "len_after": 2847,
+   "hex": "e6 98",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 32,
+   "id": 287,
+   "pair": [
+    32,
+    97
+   ],
+   "count": 13,
+   "len_after": 2834,
+   "hex": "20 61",
+   "nbytes": 2,
+   "text": " a"
+  },
+  {
+   "rank": 33,
+   "id": 288,
+   "pair": [
+    105,
+    110
+   ],
+   "count": 13,
+   "len_after": 2821,
+   "hex": "69 6e",
+   "nbytes": 2,
+   "text": "in"
+  },
+  {
+   "rank": 34,
+   "id": 289,
+   "pair": [
+    10,
+    10
+   ],
+   "count": 12,
+   "len_after": 2809,
+   "hex": "0a 0a",
+   "nbytes": 2,
+   "text": "\n\n"
+  },
+  {
+   "rank": 35,
+   "id": 290,
+   "pair": [
+    228,
+    185
+   ],
+   "count": 12,
+   "len_after": 2797,
+   "hex": "e4 b9",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 36,
+   "id": 291,
+   "pair": [
+    229,
+    143
+   ],
+   "count": 12,
+   "len_after": 2785,
+   "hex": "e5 8f",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 37,
+   "id": 292,
+   "pair": [
+    229,
+    135
+   ],
+   "count": 11,
+   "len_after": 2774,
+   "hex": "e5 87",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 38,
+   "id": 293,
+   "pair": [
+    229,
+    156
+   ],
+   "count": 11,
+   "len_after": 2763,
+   "hex": "e5 9c",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 39,
+   "id": 294,
+   "pair": [
+    230,
+    150
+   ],
+   "count": 11,
+   "len_after": 2752,
+   "hex": "e6 96",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 40,
+   "id": 295,
+   "pair": [
+    271,
+    144
+   ],
+   "count": 11,
+   "len_after": 2741,
+   "hex": "e6 88 90",
+   "nbytes": 3,
+   "text": "成"
+  },
+  {
+   "rank": 41,
+   "id": 296,
+   "pair": [
+    229,
+    144
+   ],
+   "count": 11,
+   "len_after": 2730,
+   "hex": "e5 90",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 42,
+   "id": 297,
+   "pair": [
+    229,
+    186
+   ],
+   "count": 10,
+   "len_after": 2720,
+   "hex": "e5 ba",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 43,
+   "id": 298,
+   "pair": [
+    268,
+    232
+   ],
+   "count": 10,
+   "len_after": 2710,
+   "hex": "e5 ad 97 e8",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 44,
+   "id": 299,
+   "pair": [
+    298,
+    138
+   ],
+   "count": 10,
+   "len_after": 2700,
+   "hex": "e5 ad 97 e8 8a",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 45,
+   "id": 300,
+   "pair": [
+    299,
+    130
+   ],
+   "count": 10,
+   "len_after": 2690,
+   "hex": "e5 ad 97 e8 8a 82",
+   "nbytes": 6,
+   "text": "字节"
+  },
+  {
+   "rank": 46,
+   "id": 301,
+   "pair": [
+    230,
+    156
+   ],
+   "count": 9,
+   "len_after": 2681,
+   "hex": "e6 9c",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 47,
+   "id": 302,
+   "pair": [
+    231,
+    172
+   ],
+   "count": 9,
+   "len_after": 2672,
+   "hex": "e7 ac",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 48,
+   "id": 303,
+   "pair": [
+    258,
+    154
+   ],
+   "count": 9,
+   "len_after": 2663,
+   "hex": "ef bc 9a",
+   "nbytes": 3,
+   "text": "："
+  },
+  {
+   "rank": 49,
+   "id": 304,
+   "pair": [
+    32,
+    115
+   ],
+   "count": 9,
+   "len_after": 2654,
+   "hex": "20 73",
+   "nbytes": 2,
+   "text": " s"
+  },
+  {
+   "rank": 50,
+   "id": 305,
+   "pair": [
+    276,
+    134
+   ],
+   "count": 9,
+   "len_after": 2645,
+   "hex": "e4 ba 86",
+   "nbytes": 3,
+   "text": "了"
+  },
+  {
+   "rank": 51,
+   "id": 306,
+   "pair": [
+    269,
+    107
+   ],
+   "count": 9,
+   "len_after": 2636,
+   "hex": "20 74 6f 6b",
+   "nbytes": 4,
+   "text": " tok"
+  },
+  {
+   "rank": 52,
+   "id": 307,
+   "pair": [
+    306,
+    270
+   ],
+   "count": 9,
+   "len_after": 2627,
+   "hex": "20 74 6f 6b 65 6e",
+   "nbytes": 6,
+   "text": " token"
+  },
+  {
+   "rank": 53,
+   "id": 308,
+   "pair": [
+    230,
+    149
+   ],
+   "count": 9,
+   "len_after": 2618,
+   "hex": "e6 95",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 54,
+   "id": 309,
+   "pair": [
+    136,
+    229
+   ],
+   "count": 9,
+   "len_after": 2609,
+   "hex": "88 e5",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 55,
+   "id": 310,
+   "pair": [
+    111,
+    119
+   ],
+   "count": 9,
+   "len_after": 2600,
+   "hex": "6f 77",
+   "nbytes": 2,
+   "text": "ow"
+  },
+  {
+   "rank": 56,
+   "id": 311,
+   "pair": [
+    229,
+    134
+   ],
+   "count": 8,
+   "len_after": 2592,
+   "hex": "e5 86",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 57,
+   "id": 312,
+   "pair": [
+    103,
+    104
+   ],
+   "count": 8,
+   "len_after": 2584,
+   "hex": "67 68",
+   "nbytes": 2,
+   "text": "gh"
+  },
+  {
+   "rank": 58,
+   "id": 313,
+   "pair": [
+    286,
+    175
+   ],
+   "count": 8,
+   "len_after": 2576,
+   "hex": "e6 98 af",
+   "nbytes": 3,
+   "text": "是"
+  },
+  {
+   "rank": 59,
+   "id": 314,
+   "pair": [
+    271,
+    145
+   ],
+   "count": 8,
+   "len_after": 2568,
+   "hex": "e6 88 91",
+   "nbytes": 3,
+   "text": "我"
+  },
+  {
+   "rank": 60,
+   "id": 315,
+   "pair": [
+    232,
+    191
+   ],
+   "count": 8,
+   "len_after": 2560,
+   "hex": "e8 bf",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 61,
+   "id": 316,
+   "pair": [
+    101,
+    97
+   ],
+   "count": 8,
+   "len_after": 2552,
+   "hex": "65 61",
+   "nbytes": 2,
+   "text": "ea"
+  },
+  {
+   "rank": 62,
+   "id": 317,
+   "pair": [
+    84,
+    104
+   ],
+   "count": 8,
+   "len_after": 2544,
+   "hex": "54 68",
+   "nbytes": 2,
+   "text": "Th"
+  },
+  {
+   "rank": 63,
+   "id": 318,
+   "pair": [
+    108,
+    108
+   ],
+   "count": 8,
+   "len_after": 2536,
+   "hex": "6c 6c",
+   "nbytes": 2,
+   "text": "ll"
+  },
+  {
+   "rank": 64,
+   "id": 319,
+   "pair": [
+    288,
+    103
+   ],
+   "count": 8,
+   "len_after": 2528,
+   "hex": "69 6e 67",
+   "nbytes": 3,
+   "text": "ing"
+  },
+  {
+   "rank": 65,
+   "id": 320,
+   "pair": [
+    230,
+    138
+   ],
+   "count": 8,
+   "len_after": 2520,
+   "hex": "e6 8a",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 66,
+   "id": 321,
+   "pair": [
+    320,
+    138
+   ],
+   "count": 8,
+   "len_after": 2512,
+   "hex": "e6 8a 8a",
+   "nbytes": 3,
+   "text": "把"
+  },
+  {
+   "rank": 67,
+   "id": 322,
+   "pair": [
+    308,
+    176
+   ],
+   "count": 8,
+   "len_after": 2504,
+   "hex": "e6 95 b0",
+   "nbytes": 3,
+   "text": "数"
+  },
+  {
+   "rank": 68,
+   "id": 323,
+   "pair": [
+    257,
+    101
+   ],
+   "count": 8,
+   "len_after": 2496,
+   "hex": "20 74 65",
+   "nbytes": 3,
+   "text": " te"
+  },
+  {
+   "rank": 69,
+   "id": 324,
+   "pair": [
+    111,
+    114
+   ],
+   "count": 8,
+   "len_after": 2488,
+   "hex": "6f 72",
+   "nbytes": 2,
+   "text": "or"
+  },
+  {
+   "rank": 70,
+   "id": 325,
+   "pair": [
+    273,
+    141
+   ],
+   "count": 7,
+   "len_after": 2481,
+   "hex": "e8 af 8d",
+   "nbytes": 3,
+   "text": "词"
+  },
+  {
+   "rank": 71,
+   "id": 326,
+   "pair": [
+    233,
+    157
+   ],
+   "count": 7,
+   "len_after": 2474,
+   "hex": "e9 9d",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 72,
+   "id": 327,
+   "pair": [
+    229,
+    164
+   ],
+   "count": 7,
+   "len_after": 2467,
+   "hex": "e5 a4",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 73,
+   "id": 328,
+   "pair": [
+    32,
+    98
+   ],
+   "count": 7,
+   "len_after": 2460,
+   "hex": "20 62",
+   "nbytes": 2,
+   "text": " b"
+  },
+  {
+   "rank": 74,
+   "id": 329,
+   "pair": [
+    111,
+    110
+   ],
+   "count": 7,
+   "len_after": 2453,
+   "hex": "6f 6e",
+   "nbytes": 2,
+   "text": "on"
+  },
+  {
+   "rank": 75,
+   "id": 330,
+   "pair": [
+    283,
+    97
+   ],
+   "count": 7,
+   "len_after": 2446,
+   "hex": "20 77 61",
+   "nbytes": 3,
+   "text": " wa"
+  },
+  {
+   "rank": 76,
+   "id": 331,
+   "pair": [
+    44,
+    287
+   ],
+   "count": 7,
+   "len_after": 2439,
+   "hex": "2c 20 61",
+   "nbytes": 3,
+   "text": ", a"
+  },
+  {
+   "rank": 77,
+   "id": 332,
+   "pair": [
+    115,
+    116
+   ],
+   "count": 7,
+   "len_after": 2432,
+   "hex": "73 74",
+   "nbytes": 2,
+   "text": "st"
+  },
+  {
+   "rank": 78,
+   "id": 333,
+   "pair": [
+    229,
+    190
+   ],
+   "count": 7,
+   "len_after": 2425,
+   "hex": "e5 be",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 79,
+   "id": 334,
+   "pair": [
+    294,
+    135
+   ],
+   "count": 7,
+   "len_after": 2418,
+   "hex": "e6 96 87",
+   "nbytes": 3,
+   "text": "文"
+  },
+  {
+   "rank": 80,
+   "id": 335,
+   "pair": [
+    105,
+    278
+   ],
+   "count": 7,
+   "len_after": 2411,
+   "hex": "69 73 20",
+   "nbytes": 3,
+   "text": "is "
+  },
+  {
+   "rank": 81,
+   "id": 336,
+   "pair": [
+    32,
+    109
+   ],
+   "count": 7,
+   "len_after": 2404,
+   "hex": "20 6d",
+   "nbytes": 2,
+   "text": " m"
+  },
+  {
+   "rank": 82,
+   "id": 337,
+   "pair": [
+    115,
+    264
+   ],
+   "count": 7,
+   "len_after": 2397,
+   "hex": "73 74 20",
+   "nbytes": 3,
+   "text": "st "
+  },
+  {
+   "rank": 83,
+   "id": 338,
+   "pair": [
+    232,
+    161
+   ],
+   "count": 7,
+   "len_after": 2390,
+   "hex": "e8 a1",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 84,
+   "id": 339,
+   "pair": [
+    232,
+    174
+   ],
+   "count": 6,
+   "len_after": 2384,
+   "hex": "e8 ae",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 85,
+   "id": 340,
+   "pair": [
+    311,
+    153
+   ],
+   "count": 6,
+   "len_after": 2378,
+   "hex": "e5 86 99",
+   "nbytes": 3,
+   "text": "写"
+  },
+  {
+   "rank": 86,
+   "id": 341,
+   "pair": [
+    263,
+    230
+   ],
+   "count": 6,
+   "len_after": 2372,
+   "hex": "ef bc 8c e6",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 87,
+   "id": 342,
+   "pair": [
+    326,
+    162
+   ],
+   "count": 6,
+   "len_after": 2366,
+   "hex": "e9 9d a2",
+   "nbytes": 3,
+   "text": "面"
+  },
+  {
+   "rank": 88,
+   "id": 343,
+   "pair": [
+    279,
+    176
+   ],
+   "count": 6,
+   "len_after": 2360,
+   "hex": "e5 88 b0",
+   "nbytes": 3,
+   "text": "到"
+  },
+  {
+   "rank": 89,
+   "id": 344,
+   "pair": [
+    292,
+    186
+   ],
+   "count": 6,
+   "len_after": 2354,
+   "hex": "e5 87 ba",
+   "nbytes": 3,
+   "text": "出"
+  },
+  {
+   "rank": 90,
+   "id": 345,
+   "pair": [
+    99,
+    104
+   ],
+   "count": 6,
+   "len_after": 2348,
+   "hex": "63 68",
+   "nbytes": 2,
+   "text": "ch"
+  },
+  {
+   "rank": 91,
+   "id": 346,
+   "pair": [
+    114,
+    105
+   ],
+   "count": 6,
+   "len_after": 2342,
+   "hex": "72 69",
+   "nbytes": 2,
+   "text": "ri"
+  },
+  {
+   "rank": 92,
+   "id": 347,
+   "pair": [
+    277,
+    317
+   ],
+   "count": 6,
+   "len_after": 2336,
+   "hex": "2e 20 54 68",
+   "nbytes": 4,
+   "text": ". Th"
+  },
+  {
+   "rank": 93,
+   "id": 348,
+   "pair": [
+    331,
+    274
+   ],
+   "count": 6,
+   "len_after": 2330,
+   "hex": "2c 20 61 6e 64",
+   "nbytes": 5,
+   "text": ", and"
+  },
+  {
+   "rank": 94,
+   "id": 349,
+   "pair": [
+    46,
+    46
+   ],
+   "count": 6,
+   "len_after": 2326,
+   "hex": "2e 2e",
+   "nbytes": 2,
+   "text": ".."
+  },
+  {
+   "rank": 95,
+   "id": 350,
+   "pair": [
+    315,
+    153
+   ],
+   "count": 6,
+   "len_after": 2320,
+   "hex": "e8 bf 99",
+   "nbytes": 3,
+   "text": "这"
+  },
+  {
+   "rank": 96,
+   "id": 351,
+   "pair": [
+    256,
+    141
+   ],
+   "count": 6,
+   "len_after": 2314,
+   "hex": "e4 b8 8d",
+   "nbytes": 3,
+   "text": "不"
+  },
+  {
+   "rank": 97,
+   "id": 352,
+   "pair": [
+    302,
+    172
+   ],
+   "count": 6,
+   "len_after": 2308,
+   "hex": "e7 ac ac",
+   "nbytes": 3,
+   "text": "第"
+  },
+  {
+   "rank": 98,
+   "id": 353,
+   "pair": [
+    256,
+    137
+   ],
+   "count": 6,
+   "len_after": 2302,
+   "hex": "e4 b8 89",
+   "nbytes": 3,
+   "text": "三"
+  },
+  {
+   "rank": 99,
+   "id": 354,
+   "pair": [
+    230,
+    157
+   ],
+   "count": 6,
+   "len_after": 2296,
+   "hex": "e6 9d",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 100,
+   "id": 355,
+   "pair": [
+    229,
+    141
+   ],
+   "count": 6,
+   "len_after": 2290,
+   "hex": "e5 8d",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 101,
+   "id": 356,
+   "pair": [
+    105,
+    114
+   ],
+   "count": 6,
+   "len_after": 2284,
+   "hex": "69 72",
+   "nbytes": 2,
+   "text": "ir"
+  },
+  {
+   "rank": 102,
+   "id": 357,
+   "pair": [
+    262,
+    101
+   ],
+   "count": 6,
+   "len_after": 2278,
+   "hex": "20 74 68 65",
+   "nbytes": 4,
+   "text": " the"
+  },
+  {
+   "rank": 103,
+   "id": 358,
+   "pair": [
+    111,
+    116
+   ],
+   "count": 6,
+   "len_after": 2272,
+   "hex": "6f 74",
+   "nbytes": 2,
+   "text": "ot"
+  },
+  {
+   "rank": 104,
+   "id": 359,
+   "pair": [
+    229,
+    174
+   ],
+   "count": 6,
+   "len_after": 2266,
+   "hex": "e5 ae",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 105,
+   "id": 360,
+   "pair": [
+    279,
+    134
+   ],
+   "count": 5,
+   "len_after": 2261,
+   "hex": "e5 88 86",
+   "nbytes": 3,
+   "text": "分"
+  },
+  {
+   "rank": 106,
+   "id": 361,
+   "pair": [
+    360,
+    325
+   ],
+   "count": 5,
+   "len_after": 2256,
+   "hex": "e5 88 86 e8 af 8d",
+   "nbytes": 6,
+   "text": "分词"
+  },
+  {
+   "rank": 107,
+   "id": 362,
+   "pair": [
+    361,
+    229
+   ],
+   "count": 5,
+   "len_after": 2251,
+   "hex": "e5 88 86 e8 af 8d e5",
+   "nbytes": 7,
+   "text": null
+  },
+  {
+   "rank": 108,
+   "id": 363,
+   "pair": [
+    362,
+    153
+   ],
+   "count": 5,
+   "len_after": 2246,
+   "hex": "e5 88 86 e8 af 8d e5 99",
+   "nbytes": 8,
+   "text": null
+  },
+  {
+   "rank": 109,
+   "id": 364,
+   "pair": [
+    363,
+    168
+   ],
+   "count": 5,
+   "len_after": 2241,
+   "hex": "e5 88 86 e8 af 8d e5 99 a8",
+   "nbytes": 9,
+   "text": "分词器"
+  },
+  {
+   "rank": 110,
+   "id": 365,
+   "pair": [
+    229,
+    133
+   ],
+   "count": 5,
+   "len_after": 2236,
+   "hex": "e5 85",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 111,
+   "id": 366,
+   "pair": [
+    256,
+    138
+   ],
+   "count": 5,
+   "len_after": 2231,
+   "hex": "e4 b8 8a",
+   "nbytes": 3,
+   "text": "上"
+  },
+  {
+   "rank": 112,
+   "id": 367,
+   "pair": [
+    231,
+    130
+   ],
+   "count": 5,
+   "len_after": 2226,
+   "hex": "e7 82",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 113,
+   "id": 368,
+   "pair": [
+    256,
+    139
+   ],
+   "count": 5,
+   "len_after": 2221,
+   "hex": "e4 b8 8b",
+   "nbytes": 3,
+   "text": "下"
+  },
+  {
+   "rank": 114,
+   "id": 369,
+   "pair": [
+    342,
+    229
+   ],
+   "count": 5,
+   "len_after": 2216,
+   "hex": "e9 9d a2 e5",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 115,
+   "id": 370,
+   "pair": [
+    369,
+    140
+   ],
+   "count": 5,
+   "len_after": 2211,
+   "hex": "e9 9d a2 e5 8c",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 116,
+   "id": 371,
+   "pair": [
+    370,
+    133
+   ],
+   "count": 5,
+   "len_after": 2206,
+   "hex": "e9 9d a2 e5 8c 85",
+   "nbytes": 6,
+   "text": "面包"
+  },
+  {
+   "rank": 117,
+   "id": 372,
+   "pair": [
+    297,
+    151
+   ],
+   "count": 5,
+   "len_after": 2201,
+   "hex": "e5 ba 97",
+   "nbytes": 3,
+   "text": "店"
+  },
+  {
+   "rank": 118,
+   "id": 373,
+   "pair": [
+    229,
+    188
+   ],
+   "count": 5,
+   "len_after": 2196,
+   "hex": "e5 bc",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 119,
+   "id": 374,
+   "pair": [
+    284,
+    312
+   ],
+   "count": 5,
+   "len_after": 2191,
+   "hex": "6f 75 67 68",
+   "nbytes": 4,
+   "text": "ough"
+  },
+  {
+   "rank": 120,
+   "id": 375,
+   "pair": [
+    231,
+    157
+   ],
+   "count": 5,
+   "len_after": 2186,
+   "hex": "e7 9d",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 121,
+   "id": 376,
+   "pair": [
+    375,
+    128
+   ],
+   "count": 5,
+   "len_after": 2181,
+   "hex": "e7 9d 80",
+   "nbytes": 3,
+   "text": "着"
+  },
+  {
+   "rank": 122,
+   "id": 377,
+   "pair": [
+    111,
+    102
+   ],
+   "count": 5,
+   "len_after": 2176,
+   "hex": "6f 66",
+   "nbytes": 2,
+   "text": "of"
+  },
+  {
+   "rank": 123,
+   "id": 378,
+   "pair": [
+    260,
+    97
+   ],
+   "count": 5,
+   "len_after": 2171,
+   "hex": "65 20 61",
+   "nbytes": 3,
+   "text": "e a"
+  },
+  {
+   "rank": 124,
+   "id": 379,
+   "pair": [
+    97,
+    264
+   ],
+   "count": 5,
+   "len_after": 2166,
+   "hex": "61 74 20",
+   "nbytes": 3,
+   "text": "at "
+  },
+  {
+   "rank": 125,
+   "id": 380,
+   "pair": [
+    32,
+    110
+   ],
+   "count": 5,
+   "len_after": 2161,
+   "hex": "20 6e",
+   "nbytes": 2,
+   "text": " n"
+  },
+  {
+   "rank": 126,
+   "id": 381,
+   "pair": [
+    103,
+    101
+   ],
+   "count": 5,
+   "len_after": 2156,
+   "hex": "67 65",
+   "nbytes": 2,
+   "text": "ge"
+  },
+  {
+   "rank": 127,
+   "id": 382,
+   "pair": [
+    105,
+    318
+   ],
+   "count": 5,
+   "len_after": 2151,
+   "hex": "69 6c 6c",
+   "nbytes": 3,
+   "text": "ill"
+  },
+  {
+   "rank": 128,
+   "id": 383,
+   "pair": [
+    229,
+    129
+   ],
+   "count": 5,
+   "len_after": 2146,
+   "hex": "e5 81",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 129,
+   "id": 384,
+   "pair": [
+    229,
+    176
+   ],
+   "count": 5,
+   "len_after": 2141,
+   "hex": "e5 b0",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 130,
+   "id": 385,
+   "pair": [
+    121,
+    116
+   ],
+   "count": 5,
+   "len_after": 2136,
+   "hex": "79 74",
+   "nbytes": 2,
+   "text": "yt"
+  },
+  {
+   "rank": 131,
+   "id": 386,
+   "pair": [
+    334,
+    268
+   ],
+   "count": 5,
+   "len_after": 2131,
+   "hex": "e6 96 87 e5 ad 97",
+   "nbytes": 6,
+   "text": "文字"
+  },
+  {
+   "rank": 132,
+   "id": 387,
+   "pair": [
+    231,
+    156
+   ],
+   "count": 5,
+   "len_after": 2126,
+   "hex": "e7 9c",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 133,
+   "id": 388,
+   "pair": [
+    387,
+    139
+   ],
+   "count": 5,
+   "len_after": 2121,
+   "hex": "e7 9c 8b",
+   "nbytes": 3,
+   "text": "看"
+  },
+  {
+   "rank": 134,
+   "id": 389,
+   "pair": [
+    272,
+    128
+   ],
+   "count": 5,
+   "len_after": 2116,
+   "hex": "e4 bb 80",
+   "nbytes": 3,
+   "text": "什"
+  },
+  {
+   "rank": 135,
+   "id": 390,
+   "pair": [
+    389,
+    290
+   ],
+   "count": 5,
+   "len_after": 2111,
+   "hex": "e4 bb 80 e4 b9",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 136,
+   "id": 391,
+   "pair": [
+    390,
+    136
+   ],
+   "count": 5,
+   "len_after": 2106,
+   "hex": "e4 bb 80 e4 b9 88",
+   "nbytes": 6,
+   "text": "什么"
+  },
+  {
+   "rank": 137,
+   "id": 392,
+   "pair": [
+    293,
+    168
+   ],
+   "count": 5,
+   "len_after": 2101,
+   "hex": "e5 9c a8",
+   "nbytes": 3,
+   "text": "在"
+  },
+  {
+   "rank": 138,
+   "id": 393,
+   "pair": [
+    233,
+    135
+   ],
+   "count": 5,
+   "len_after": 2096,
+   "hex": "e9 87",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 139,
+   "id": 394,
+   "pair": [
+    296,
+    309
+   ],
+   "count": 5,
+   "len_after": 2091,
+   "hex": "e5 90 88 e5",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 140,
+   "id": 395,
+   "pair": [
+    394,
+    185
+   ],
+   "count": 5,
+   "len_after": 2086,
+   "hex": "e5 90 88 e5 b9",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 141,
+   "id": 396,
+   "pair": [
+    395,
+    182
+   ],
+   "count": 5,
+   "len_after": 2081,
+   "hex": "e5 90 88 e5 b9 b6",
+   "nbytes": 6,
+   "text": "合并"
+  },
+  {
+   "rank": 142,
+   "id": 397,
+   "pair": [
+    99,
+    107
+   ],
+   "count": 5,
+   "len_after": 2076,
+   "hex": "63 6b",
+   "nbytes": 2,
+   "text": "ck"
+  },
+  {
+   "rank": 143,
+   "id": 398,
+   "pair": [
+    108,
+    105
+   ],
+   "count": 5,
+   "len_after": 2071,
+   "hex": "6c 69",
+   "nbytes": 2,
+   "text": "li"
+  },
+  {
+   "rank": 144,
+   "id": 399,
+   "pair": [
+    292,
+    189
+   ],
+   "count": 5,
+   "len_after": 2066,
+   "hex": "e5 87 bd",
+   "nbytes": 3,
+   "text": "函"
+  },
+  {
+   "rank": 145,
+   "id": 400,
+   "pair": [
+    399,
+    322
+   ],
+   "count": 5,
+   "len_after": 2061,
+   "hex": "e5 87 bd e6 95 b0",
+   "nbytes": 6,
+   "text": "函数"
+  },
+  {
+   "rank": 146,
+   "id": 401,
+   "pair": [
+    229,
+    147
+   ],
+   "count": 5,
+   "len_after": 2056,
+   "hex": "e5 93",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 147,
+   "id": 402,
+   "pair": [
+    401,
+    170
+   ],
+   "count": 5,
+   "len_after": 2051,
+   "hex": "e5 93 aa",
+   "nbytes": 3,
+   "text": "哪"
+  },
+  {
+   "rank": 148,
+   "id": 403,
+   "pair": [
+    32,
+    104
+   ],
+   "count": 5,
+   "len_after": 2046,
+   "hex": "20 68",
+   "nbytes": 2,
+   "text": " h"
+  },
+  {
+   "rank": 149,
+   "id": 404,
+   "pair": [
+    272,
+    142
+   ],
+   "count": 4,
+   "len_after": 2042,
+   "hex": "e4 bb 8e",
+   "nbytes": 3,
+   "text": "从"
+  },
+  {
+   "rank": 150,
+   "id": 405,
+   "pair": [
+    233,
+    155
+   ],
+   "count": 4,
+   "len_after": 2038,
+   "hex": "e9 9b",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 151,
+   "id": 406,
+   "pair": [
+    367,
+    185
+   ],
+   "count": 4,
+   "len_after": 2034,
+   "hex": "e7 82 b9",
+   "nbytes": 3,
+   "text": "点"
+  },
+  {
+   "rank": 152,
+   "id": 407,
+   "pair": [
+    373,
+    128
+   ],
+   "count": 4,
+   "len_after": 2030,
+   "hex": "e5 bc 80",
+   "nbytes": 3,
+   "text": "开"
+  },
+  {
+   "rank": 153,
+   "id": 408,
+   "pair": [
+    232,
+    166
+   ],
+   "count": 4,
+   "len_after": 2026,
+   "hex": "e8 a6",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 154,
+   "id": 409,
+   "pair": [
+    408,
+    129
+   ],
+   "count": 4,
+   "len_after": 2022,
+   "hex": "e8 a6 81",
+   "nbytes": 3,
+   "text": "要"
+  },
+  {
+   "rank": 155,
+   "id": 410,
+   "pair": [
+    230,
+    178
+   ],
+   "count": 4,
+   "len_after": 2018,
+   "hex": "e6 b2",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 156,
+   "id": 411,
+   "pair": [
+    232,
+    190
+   ],
+   "count": 4,
+   "len_after": 2014,
+   "hex": "e8 be",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 157,
+   "id": 412,
+   "pair": [
+    411,
+    185
+   ],
+   "count": 4,
+   "len_after": 2010,
+   "hex": "e8 be b9",
+   "nbytes": 3,
+   "text": "边"
+  },
+  {
+   "rank": 158,
+   "id": 413,
+   "pair": [
+    232,
+    181
+   ],
+   "count": 4,
+   "len_after": 2006,
+   "hex": "e8 b5",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 159,
+   "id": 414,
+   "pair": [
+    330,
+    278
+   ],
+   "count": 4,
+   "len_after": 2002,
+   "hex": "20 77 61 73 20",
+   "nbytes": 5,
+   "text": " was "
+  },
+  {
+   "rank": 160,
+   "id": 415,
+   "pair": [
+    113,
+    117
+   ],
+   "count": 4,
+   "len_after": 1998,
+   "hex": "71 75",
+   "nbytes": 2,
+   "text": "qu"
+  },
+  {
+   "rank": 161,
+   "id": 416,
+   "pair": [
+    46,
+    289
+   ],
+   "count": 4,
+   "len_after": 1994,
+   "hex": "2e 0a 0a",
+   "nbytes": 3,
+   "text": ".\n\n"
+  },
+  {
+   "rank": 162,
+   "id": 417,
+   "pair": [
+    383,
+    154
+   ],
+   "count": 4,
+   "len_after": 1990,
+   "hex": "e5 81 9a",
+   "nbytes": 3,
+   "text": "做"
+  },
+  {
+   "rank": 163,
+   "id": 418,
+   "pair": [
+    231,
+    148
+   ],
+   "count": 4,
+   "len_after": 1986,
+   "hex": "e7 94",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 164,
+   "id": 419,
+   "pair": [
+    291,
+    170
+   ],
+   "count": 4,
+   "len_after": 1982,
+   "hex": "e5 8f aa",
+   "nbytes": 3,
+   "text": "只"
+  },
+  {
+   "rank": 165,
+   "id": 420,
+   "pair": [
+    354,
+    165
+   ],
+   "count": 4,
+   "len_after": 1978,
+   "hex": "e6 9d a5",
+   "nbytes": 3,
+   "text": "来"
+  },
+  {
+   "rank": 166,
+   "id": 421,
+   "pair": [
+    259,
+    230
+   ],
+   "count": 4,
+   "len_after": 1974,
+   "hex": "e4 b8 80 e6",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 167,
+   "id": 422,
+   "pair": [
+    295,
+    281
+   ],
+   "count": 4,
+   "len_after": 1970,
+   "hex": "e6 88 90 e4 b8 80 e4 b8 aa",
+   "nbytes": 9,
+   "text": "成一个"
+  },
+  {
+   "rank": 168,
+   "id": 423,
+   "pair": [
+    229,
+    157
+   ],
+   "count": 4,
+   "len_after": 1966,
+   "hex": "e5 9d",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 169,
+   "id": 424,
+   "pair": [
+    307,
+    32
+   ],
+   "count": 4,
+   "len_after": 1962,
+   "hex": "20 74 6f 6b 65 6e 20",
+   "nbytes": 7,
+   "text": " token "
+  },
+  {
+   "rank": 170,
+   "id": 425,
+   "pair": [
+    266,
+    289
+   ],
+   "count": 4,
+   "len_after": 1958,
+   "hex": "e3 80 82 0a 0a",
+   "nbytes": 5,
+   "text": "。\n\n"
+  },
+  {
+   "rank": 171,
+   "id": 426,
+   "pair": [
+    112,
+    108
+   ],
+   "count": 4,
+   "len_after": 1954,
+   "hex": "70 6c",
+   "nbytes": 2,
+   "text": "pl"
+  },
+  {
+   "rank": 172,
+   "id": 427,
+   "pair": [
+    115,
+    105
+   ],
+   "count": 4,
+   "len_after": 1950,
+   "hex": "73 69",
+   "nbytes": 2,
+   "text": "si"
+  },
+  {
+   "rank": 173,
+   "id": 428,
+   "pair": [
+    357,
+    323
+   ],
+   "count": 4,
+   "len_after": 1946,
+   "hex": "20 74 68 65 20 74 65",
+   "nbytes": 7,
+   "text": " the te"
+  },
+  {
+   "rank": 174,
+   "id": 429,
+   "pair": [
+    114,
+    101
+   ],
+   "count": 4,
+   "len_after": 1942,
+   "hex": "72 65",
+   "nbytes": 2,
+   "text": "re"
+  },
+  {
+   "rank": 175,
+   "id": 430,
+   "pair": [
+    105,
+    115
+   ],
+   "count": 4,
+   "len_after": 1938,
+   "hex": "69 73",
+   "nbytes": 2,
+   "text": "is"
+  },
+  {
+   "rank": 176,
+   "id": 431,
+   "pair": [
+    111,
+    100
+   ],
+   "count": 4,
+   "len_after": 1934,
+   "hex": "6f 64",
+   "nbytes": 2,
+   "text": "od"
+  },
+  {
+   "rank": 177,
+   "id": 432,
+   "pair": [
+    277,
+    73
+   ],
+   "count": 4,
+   "len_after": 1930,
+   "hex": "2e 20 49",
+   "nbytes": 3,
+   "text": ". I"
+  },
+  {
+   "rank": 178,
+   "id": 433,
+   "pair": [
+    256,
+    186
+   ],
+   "count": 4,
+   "len_after": 1926,
+   "hex": "e4 b8 ba",
+   "nbytes": 3,
+   "text": "为"
+  },
+  {
+   "rank": 179,
+   "id": 434,
+   "pair": [
+    131,
+    189
+   ],
+   "count": 4,
+   "len_after": 1922,
+   "hex": "83 bd",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 180,
+   "id": 435,
+   "pair": [
+    353,
+    261
+   ],
+   "count": 4,
+   "len_after": 1918,
+   "hex": "e4 b8 89 e4 b8 aa",
+   "nbytes": 6,
+   "text": "三个"
+  },
+  {
+   "rank": 181,
+   "id": 436,
+   "pair": [
+    165,
+    189
+   ],
+   "count": 4,
+   "len_after": 1914,
+   "hex": "a5 bd",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 182,
+   "id": 437,
+   "pair": [
+    172,
+    161
+   ],
+   "count": 4,
+   "len_after": 1910,
+   "hex": "ac a1",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 183,
+   "id": 438,
+   "pair": [
+    297,
+    148
+   ],
+   "count": 4,
+   "len_after": 1906,
+   "hex": "e5 ba 94",
+   "nbytes": 3,
+   "text": "应"
+  },
+  {
+   "rank": 184,
+   "id": 439,
+   "pair": [
+    438,
+    273
+   ],
+   "count": 4,
+   "len_after": 1902,
+   "hex": "e5 ba 94 e8 af",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 185,
+   "id": 440,
+   "pair": [
+    439,
+    165
+   ],
+   "count": 4,
+   "len_after": 1898,
+   "hex": "e5 ba 94 e8 af a5",
+   "nbytes": 6,
+   "text": "应该"
+  },
+  {
+   "rank": 186,
+   "id": 441,
+   "pair": [
+    97,
+    121
+   ],
+   "count": 4,
+   "len_after": 1894,
+   "hex": "61 79",
+   "nbytes": 2,
+   "text": "ay"
+  },
+  {
+   "rank": 187,
+   "id": 442,
+   "pair": [
+    359,
+    131
+   ],
+   "count": 4,
+   "len_after": 1890,
+   "hex": "e5 ae 83",
+   "nbytes": 3,
+   "text": "它"
+  },
+  {
+   "rank": 188,
+   "id": 443,
+   "pair": [
+    259,
+    338
+   ],
+   "count": 4,
+   "len_after": 1886,
+   "hex": "e4 b8 80 e8 a1",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 189,
+   "id": 444,
+   "pair": [
+    443,
+    140
+   ],
+   "count": 4,
+   "len_after": 1882,
+   "hex": "e4 b8 80 e8 a1 8c",
+   "nbytes": 6,
+   "text": "一行"
+  },
+  {
+   "rank": 190,
+   "id": 445,
+   "pair": [
+    229,
+    145
+   ],
+   "count": 3,
+   "len_after": 1879,
+   "hex": "e5 91",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 191,
+   "id": 446,
+   "pair": [
+    445,
+    168
+   ],
+   "count": 3,
+   "len_after": 1876,
+   "hex": "e5 91 a8",
+   "nbytes": 3,
+   "text": "周"
+  },
+  {
+   "rank": 192,
+   "id": 447,
+   "pair": [
+    446,
+    301
+   ],
+   "count": 3,
+   "len_after": 1873,
+   "hex": "e5 91 a8 e6 9c",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 193,
+   "id": 448,
+   "pair": [
+    447,
+    171
+   ],
+   "count": 3,
+   "len_after": 1870,
+   "hex": "e5 91 a8 e6 9c ab",
+   "nbytes": 6,
+   "text": "周末"
+  },
+  {
+   "rank": 194,
+   "id": 449,
+   "pair": [
+    286,
+    159
+   ],
+   "count": 3,
+   "len_after": 1867,
+   "hex": "e6 98 9f",
+   "nbytes": 3,
+   "text": "星"
+  },
+  {
+   "rank": 195,
+   "id": 450,
+   "pair": [
+    449,
+    301
+   ],
+   "count": 3,
+   "len_after": 1864,
+   "hex": "e6 98 9f e6 9c",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 196,
+   "id": 451,
+   "pair": [
+    450,
+    159
+   ],
+   "count": 3,
+   "len_after": 1861,
+   "hex": "e6 98 9f e6 9c 9f",
+   "nbytes": 6,
+   "text": "星期"
+  },
+  {
+   "rank": 197,
+   "id": 452,
+   "pair": [
+    230,
+    151
+   ],
+   "count": 3,
+   "len_after": 1858,
+   "hex": "e6 97",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 198,
+   "id": 453,
+   "pair": [
+    256,
+    131
+   ],
+   "count": 3,
+   "len_after": 1855,
+   "hex": "e4 b8 83",
+   "nbytes": 3,
+   "text": "七"
+  },
+  {
+   "rank": 199,
+   "id": 454,
+   "pair": [
+    453,
+    406
+   ],
+   "count": 3,
+   "len_after": 1852,
+   "hex": "e4 b8 83 e7 82 b9",
+   "nbytes": 6,
+   "text": "七点"
+  },
+  {
+   "rank": 200,
+   "id": 455,
+   "pair": [
+    371,
+    372
+   ],
+   "count": 3,
+   "len_after": 1849,
+   "hex": "e9 9d a2 e5 8c 85 e5 ba 97",
+   "nbytes": 9,
+   "text": "面包店"
+  },
+  {
+   "rank": 201,
+   "id": 456,
+   "pair": [
+    279,
+    154
+   ],
+   "count": 3,
+   "len_after": 1846,
+   "hex": "e5 88 9a",
+   "nbytes": 3,
+   "text": "刚"
+  },
+  {
+   "rank": 202,
+   "id": 457,
+   "pair": [
+    233,
+    151
+   ],
+   "count": 3,
+   "len_after": 1843,
+   "hex": "e9 97",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 203,
+   "id": 458,
+   "pair": [
+    273,
+    180
+   ],
+   "count": 3,
+   "len_after": 1840,
+   "hex": "e8 af b4",
+   "nbytes": 3,
+   "text": "说"
+  },
+  {
+   "rank": 204,
+   "id": 459,
+   "pair": [
+    284,
+    114
+   ],
+   "count": 3,
+   "len_after": 1837,
+   "hex": "6f 75 72",
+   "nbytes": 3,
+   "text": "our"
+  },
+  {
+   "rank": 205,
+   "id": 460,
+   "pair": [
+    459,
+    100
+   ],
+   "count": 3,
+   "len_after": 1834,
+   "hex": "6f 75 72 64",
+   "nbytes": 4,
+   "text": "ourd"
+  },
+  {
+   "rank": 206,
+   "id": 461,
+   "pair": [
+    460,
+    374
+   ],
+   "count": 3,
+   "len_after": 1831,
+   "hex": "6f 75 72 64 6f 75 67 68",
+   "nbytes": 8,
+   "text": "ourdough"
+  },
+  {
+   "rank": 207,
+   "id": 462,
+   "pair": [
+    230,
+    137
+   ],
+   "count": 3,
+   "len_after": 1828,
+   "hex": "e6 89",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 208,
+   "id": 463,
+   "pair": [
+    410,
+    179
+   ],
+   "count": 3,
+   "len_after": 1825,
+   "hex": "e6 b2 b3",
+   "nbytes": 3,
+   "text": "河"
+  },
+  {
+   "rank": 209,
+   "id": 464,
+   "pair": [
+    176,
+    305
+   ],
+   "count": 3,
+   "len_after": 1822,
+   "hex": "b0 e4 ba 86",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 210,
+   "id": 465,
+   "pair": [
+    259,
+    293
+   ],
+   "count": 3,
+   "len_after": 1819,
+   "hex": "e4 b8 80 e5 9c",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 211,
+   "id": 466,
+   "pair": [
+    259,
+    229
+   ],
+   "count": 3,
+   "len_after": 1816,
+   "hex": "e4 b8 80 e5",
+   "nbytes": 4,
+   "text": null
+  },
+  {
+   "rank": 212,
+   "id": 467,
+   "pair": [
+    32,
+    99
+   ],
+   "count": 3,
+   "len_after": 1813,
+   "hex": "20 63",
+   "nbytes": 2,
+   "text": " c"
+  },
+  {
+   "rank": 213,
+   "id": 468,
+   "pair": [
+    415,
+    105
+   ],
+   "count": 3,
+   "len_after": 1810,
+   "hex": "71 75 69",
+   "nbytes": 3,
+   "text": "qui"
+  },
+  {
+   "rank": 214,
+   "id": 469,
+   "pair": [
+    350,
+    261
+   ],
+   "count": 3,
+   "len_after": 1807,
+   "hex": "e8 bf 99 e4 b8 aa",
+   "nbytes": 6,
+   "text": "这个"
+  },
+  {
+   "rank": 215,
+   "id": 470,
+   "pair": [
+    230,
+    131
+   ],
+   "count": 3,
+   "len_after": 1804,
+   "hex": "e6 83",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 216,
+   "id": 471,
+   "pair": [
+    384,
+    143
+   ],
+   "count": 3,
+   "len_after": 1801,
+   "hex": "e5 b0 8f",
+   "nbytes": 3,
+   "text": "小"
+  },
+  {
+   "rank": 217,
+   "id": 472,
+   "pair": [
+    418,
+    168
+   ],
+   "count": 3,
+   "len_after": 1798,
+   "hex": "e7 94 a8",
+   "nbytes": 3,
+   "text": "用"
+  },
+  {
+   "rank": 218,
+   "id": 473,
+   "pair": [
+    333,
+    136
+   ],
+   "count": 3,
+   "len_after": 1795,
+   "hex": "e5 be 88",
+   "nbytes": 3,
+   "text": "很"
+  },
+  {
+   "rank": 219,
+   "id": 474,
+   "pair": [
+    423,
+    151
+   ],
+   "count": 3,
+   "len_after": 1792,
+   "hex": "e5 9d 97",
+   "nbytes": 3,
+   "text": "块"
+  },
+  {
+   "rank": 220,
+   "id": 475,
+   "pair": [
+    341,
+    175
+   ],
+   "count": 3,
+   "len_after": 1789,
+   "hex": "ef bc 8c e6 af",
+   "nbytes": 5,
+   "text": null
+  },
+  {
+   "rank": 221,
+   "id": 476,
+   "pair": [
+    230,
+    175
+   ],
+   "count": 3,
+   "len_after": 1786,
+   "hex": "e6 af",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 222,
+   "id": 477,
+   "pair": [
+    261,
+    424
+   ],
+   "count": 3,
+   "len_after": 1783,
+   "hex": "e4 b8 aa 20 74 6f 6b 65 6e 20",
+   "nbytes": 10,
+   "text": "个 token "
+  },
+  {
+   "rank": 223,
+   "id": 478,
+   "pair": [
+    322,
+    268
+   ],
+   "count": 3,
+   "len_after": 1780,
+   "hex": "e6 95 b0 e5 ad 97",
+   "nbytes": 6,
+   "text": "数字"
+  },
+  {
+   "rank": 224,
+   "id": 479,
+   "pair": [
+    232,
+    167
+   ],
+   "count": 3,
+   "len_after": 1777,
+   "hex": "e8 a7",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 225,
+   "id": 480,
+   "pair": [
+    97,
+    110
+   ],
+   "count": 3,
+   "len_after": 1774,
+   "hex": "61 6e",
+   "nbytes": 2,
+   "text": "an"
+  },
+  {
+   "rank": 226,
+   "id": 481,
+   "pair": [
+    109,
+    426
+   ],
+   "count": 3,
+   "len_after": 1771,
+   "hex": "6d 70 6c",
+   "nbytes": 3,
+   "text": "mpl"
+  },
+  {
+   "rank": 227,
+   "id": 482,
+   "pair": [
+    428,
+    120
+   ],
+   "count": 3,
+   "len_after": 1768,
+   "hex": "20 74 68 65 20 74 65 78",
+   "nbytes": 8,
+   "text": " the tex"
+  },
+  {
+   "rank": 228,
+   "id": 483,
+   "pair": [
+    328,
+    385
+   ],
+   "count": 3,
+   "len_after": 1765,
+   "hex": "20 62 79 74",
+   "nbytes": 4,
+   "text": " byt"
+  },
+  {
+   "rank": 229,
+   "id": 484,
+   "pair": [
+    347,
+    270
+   ],
+   "count": 3,
+   "len_after": 1762,
+   "hex": "2e 20 54 68 65 6e",
+   "nbytes": 6,
+   "text": ". Then"
+  },
+  {
+   "rank": 230,
+   "id": 485,
+   "pair": [
+    264,
+    119
+   ],
+   "count": 3,
+   "len_after": 1759,
+   "hex": "74 20 77",
+   "nbytes": 3,
+   "text": "t w"
+  },
+  {
+   "rank": 231,
+   "id": 486,
+   "pair": [
+    112,
+    97
+   ],
+   "count": 3,
+   "len_after": 1756,
+   "hex": "70 61",
+   "nbytes": 2,
+   "text": "pa"
+  },
+  {
+   "rank": 232,
+   "id": 487,
+   "pair": [
+    486,
+    356
+   ],
+   "count": 3,
+   "len_after": 1753,
+   "hex": "70 61 69 72",
+   "nbytes": 4,
+   "text": "pair"
+  },
+  {
+   "rank": 233,
+   "id": 488,
+   "pair": [
+    101,
+    120
+   ],
+   "count": 3,
+   "len_after": 1750,
+   "hex": "65 78",
+   "nbytes": 2,
+   "text": "ex"
+  },
+  {
+   "rank": 234,
+   "id": 489,
+   "pair": [
+    269,
+    32
+   ],
+   "count": 3,
+   "len_after": 1747,
+   "hex": "20 74 6f 20",
+   "nbytes": 4,
+   "text": " to "
+  },
+  {
+   "rank": 235,
+   "id": 490,
+   "pair": [
+    32,
+    288
+   ],
+   "count": 3,
+   "len_after": 1744,
+   "hex": "20 69 6e",
+   "nbytes": 3,
+   "text": " in"
+  },
+  {
+   "rank": 236,
+   "id": 491,
+   "pair": [
+    108,
+    260
+   ],
+   "count": 3,
+   "len_after": 1741,
+   "hex": "6c 65 20",
+   "nbytes": 3,
+   "text": "le "
+  },
+  {
+   "rank": 237,
+   "id": 492,
+   "pair": [
+    99,
+    431
+   ],
+   "count": 3,
+   "len_after": 1738,
+   "hex": "63 6f 64",
+   "nbytes": 3,
+   "text": "cod"
+  },
+  {
+   "rank": 238,
+   "id": 493,
+   "pair": [
+    269,
+    283
+   ],
+   "count": 3,
+   "len_after": 1735,
+   "hex": "20 74 6f 20 77",
+   "nbytes": 5,
+   "text": " to w"
+  },
+  {
+   "rank": 239,
+   "id": 494,
+   "pair": [
+    117,
+    274
+   ],
+   "count": 3,
+   "len_after": 1732,
+   "hex": "75 6e 64",
+   "nbytes": 3,
+   "text": "und"
+  },
+  {
+   "rank": 240,
+   "id": 495,
+   "pair": [
+    97,
+    274
+   ],
+   "count": 3,
+   "len_after": 1729,
+   "hex": "61 6e 64",
+   "nbytes": 3,
+   "text": "and"
+  },
+  {
+   "rank": 241,
+   "id": 496,
+   "pair": [
+    229,
+    167
+   ],
+   "count": 3,
+   "len_after": 1726,
+   "hex": "e5 a7",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 242,
+   "id": 497,
+   "pair": [
+    496,
+    139
+   ],
+   "count": 3,
+   "len_after": 1723,
+   "hex": "e5 a7 8b",
+   "nbytes": 3,
+   "text": "始"
+  },
+  {
+   "rank": 243,
+   "id": 498,
+   "pair": [
+    229,
+    155
+   ],
+   "count": 3,
+   "len_after": 1720,
+   "hex": "e5 9b",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 244,
+   "id": 499,
+   "pair": [
+    228,
+    189
+   ],
+   "count": 3,
+   "len_after": 1717,
+   "hex": "e4 bd",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 245,
+   "id": 500,
+   "pair": [
+    233,
+    434
+   ],
+   "count": 3,
+   "len_after": 1714,
+   "hex": "e9 83 bd",
+   "nbytes": 3,
+   "text": "都"
+  },
+  {
+   "rank": 246,
+   "id": 501,
+   "pair": [
+    313,
+    281
+   ],
+   "count": 3,
+   "len_after": 1711,
+   "hex": "e6 98 af e4 b8 80 e4 b8 aa",
+   "nbytes": 9,
+   "text": "是一个"
+  },
+  {
+   "rank": 247,
+   "id": 502,
+   "pair": [
+    300,
+    263
+   ],
+   "count": 3,
+   "len_after": 1708,
+   "hex": "e5 ad 97 e8 8a 82 ef bc 8c",
+   "nbytes": 9,
+   "text": "字节，"
+  },
+  {
+   "rank": 248,
+   "id": 503,
+   "pair": [
+    228,
+    188
+   ],
+   "count": 3,
+   "len_after": 1705,
+   "hex": "e4 bc",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 249,
+   "id": 504,
+   "pair": [
+    503,
+    154
+   ],
+   "count": 3,
+   "len_after": 1702,
+   "hex": "e4 bc 9a",
+   "nbytes": 3,
+   "text": "会"
+  },
+  {
+   "rank": 250,
+   "id": 505,
+   "pair": [
+    338,
+    168
+   ],
+   "count": 3,
+   "len_after": 1699,
+   "hex": "e8 a1 a8",
+   "nbytes": 3,
+   "text": "表"
+  },
+  {
+   "rank": 251,
+   "id": 506,
+   "pair": [
+    393,
+    140
+   ],
+   "count": 3,
+   "len_after": 1696,
+   "hex": "e9 87 8c",
+   "nbytes": 3,
+   "text": "里"
+  },
+  {
+   "rank": 252,
+   "id": 507,
+   "pair": [
+    294,
+    176
+   ],
+   "count": 3,
+   "len_after": 1693,
+   "hex": "e6 96 b0",
+   "nbytes": 3,
+   "text": "新"
+  },
+  {
+   "rank": 253,
+   "id": 508,
+   "pair": [
+    231,
+    187
+   ],
+   "count": 3,
+   "len_after": 1690,
+   "hex": "e7 bb",
+   "nbytes": 2,
+   "text": null
+  },
+  {
+   "rank": 254,
+   "id": 509,
+   "pair": [
+    98,
+    97
+   ],
+   "count": 3,
+   "len_after": 1687,
+   "hex": "62 61",
+   "nbytes": 2,
+   "text": "ba"
+  },
+  {
+   "rank": 255,
+   "id": 510,
+   "pair": [
+    229,
+    436
+   ],
+   "count": 3,
+   "len_after": 1684,
+   "hex": "e5 a5 bd",
+   "nbytes": 3,
+   "text": "好"
+  },
+  {
+   "rank": 256,
+   "id": 511,
+   "pair": [
+    231,
+    186
+   ],
+   "count": 3,
+   "len_after": 1681,
+   "hex": "e7 ba",
+   "nbytes": 2,
+   "text": null
+  }
+ ],
+ "partial_tokens": 84,
+ "emoji_merges": 0,
+ "emoji_pair": 2,
+ "prefixes": [
+  {
+   "rank": 1,
+   "hex": "e4 b8",
+   "first": "U+4E00",
+   "last": "U+4E3F",
+   "n": 64,
+   "chars": [
+    [
+     "一",
+     37
+    ],
+    [
+     "个",
+     32
+    ],
+    [
+     "不",
+     6
+    ],
+    [
+     "三",
+     6
+    ],
+    [
+     "上",
+     5
+    ],
+    [
+     "下",
+     5
+    ],
+    [
+     "为",
+     4
+    ],
+    [
+     "七",
+     3
+    ],
+    [
+     "两",
+     3
+    ],
+    [
+     "主",
+     2
+    ],
+    [
+     "东",
+     1
+    ],
+    [
+     "中",
+     1
+    ],
+    [
+     "串",
+     1
+    ]
+   ]
+  },
+  {
+   "rank": 3,
+   "hex": "ef bc",
+   "first": "U+FF00",
+   "last": "U+FF3F",
+   "n": 64,
+   "chars": [
+    [
+     "，",
+     30
+    ],
+    [
+     "：",
+     9
+    ],
+    [
+     "？",
+     2
+    ]
+   ]
+  },
+  {
+   "rank": 10,
+   "hex": "e3 80",
+   "first": "U+3000",
+   "last": "U+303F",
+   "n": 64,
+   "chars": [
+    [
+     "。",
+     27
+    ]
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "text": "",
+   "chars": 0,
+   "bytes": 0,
+   "tokens": 0,
+   "ids": [],
+   "ok": true,
+   "pieces": []
+  },
+  {
+   "text": "分词器把文本切成 token：Hello, 世界！🙂",
+   "chars": 26,
+   "bytes": 53,
+   "tokens": 27,
+   "ids": [
+    364,
+    321,
+    334,
+    301,
+    172,
+    279,
+    135,
+    295,
+    307,
+    303,
+    72,
+    101,
+    318,
+    111,
+    44,
+    32,
+    256,
+    150,
+    231,
+    149,
+    140,
+    258,
+    129,
+    240,
+    159,
+    153,
+    130
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 364,
+     "hex": "e5 88 86 e8 af 8d e5 99 a8",
+     "text": "分词器"
+    },
+    {
+     "id": 321,
+     "hex": "e6 8a 8a",
+     "text": "把"
+    },
+    {
+     "id": 334,
+     "hex": "e6 96 87",
+     "text": "文"
+    },
+    {
+     "id": 301,
+     "hex": "e6 9c",
+     "text": null
+    },
+    {
+     "id": 172,
+     "hex": "ac",
+     "text": null
+    },
+    {
+     "id": 279,
+     "hex": "e5 88",
+     "text": null
+    },
+    {
+     "id": 135,
+     "hex": "87",
+     "text": null
+    },
+    {
+     "id": 295,
+     "hex": "e6 88 90",
+     "text": "成"
+    },
+    {
+     "id": 307,
+     "hex": "20 74 6f 6b 65 6e",
+     "text": " token"
+    },
+    {
+     "id": 303,
+     "hex": "ef bc 9a",
+     "text": "："
+    },
+    {
+     "id": 72,
+     "hex": "48",
+     "text": "H"
+    },
+    {
+     "id": 101,
+     "hex": "65",
+     "text": "e"
+    },
+    {
+     "id": 318,
+     "hex": "6c 6c",
+     "text": "ll"
+    },
+    {
+     "id": 111,
+     "hex": "6f",
+     "text": "o"
+    },
+    {
+     "id": 44,
+     "hex": "2c",
+     "text": ","
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 256,
+     "hex": "e4 b8",
+     "text": null
+    },
+    {
+     "id": 150,
+     "hex": "96",
+     "text": null
+    },
+    {
+     "id": 231,
+     "hex": "e7",
+     "text": null
+    },
+    {
+     "id": 149,
+     "hex": "95",
+     "text": null
+    },
+    {
+     "id": 140,
+     "hex": "8c",
+     "text": null
+    },
+    {
+     "id": 258,
+     "hex": "ef bc",
+     "text": null
+    },
+    {
+     "id": 129,
+     "hex": "81",
+     "text": null
+    },
+    {
+     "id": 240,
+     "hex": "f0",
+     "text": null
+    },
+    {
+     "id": 159,
+     "hex": "9f",
+     "text": null
+    },
+    {
+     "id": 153,
+     "hex": "99",
+     "text": null
+    },
+    {
+     "id": 130,
+     "hex": "82",
+     "text": null
+    }
+   ]
+  },
+  {
+   "text": "Wait... 1000 个 aaa",
+   "chars": 18,
+   "bytes": 20,
+   "tokens": 15,
+   "ids": [
+    87,
+    97,
+    105,
+    116,
+    349,
+    277,
+    49,
+    48,
+    48,
+    48,
+    32,
+    261,
+    287,
+    97,
+    97
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 87,
+     "hex": "57",
+     "text": "W"
+    },
+    {
+     "id": 97,
+     "hex": "61",
+     "text": "a"
+    },
+    {
+     "id": 105,
+     "hex": "69",
+     "text": "i"
+    },
+    {
+     "id": 116,
+     "hex": "74",
+     "text": "t"
+    },
+    {
+     "id": 349,
+     "hex": "2e 2e",
+     "text": ".."
+    },
+    {
+     "id": 277,
+     "hex": "2e 20",
+     "text": ". "
+    },
+    {
+     "id": 49,
+     "hex": "31",
+     "text": "1"
+    },
+    {
+     "id": 48,
+     "hex": "30",
+     "text": "0"
+    },
+    {
+     "id": 48,
+     "hex": "30",
+     "text": "0"
+    },
+    {
+     "id": 48,
+     "hex": "30",
+     "text": "0"
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 261,
+     "hex": "e4 b8 aa",
+     "text": "个"
+    },
+    {
+     "id": 287,
+     "hex": "20 61",
+     "text": " a"
+    },
+    {
+     "id": 97,
+     "hex": "61",
+     "text": "a"
+    },
+    {
+     "id": 97,
+     "hex": "61",
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "text": "Hmm...",
+   "chars": 6,
+   "bytes": 6,
+   "tokens": 5,
+   "ids": [
+    72,
+    109,
+    109,
+    349,
+    46
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 72,
+     "hex": "48",
+     "text": "H"
+    },
+    {
+     "id": 109,
+     "hex": "6d",
+     "text": "m"
+    },
+    {
+     "id": 109,
+     "hex": "6d",
+     "text": "m"
+    },
+    {
+     "id": 349,
+     "hex": "2e 2e",
+     "text": ".."
+    },
+    {
+     "id": 46,
+     "hex": "2e",
+     "text": "."
+    }
+   ]
+  },
+  {
+   "text": "👋🏽 与 👩‍💻：一个字形，好几个码位",
+   "chars": 19,
+   "bytes": 57,
+   "tokens": 39,
+   "ids": [
+    240,
+    159,
+    145,
+    139,
+    240,
+    159,
+    143,
+    189,
+    32,
+    256,
+    142,
+    32,
+    240,
+    159,
+    145,
+    169,
+    226,
+    128,
+    141,
+    240,
+    159,
+    146,
+    187,
+    303,
+    281,
+    268,
+    229,
+    189,
+    162,
+    263,
+    510,
+    292,
+    160,
+    261,
+    231,
+    160,
+    129,
+    499,
+    141
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 240,
+     "hex": "f0",
+     "text": null
+    },
+    {
+     "id": 159,
+     "hex": "9f",
+     "text": null
+    },
+    {
+     "id": 145,
+     "hex": "91",
+     "text": null
+    },
+    {
+     "id": 139,
+     "hex": "8b",
+     "text": null
+    },
+    {
+     "id": 240,
+     "hex": "f0",
+     "text": null
+    },
+    {
+     "id": 159,
+     "hex": "9f",
+     "text": null
+    },
+    {
+     "id": 143,
+     "hex": "8f",
+     "text": null
+    },
+    {
+     "id": 189,
+     "hex": "bd",
+     "text": null
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 256,
+     "hex": "e4 b8",
+     "text": null
+    },
+    {
+     "id": 142,
+     "hex": "8e",
+     "text": null
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 240,
+     "hex": "f0",
+     "text": null
+    },
+    {
+     "id": 159,
+     "hex": "9f",
+     "text": null
+    },
+    {
+     "id": 145,
+     "hex": "91",
+     "text": null
+    },
+    {
+     "id": 169,
+     "hex": "a9",
+     "text": null
+    },
+    {
+     "id": 226,
+     "hex": "e2",
+     "text": null
+    },
+    {
+     "id": 128,
+     "hex": "80",
+     "text": null
+    },
+    {
+     "id": 141,
+     "hex": "8d",
+     "text": null
+    },
+    {
+     "id": 240,
+     "hex": "f0",
+     "text": null
+    },
+    {
+     "id": 159,
+     "hex": "9f",
+     "text": null
+    },
+    {
+     "id": 146,
+     "hex": "92",
+     "text": null
+    },
+    {
+     "id": 187,
+     "hex": "bb",
+     "text": null
+    },
+    {
+     "id": 303,
+     "hex": "ef bc 9a",
+     "text": "："
+    },
+    {
+     "id": 281,
+     "hex": "e4 b8 80 e4 b8 aa",
+     "text": "一个"
+    },
+    {
+     "id": 268,
+     "hex": "e5 ad 97",
+     "text": "字"
+    },
+    {
+     "id": 229,
+     "hex": "e5",
+     "text": null
+    },
+    {
+     "id": 189,
+     "hex": "bd",
+     "text": null
+    },
+    {
+     "id": 162,
+     "hex": "a2",
+     "text": null
+    },
+    {
+     "id": 263,
+     "hex": "ef bc 8c",
+     "text": "，"
+    },
+    {
+     "id": 510,
+     "hex": "e5 a5 bd",
+     "text": "好"
+    },
+    {
+     "id": 292,
+     "hex": "e5 87",
+     "text": null
+    },
+    {
+     "id": 160,
+     "hex": "a0",
+     "text": null
+    },
+    {
+     "id": 261,
+     "hex": "e4 b8 aa",
+     "text": "个"
+    },
+    {
+     "id": 231,
+     "hex": "e7",
+     "text": null
+    },
+    {
+     "id": 160,
+     "hex": "a0",
+     "text": null
+    },
+    {
+     "id": 129,
+     "hex": "81",
+     "text": null
+    },
+    {
+     "id": 499,
+     "hex": "e4 bd",
+     "text": null
+    },
+    {
+     "id": 141,
+     "hex": "8d",
+     "text": null
+    }
+   ]
+  },
+  {
+   "text": "é 与 é 看起来一样，字节不同",
+   "chars": 17,
+   "bytes": 41,
+   "tokens": 22,
+   "ids": [
+    101,
+    204,
+    129,
+    32,
+    256,
+    142,
+    32,
+    195,
+    169,
+    32,
+    388,
+    413,
+    183,
+    420,
+    421,
+    160,
+    183,
+    263,
+    300,
+    351,
+    296,
+    140
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 101,
+     "hex": "65",
+     "text": "e"
+    },
+    {
+     "id": 204,
+     "hex": "cc",
+     "text": null
+    },
+    {
+     "id": 129,
+     "hex": "81",
+     "text": null
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 256,
+     "hex": "e4 b8",
+     "text": null
+    },
+    {
+     "id": 142,
+     "hex": "8e",
+     "text": null
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 195,
+     "hex": "c3",
+     "text": null
+    },
+    {
+     "id": 169,
+     "hex": "a9",
+     "text": null
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 388,
+     "hex": "e7 9c 8b",
+     "text": "看"
+    },
+    {
+     "id": 413,
+     "hex": "e8 b5",
+     "text": null
+    },
+    {
+     "id": 183,
+     "hex": "b7",
+     "text": null
+    },
+    {
+     "id": 420,
+     "hex": "e6 9d a5",
+     "text": "来"
+    },
+    {
+     "id": 421,
+     "hex": "e4 b8 80 e6",
+     "text": null
+    },
+    {
+     "id": 160,
+     "hex": "a0",
+     "text": null
+    },
+    {
+     "id": 183,
+     "hex": "b7",
+     "text": null
+    },
+    {
+     "id": 263,
+     "hex": "ef bc 8c",
+     "text": "，"
+    },
+    {
+     "id": 300,
+     "hex": "e5 ad 97 e8 8a 82",
+     "text": "字节"
+    },
+    {
+     "id": 351,
+     "hex": "e4 b8 8d",
+     "text": "不"
+    },
+    {
+     "id": 296,
+     "hex": "e5 90",
+     "text": null
+    },
+    {
+     "id": 140,
+     "hex": "8c",
+     "text": null
+    }
+   ]
+  },
+  {
+   "text": "面包店七点开门，sourdough 九点出炉。",
+   "chars": 23,
+   "bytes": 49,
+   "tokens": 16,
+   "ids": [
+    455,
+    454,
+    407,
+    457,
+    168,
+    263,
+    115,
+    461,
+    32,
+    290,
+    157,
+    406,
+    344,
+    367,
+    137,
+    266
+   ],
+   "ok": true,
+   "pieces": [
+    {
+     "id": 455,
+     "hex": "e9 9d a2 e5 8c 85 e5 ba 97",
+     "text": "面包店"
+    },
+    {
+     "id": 454,
+     "hex": "e4 b8 83 e7 82 b9",
+     "text": "七点"
+    },
+    {
+     "id": 407,
+     "hex": "e5 bc 80",
+     "text": "开"
+    },
+    {
+     "id": 457,
+     "hex": "e9 97",
+     "text": null
+    },
+    {
+     "id": 168,
+     "hex": "a8",
+     "text": null
+    },
+    {
+     "id": 263,
+     "hex": "ef bc 8c",
+     "text": "，"
+    },
+    {
+     "id": 115,
+     "hex": "73",
+     "text": "s"
+    },
+    {
+     "id": 461,
+     "hex": "6f 75 72 64 6f 75 67 68",
+     "text": "ourdough"
+    },
+    {
+     "id": 32,
+     "hex": "20",
+     "text": " "
+    },
+    {
+     "id": 290,
+     "hex": "e4 b9",
+     "text": null
+    },
+    {
+     "id": 157,
+     "hex": "9d",
+     "text": null
+    },
+    {
+     "id": 406,
+     "hex": "e7 82 b9",
+     "text": "点"
+    },
+    {
+     "id": 344,
+     "hex": "e5 87 ba",
+     "text": "出"
+    },
+    {
+     "id": 367,
+     "hex": "e7 82",
+     "text": null
+    },
+    {
+     "id": 137,
+     "hex": "89",
+     "text": null
+    },
+    {
+     "id": 266,
+     "hex": "e3 80 82",
+     "text": "。"
+    }
+   ]
+  }
+ ],
+ "demo": "面包店七点开门，sourdough 九点出炉。",
+ "files": {
+  "bpe.py": {
+   "lines": 131,
+   "blank": 20
+  },
+  "test_bpe.py": {
+   "lines": 43,
+   "blank": 10
+  },
+  "run_steps.py": {
+   "lines": 364,
+   "blank": 47
+  },
+  "buggy_merge.py": {
+   "lines": 13,
+   "blank": 3
+  },
+  "demo_train.py": {
+   "lines": 12,
+   "blank": 3
+  },
+  "demo_codec.py": {
+   "lines": 6,
+   "blank": 1
+  },
+  "corpus.txt": {
+   "lines": 25,
+   "blank": 12
+  }
+ },
+ "held_out": true,
+ "tie": {
+  "rank": 8,
+  "count": 30,
+  "pairs": [
+   [
+    258,
+    140
+   ],
+   [
+    116,
+    32
+   ]
+  ],
+  "chosen": [
+   258,
+   140
+  ]
+ },
+ "four_byte": {
+  "n": 2,
+  "split": true
+ },
+ "checks": {
+  "texts": [
+   "",
+   "分词器把文本切成 token：Hello, 世界！🙂",
+   "Wait... 1000 个 aaa",
+   "Hmm...",
+   "👋🏽 与 👩‍💻：一个字形，好几个码位",
+   "é 与 é 看起来一样，字节不同",
+   "面包店七点开门，sourdough 九点出炉。"
+  ],
+  "runs": [
+   {
+    "vocab_size": 256,
+    "ids": [
+     [],
+     [
+      229,
+      136,
+      134,
+      232,
+      175,
+      141,
+      229,
+      153,
+      168,
+      230,
+      138,
+      138,
+      230,
+      150,
+      135,
+      230,
+      156,
+      172,
+      229,
+      136,
+      135,
+      230,
+      136,
+      144,
+      32,
+      116,
+      111,
+      107,
+      101,
+      110,
+      239,
+      188,
+      154,
+      72,
+      101,
+      108,
+      108,
+      111,
+      44,
+      32,
+      228,
+      184,
+      150,
+      231,
+      149,
+      140,
+      239,
+      188,
+      129,
+      240,
+      159,
+      153,
+      130
+     ],
+     [
+      87,
+      97,
+      105,
+      116,
+      46,
+      46,
+      46,
+      32,
+      49,
+      48,
+      48,
+      48,
+      32,
+      228,
+      184,
+      170,
+      32,
+      97,
+      97,
+      97
+     ],
+     [
+      72,
+      109,
+      109,
+      46,
+      46,
+      46
+     ],
+     [
+      240,
+      159,
+      145,
+      139,
+      240,
+      159,
+      143,
+      189,
+      32,
+      228,
+      184,
+      142,
+      32,
+      240,
+      159,
+      145,
+      169,
+      226,
+      128,
+      141,
+      240,
+      159,
+      146,
+      187,
+      239,
+      188,
+      154,
+      228,
+      184,
+      128,
+      228,
+      184,
+      170,
+      229,
+      173,
+      151,
+      229,
+      189,
+      162,
+      239,
+      188,
+      140,
+      229,
+      165,
+      189,
+      229,
+      135,
+      160,
+      228,
+      184,
+      170,
+      231,
+      160,
+      129,
+      228,
+      189,
+      141
+     ],
+     [
+      101,
+      204,
+      129,
+      32,
+      228,
+      184,
+      142,
+      32,
+      195,
+      169,
+      32,
+      231,
+      156,
+      139,
+      232,
+      181,
+      183,
+      230,
+      157,
+      165,
+      228,
+      184,
+      128,
+      230,
+      160,
+      183,
+      239,
+      188,
+      140,
+      229,
+      173,
+      151,
+      232,
+      138,
+      130,
+      228,
+      184,
+      141,
+      229,
+      144,
+      140
+     ],
+     [
+      233,
+      157,
+      162,
+      229,
+      140,
+      133,
+      229,
+      186,
+      151,
+      228,
+      184,
+      131,
+      231,
+      130,
+      185,
+      229,
+      188,
+      128,
+      233,
+      151,
+      168,
+      239,
+      188,
+      140,
+      115,
+      111,
+      117,
+      114,
+      100,
+      111,
+      117,
+      103,
+      104,
+      32,
+      228,
+      185,
+      157,
+      231,
+      130,
+      185,
+      229,
+      135,
+      186,
+      231,
+      130,
+      137,
+      227,
+      128,
+      130
+     ]
+    ]
+   },
+   {
+    "vocab_size": 300,
+    "ids": [
+     [],
+     [
+      279,
+      134,
+      273,
+      141,
+      229,
+      153,
+      168,
+      230,
+      138,
+      138,
+      294,
+      135,
+      230,
+      156,
+      172,
+      279,
+      135,
+      295,
+      269,
+      107,
+      270,
+      258,
+      154,
+      72,
+      101,
+      108,
+      108,
+      111,
+      44,
+      32,
+      256,
+      150,
+      231,
+      149,
+      140,
+      258,
+      129,
+      240,
+      159,
+      153,
+      130
+     ],
+     [
+      87,
+      97,
+      105,
+      116,
+      46,
+      46,
+      277,
+      49,
+      48,
+      48,
+      48,
+      32,
+      261,
+      287,
+      97,
+      97
+     ],
+     [
+      72,
+      109,
+      109,
+      46,
+      46,
+      46
+     ],
+     [
+      240,
+      159,
+      145,
+      139,
+      240,
+      159,
+      143,
+      189,
+      32,
+      256,
+      142,
+      32,
+      240,
+      159,
+      145,
+      169,
+      226,
+      128,
+      141,
+      240,
+      159,
+      146,
+      187,
+      258,
+      154,
+      281,
+      268,
+      229,
+      189,
+      162,
+      263,
+      229,
+      165,
+      189,
+      292,
+      160,
+      261,
+      231,
+      160,
+      129,
+      228,
+      189,
+      141
+     ],
+     [
+      101,
+      204,
+      129,
+      32,
+      256,
+      142,
+      32,
+      195,
+      169,
+      32,
+      231,
+      156,
+      139,
+      232,
+      181,
+      183,
+      230,
+      157,
+      165,
+      259,
+      230,
+      160,
+      183,
+      263,
+      299,
+      130,
+      256,
+      141,
+      296,
+      140
+     ],
+     [
+      233,
+      157,
+      162,
+      229,
+      140,
+      133,
+      297,
+      151,
+      256,
+      131,
+      231,
+      130,
+      185,
+      229,
+      188,
+      128,
+      233,
+      151,
+      168,
+      263,
+      115,
+      284,
+      114,
+      100,
+      284,
+      103,
+      104,
+      32,
+      290,
+      157,
+      231,
+      130,
+      185,
+      292,
+      186,
+      231,
+      130,
+      137,
+      266
+     ]
+    ]
+   },
+   {
+    "vocab_size": 384,
+    "ids": [
+     [],
+     [
+      364,
+      321,
+      334,
+      301,
+      172,
+      279,
+      135,
+      295,
+      307,
+      303,
+      72,
+      101,
+      318,
+      111,
+      44,
+      32,
+      256,
+      150,
+      231,
+      149,
+      140,
+      258,
+      129,
+      240,
+      159,
+      153,
+      130
+     ],
+     [
+      87,
+      97,
+      105,
+      116,
+      349,
+      277,
+      49,
+      48,
+      48,
+      48,
+      32,
+      261,
+      287,
+      97,
+      97
+     ],
+     [
+      72,
+      109,
+      109,
+      349,
+      46
+     ],
+     [
+      240,
+      159,
+      145,
+      139,
+      240,
+      159,
+      143,
+      189,
+      32,
+      256,
+      142,
+      32,
+      240,
+      159,
+      145,
+      169,
+      226,
+      128,
+      141,
+      240,
+      159,
+      146,
+      187,
+      303,
+      281,
+      268,
+      229,
+      189,
+      162,
+      263,
+      229,
+      165,
+      189,
+      292,
+      160,
+      261,
+      231,
+      160,
+      129,
+      228,
+      189,
+      141
+     ],
+     [
+      101,
+      204,
+      129,
+      32,
+      256,
+      142,
+      32,
+      195,
+      169,
+      32,
+      231,
+      156,
+      139,
+      232,
+      181,
+      183,
+      354,
+      165,
+      259,
+      230,
+      160,
+      183,
+      263,
+      300,
+      351,
+      296,
+      140
+     ],
+     [
+      371,
+      372,
+      256,
+      131,
+      367,
+      185,
+      373,
+      128,
+      233,
+      151,
+      168,
+      263,
+      115,
+      284,
+      114,
+      100,
+      374,
+      32,
+      290,
+      157,
+      367,
+      185,
+      344,
+      367,
+      137,
+      266
+     ]
+    ]
+   },
+   {
+    "vocab_size": 448,
+    "ids": [
+     [],
+     [
+      364,
+      321,
+      334,
+      301,
+      172,
+      279,
+      135,
+      295,
+      307,
+      303,
+      72,
+      101,
+      318,
+      111,
+      44,
+      32,
+      256,
+      150,
+      231,
+      149,
+      140,
+      258,
+      129,
+      240,
+      159,
+      153,
+      130
+     ],
+     [
+      87,
+      97,
+      105,
+      116,
+      349,
+      277,
+      49,
+      48,
+      48,
+      48,
+      32,
+      261,
+      287,
+      97,
+      97
+     ],
+     [
+      72,
+      109,
+      109,
+      349,
+      46
+     ],
+     [
+      240,
+      159,
+      145,
+      139,
+      240,
+      159,
+      143,
+      189,
+      32,
+      256,
+      142,
+      32,
+      240,
+      159,
+      145,
+      169,
+      226,
+      128,
+      141,
+      240,
+      159,
+      146,
+      187,
+      303,
+      281,
+      268,
+      229,
+      189,
+      162,
+      263,
+      229,
+      436,
+      292,
+      160,
+      261,
+      231,
+      160,
+      129,
+      228,
+      189,
+      141
+     ],
+     [
+      101,
+      204,
+      129,
+      32,
+      256,
+      142,
+      32,
+      195,
+      169,
+      32,
+      388,
+      413,
+      183,
+      420,
+      421,
+      160,
+      183,
+      263,
+      300,
+      351,
+      296,
+      140
+     ],
+     [
+      371,
+      372,
+      256,
+      131,
+      406,
+      407,
+      233,
+      151,
+      168,
+      263,
+      115,
+      284,
+      114,
+      100,
+      374,
+      32,
+      290,
+      157,
+      406,
+      344,
+      367,
+      137,
+      266
+     ]
+    ]
+   },
+   {
+    "vocab_size": 512,
+    "ids": [
+     [],
+     [
+      364,
+      321,
+      334,
+      301,
+      172,
+      279,
+      135,
+      295,
+      307,
+      303,
+      72,
+      101,
+      318,
+      111,
+      44,
+      32,
+      256,
+      150,
+      231,
+      149,
+      140,
+      258,
+      129,
+      240,
+      159,
+      153,
+      130
+     ],
+     [
+      87,
+      97,
+      105,
+      116,
+      349,
+      277,
+      49,
+      48,
+      48,
+      48,
+      32,
+      261,
+      287,
+      97,
+      97
+     ],
+     [
+      72,
+      109,
+      109,
+      349,
+      46
+     ],
+     [
+      240,
+      159,
+      145,
+      139,
+      240,
+      159,
+      143,
+      189,
+      32,
+      256,
+      142,
+      32,
+      240,
+      159,
+      145,
+      169,
+      226,
+      128,
+      141,
+      240,
+      159,
+      146,
+      187,
+      303,
+      281,
+      268,
+      229,
+      189,
+      162,
+      263,
+      510,
+      292,
+      160,
+      261,
+      231,
+      160,
+      129,
+      499,
+      141
+     ],
+     [
+      101,
+      204,
+      129,
+      32,
+      256,
+      142,
+      32,
+      195,
+      169,
+      32,
+      388,
+      413,
+      183,
+      420,
+      421,
+      160,
+      183,
+      263,
+      300,
+      351,
+      296,
+      140
+     ],
+     [
+      455,
+      454,
+      407,
+      457,
+      168,
+      263,
+      115,
+      461,
+      32,
+      290,
+      157,
+      406,
+      344,
+      367,
+      137,
+      266
+     ]
+    ]
+   }
+  ],
+  "prefix_ok": true
+ },
+ "debug": {
+  "diverge": 161,
+  "lost_bytes": 2,
+  "good_text": "'.\\n\\n'",
+  "bad_text": "'做'"
+ },
+ "model": [
+  [
+   228,
+   184
+  ],
+  [
+   32,
+   116
+  ],
+  [
+   239,
+   188
+  ],
+  [
+   256,
+   128
+  ],
+  [
+   101,
+   32
+  ],
+  [
+   256,
+   170
+  ],
+  [
+   257,
+   104
+  ],
+  [
+   258,
+   140
+  ],
+  [
+   116,
+   32
+  ],
+  [
+   227,
+   128
+  ],
+  [
+   265,
+   130
+  ],
+  [
+   229,
+   173
+  ],
+  [
+   267,
+   151
+  ],
+  [
+   257,
+   111
+  ],
+  [
+   101,
+   110
+  ],
+  [
+   230,
+   136
+  ],
+  [
+   228,
+   187
+  ],
+  [
+   232,
+   175
+  ],
+  [
+   110,
+   100
+  ],
+  [
+   231,
+   154
+  ],
+  [
+   228,
+   186
+  ],
+  [
+   46,
+   32
+  ],
+  [
+   115,
+   32
+  ],
+  [
+   229,
+   136
+  ],
+  [
+   275,
+   132
+  ],
+  [
+   259,
+   261
+  ],
+  [
+   101,
+   114
+  ],
+  [
+   32,
+   119
+  ],
+  [
+   111,
+   117
+  ],
+  [
+   262,
+   260
+  ],
+  [
+   230,
+   152
+  ],
+  [
+   32,
+   97
+  ],
+  [
+   105,
+   110
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   228,
+   185
+  ],
+  [
+   229,
+   143
+  ],
+  [
+   229,
+   135
+  ],
+  [
+   229,
+   156
+  ],
+  [
+   230,
+   150
+  ],
+  [
+   271,
+   144
+  ],
+  [
+   229,
+   144
+  ],
+  [
+   229,
+   186
+  ],
+  [
+   268,
+   232
+  ],
+  [
+   298,
+   138
+  ],
+  [
+   299,
+   130
+  ],
+  [
+   230,
+   156
+  ],
+  [
+   231,
+   172
+  ],
+  [
+   258,
+   154
+  ],
+  [
+   32,
+   115
+  ],
+  [
+   276,
+   134
+  ],
+  [
+   269,
+   107
+  ],
+  [
+   306,
+   270
+  ],
+  [
+   230,
+   149
+  ],
+  [
+   136,
+   229
+  ],
+  [
+   111,
+   119
+  ],
+  [
+   229,
+   134
+  ],
+  [
+   103,
+   104
+  ],
+  [
+   286,
+   175
+  ],
+  [
+   271,
+   145
+  ],
+  [
+   232,
+   191
+  ],
+  [
+   101,
+   97
+  ],
+  [
+   84,
+   104
+  ],
+  [
+   108,
+   108
+  ],
+  [
+   288,
+   103
+  ],
+  [
+   230,
+   138
+  ],
+  [
+   320,
+   138
+  ],
+  [
+   308,
+   176
+  ],
+  [
+   257,
+   101
+  ],
+  [
+   111,
+   114
+  ],
+  [
+   273,
+   141
+  ],
+  [
+   233,
+   157
+  ],
+  [
+   229,
+   164
+  ],
+  [
+   32,
+   98
+  ],
+  [
+   111,
+   110
+  ],
+  [
+   283,
+   97
+  ],
+  [
+   44,
+   287
+  ],
+  [
+   115,
+   116
+  ],
+  [
+   229,
+   190
+  ],
+  [
+   294,
+   135
+  ],
+  [
+   105,
+   278
+  ],
+  [
+   32,
+   109
+  ],
+  [
+   115,
+   264
+  ],
+  [
+   232,
+   161
+  ],
+  [
+   232,
+   174
+  ],
+  [
+   311,
+   153
+  ],
+  [
+   263,
+   230
+  ],
+  [
+   326,
+   162
+  ],
+  [
+   279,
+   176
+  ],
+  [
+   292,
+   186
+  ],
+  [
+   99,
+   104
+  ],
+  [
+   114,
+   105
+  ],
+  [
+   277,
+   317
+  ],
+  [
+   331,
+   274
+  ],
+  [
+   46,
+   46
+  ],
+  [
+   315,
+   153
+  ],
+  [
+   256,
+   141
+  ],
+  [
+   302,
+   172
+  ],
+  [
+   256,
+   137
+  ],
+  [
+   230,
+   157
+  ],
+  [
+   229,
+   141
+  ],
+  [
+   105,
+   114
+  ],
+  [
+   262,
+   101
+  ],
+  [
+   111,
+   116
+  ],
+  [
+   229,
+   174
+  ],
+  [
+   279,
+   134
+  ],
+  [
+   360,
+   325
+  ],
+  [
+   361,
+   229
+  ],
+  [
+   362,
+   153
+  ],
+  [
+   363,
+   168
+  ],
+  [
+   229,
+   133
+  ],
+  [
+   256,
+   138
+  ],
+  [
+   231,
+   130
+  ],
+  [
+   256,
+   139
+  ],
+  [
+   342,
+   229
+  ],
+  [
+   369,
+   140
+  ],
+  [
+   370,
+   133
+  ],
+  [
+   297,
+   151
+  ],
+  [
+   229,
+   188
+  ],
+  [
+   284,
+   312
+  ],
+  [
+   231,
+   157
+  ],
+  [
+   375,
+   128
+  ],
+  [
+   111,
+   102
+  ],
+  [
+   260,
+   97
+  ],
+  [
+   97,
+   264
+  ],
+  [
+   32,
+   110
+  ],
+  [
+   103,
+   101
+  ],
+  [
+   105,
+   318
+  ],
+  [
+   229,
+   129
+  ],
+  [
+   229,
+   176
+  ],
+  [
+   121,
+   116
+  ],
+  [
+   334,
+   268
+  ],
+  [
+   231,
+   156
+  ],
+  [
+   387,
+   139
+  ],
+  [
+   272,
+   128
+  ],
+  [
+   389,
+   290
+  ],
+  [
+   390,
+   136
+  ],
+  [
+   293,
+   168
+  ],
+  [
+   233,
+   135
+  ],
+  [
+   296,
+   309
+  ],
+  [
+   394,
+   185
+  ],
+  [
+   395,
+   182
+  ],
+  [
+   99,
+   107
+  ],
+  [
+   108,
+   105
+  ],
+  [
+   292,
+   189
+  ],
+  [
+   399,
+   322
+  ],
+  [
+   229,
+   147
+  ],
+  [
+   401,
+   170
+  ],
+  [
+   32,
+   104
+  ],
+  [
+   272,
+   142
+  ],
+  [
+   233,
+   155
+  ],
+  [
+   367,
+   185
+  ],
+  [
+   373,
+   128
+  ],
+  [
+   232,
+   166
+  ],
+  [
+   408,
+   129
+  ],
+  [
+   230,
+   178
+  ],
+  [
+   232,
+   190
+  ],
+  [
+   411,
+   185
+  ],
+  [
+   232,
+   181
+  ],
+  [
+   330,
+   278
+  ],
+  [
+   113,
+   117
+  ],
+  [
+   46,
+   289
+  ],
+  [
+   383,
+   154
+  ],
+  [
+   231,
+   148
+  ],
+  [
+   291,
+   170
+  ],
+  [
+   354,
+   165
+  ],
+  [
+   259,
+   230
+  ],
+  [
+   295,
+   281
+  ],
+  [
+   229,
+   157
+  ],
+  [
+   307,
+   32
+  ],
+  [
+   266,
+   289
+  ],
+  [
+   112,
+   108
+  ],
+  [
+   115,
+   105
+  ],
+  [
+   357,
+   323
+  ],
+  [
+   114,
+   101
+  ],
+  [
+   105,
+   115
+  ],
+  [
+   111,
+   100
+  ],
+  [
+   277,
+   73
+  ],
+  [
+   256,
+   186
+  ],
+  [
+   131,
+   189
+  ],
+  [
+   353,
+   261
+  ],
+  [
+   165,
+   189
+  ],
+  [
+   172,
+   161
+  ],
+  [
+   297,
+   148
+  ],
+  [
+   438,
+   273
+  ],
+  [
+   439,
+   165
+  ],
+  [
+   97,
+   121
+  ],
+  [
+   359,
+   131
+  ],
+  [
+   259,
+   338
+  ],
+  [
+   443,
+   140
+  ],
+  [
+   229,
+   145
+  ],
+  [
+   445,
+   168
+  ],
+  [
+   446,
+   301
+  ],
+  [
+   447,
+   171
+  ],
+  [
+   286,
+   159
+  ],
+  [
+   449,
+   301
+  ],
+  [
+   450,
+   159
+  ],
+  [
+   230,
+   151
+  ],
+  [
+   256,
+   131
+  ],
+  [
+   453,
+   406
+  ],
+  [
+   371,
+   372
+  ],
+  [
+   279,
+   154
+  ],
+  [
+   233,
+   151
+  ],
+  [
+   273,
+   180
+  ],
+  [
+   284,
+   114
+  ],
+  [
+   459,
+   100
+  ],
+  [
+   460,
+   374
+  ],
+  [
+   230,
+   137
+  ],
+  [
+   410,
+   179
+  ],
+  [
+   176,
+   305
+  ],
+  [
+   259,
+   293
+  ],
+  [
+   259,
+   229
+  ],
+  [
+   32,
+   99
+  ],
+  [
+   415,
+   105
+  ],
+  [
+   350,
+   261
+  ],
+  [
+   230,
+   131
+  ],
+  [
+   384,
+   143
+  ],
+  [
+   418,
+   168
+  ],
+  [
+   333,
+   136
+  ],
+  [
+   423,
+   151
+  ],
+  [
+   341,
+   175
+  ],
+  [
+   230,
+   175
+  ],
+  [
+   261,
+   424
+  ],
+  [
+   322,
+   268
+  ],
+  [
+   232,
+   167
+  ],
+  [
+   97,
+   110
+  ],
+  [
+   109,
+   426
+  ],
+  [
+   428,
+   120
+  ],
+  [
+   328,
+   385
+  ],
+  [
+   347,
+   270
+  ],
+  [
+   264,
+   119
+  ],
+  [
+   112,
+   97
+  ],
+  [
+   486,
+   356
+  ],
+  [
+   101,
+   120
+  ],
+  [
+   269,
+   32
+  ],
+  [
+   32,
+   288
+  ],
+  [
+   108,
+   260
+  ],
+  [
+   99,
+   431
+  ],
+  [
+   269,
+   283
+  ],
+  [
+   117,
+   274
+  ],
+  [
+   97,
+   274
+  ],
+  [
+   229,
+   167
+  ],
+  [
+   496,
+   139
+  ],
+  [
+   229,
+   155
+  ],
+  [
+   228,
+   189
+  ],
+  [
+   233,
+   434
+  ],
+  [
+   313,
+   281
+  ],
+  [
+   300,
+   263
+  ],
+  [
+   228,
+   188
+  ],
+  [
+   503,
+   154
+  ],
+  [
+   338,
+   168
+  ],
+  [
+   393,
+   140
+  ],
+  [
+   294,
+   176
+  ],
+  [
+   231,
+   187
+  ],
+  [
+   98,
+   97
+  ],
+  [
+   229,
+   436
+  ],
+  [
+   231,
+   186
+  ]
+ ]
+}

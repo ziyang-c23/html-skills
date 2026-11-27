@@ -1,0 +1,25 @@
+周末笔记：从零写一个分词器
+
+星期六早上七点，楼下的面包店刚开门。店主说今天的 sourdough 要等到九点才出炉，于是我先沿着河边走了一圈。河面上有一层薄雾，桥上的路灯还亮着。I bought a coffee and sat on the bench near the old bridge. The river was quiet, and the city was still waking up...
+
+这个周末我想做一件小事：从零写一个分词器。不用第三方库，只用 Python 自带的东西。分词器做的事情说起来很简单：把一段文字切成一个个小块，每个小块叫一个 token，再把每个 token 换成一个数字。模型只看得见数字，看不见文字。
+
+The plan is simple. First, turn the text into bytes. Then count which pairs of bytes sit next to each other most often. Then merge the most frequent pair into a new token, and repeat. That is the whole idea of byte pair encoding. It sounds too simple to work, but it is simple enough to understand in one afternoon.
+
+为什么从字节开始？因为任何文字都可以写成 UTF-8 字节。英文字母是一个字节，常用的汉字是三个字节，很多 emoji 是四个字节。只要从 256 个字节出发，就不会遇到“这个字不在词表里”的问题。代价是一个汉字一开始会被切成三块，要靠合并才能重新拼成一个字。
+
+中午回到面包店，sourdough 已经卖完了。店主笑着说："Come back tomorrow, a little earlier!" 我只好买了一个红豆面包。红豆面包也很好吃：外皮很软，红豆不太甜，刚刚好。☕🍞
+
+下午开始写代码。第一个函数把文字变成字节，第二个函数统计相邻的字节对，第三个函数把一对字节合并成一个新的 token。第四个函数把前三个串起来，一次又一次地合并，直到词表够大为止。写到第三个函数的时候，我停下来想了很久：如果同一对字节连着出现，比如 "aaa" 里的两个 "aa"，应该先替换哪一个？
+
+I wrote the first version quickly... too quickly. Then I wrote a round-trip test: encode the text, decode the tokens, and check that the result is exactly the same as the input. A test like this is boring to write and wonderful to have. If a single byte goes missing, the test will tell you... and it will tell you right away.
+
+晚上我把这些笔记当作训练文本，让分词器一条一条地学习新的合并。我把每一次合并都打印出来：哪两个 token 合成了哪一个，它在文本里出现了多少次。看着这些数字一行一行地出现，比看任何解释都更容易明白它在做什么。
+
+Sunday was slow. I went back to the bakery at eight, and this time the sourdough was still warm. I wrote down the numbers from the night before: how many merges, how many tokens, how much shorter the text became. Numbers are easy to write down and easy to forget, so I keep them in a small notebook. 🙂
+
+星期天下午下了一场雨。我坐在窗边读书，读到一句话：好的工具应该让人看得懂它在做什么。分词器也是这样。它不应该是一个黑盒子，而应该是一张可以一行一行读懂的表：哪两个 token 合成了哪一个，什么时候合成的，为什么。
+
+The notebook now has three lists: things that worked, things that failed, and things I still do not understand. The third list is the longest one... Maybe that is a good sign. Next week I want to try a bigger corpus, and maybe count how often each token is used.
+
+星期一又要上班了。面包店七点开门，河边的路灯七点关。我会再去河边走一圈，然后把这个周末写成一篇教程。

@@ -1,0 +1,4129 @@
+{
+ "computed_at": "2026-11-26T00:30:24+08:00",
+ "python": "3.14.2",
+ "inventory": {
+  "repo": {
+   "files": 173,
+   "bytes": 4942980,
+   "by_top": {
+    "agents": {
+     "files": 1,
+     "bytes": 527
+    },
+    "assets": {
+     "files": 36,
+     "bytes": 790466
+    },
+    "examples": {
+     "files": 66,
+     "bytes": 3034003
+    },
+    "references": {
+     "files": 21,
+     "bytes": 680423
+    },
+    "scripts": {
+     "files": 11,
+     "bytes": 266984
+    },
+    "tests": {
+     "files": 32,
+     "bytes": 143026
+    },
+    "根目录": {
+     "files": 6,
+     "bytes": 27551
+    }
+   },
+   "by_area": {
+    "agents": {
+     "files": 1,
+     "bytes": 527
+    },
+    "assets/css": {
+     "files": 18,
+     "bytes": 250445
+    },
+    "assets/fonts": {
+     "files": 7,
+     "bytes": 208731
+    },
+    "assets/js": {
+     "files": 9,
+     "bytes": 319636
+    },
+    "assets/templates": {
+     "files": 2,
+     "bytes": 11654
+    },
+    "examples": {
+     "files": 1,
+     "bytes": 31167
+    },
+    "examples/essay": {
+     "files": 3,
+     "bytes": 163421
+    },
+    "examples/flagship": {
+     "files": 8,
+     "bytes": 184561
+    },
+    "examples/hub": {
+     "files": 5,
+     "bytes": 107023
+    },
+    "examples/interaction-lab": {
+     "files": 3,
+     "bytes": 340977
+    },
+    "examples/motion-lab": {
+     "files": 7,
+     "bytes": 649275
+    },
+    "examples/paper-notes": {
+     "files": 5,
+     "bytes": 320903
+    },
+    "examples/stress": {
+     "files": 5,
+     "bytes": 818716
+    },
+    "examples/tutorial": {
+     "files": 29,
+     "bytes": 417960
+    },
+    "references": {
+     "files": 21,
+     "bytes": 680423
+    },
+    "scripts": {
+     "files": 11,
+     "bytes": 266984
+    },
+    "tests": {
+     "files": 32,
+     "bytes": 143026
+    },
+    "根目录": {
+     "files": 6,
+     "bytes": 27551
+    }
+   }
+  }
+ },
+ "tokens": {
+  "primitive": 95,
+  "semantic": 245,
+  "print": 6,
+  "theme_overrides": 32,
+  "semantic_by_category": {
+   "颜色": 89,
+   "字体与排版": 47,
+   "动效": 36,
+   "间距与页框": 30,
+   "形状、线与层级": 27,
+   "图形与媒体": 16
+  },
+  "primitive_families": {
+   "scheme": 37,
+   "palette": 32,
+   "data": 16,
+   "hue": 6,
+   "shadow": 2,
+   "scrim": 2
+  },
+  "light_dark": 54,
+  "color_mix": 14,
+  "durations": [
+   "--duration-ambient",
+   "--duration-fast",
+   "--duration-feedback",
+   "--duration-follow",
+   "--duration-loop",
+   "--duration-narrative",
+   "--duration-scene",
+   "--duration-shimmer",
+   "--duration-spin",
+   "--duration-spring",
+   "--duration-spring-expressive",
+   "--duration-spring-fast",
+   "--duration-spring-slow",
+   "--duration-state",
+   "--duration-story"
+  ],
+  "primitive_leaks": [],
+  "md_catalogue_total": 250,
+  "md_catalogue_sections": 27,
+  "undocumented": [],
+  "documented_missing": [],
+  "tokens_css_bytes": 27001,
+  "tokens_css_lines": 503
+ },
+ "contrast": {
+  "rows_checked": 39,
+  "max_diff": 0.005,
+  "within_001": 39,
+  "check": [
+   {
+    "label": "text / canvas",
+    "fg": "--color-text",
+    "bg": "--color-canvas",
+    "doc": [
+     11.6,
+     15.37
+    ],
+    "got": [
+     11.6,
+     15.37
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "text / surface",
+    "fg": "--color-text",
+    "bg": "--color-surface",
+    "doc": [
+     12.81,
+     13.02
+    ],
+    "got": [
+     12.81,
+     13.02
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "text / surface-well",
+    "fg": "--color-text",
+    "bg": "--color-surface-well",
+    "doc": [
+     11.03,
+     13.94
+    ],
+    "got": [
+     11.03,
+     13.94
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "text / surface-band",
+    "fg": "--color-text",
+    "bg": "--color-surface-band",
+    "doc": [
+     10.45,
+     11.11
+    ],
+    "got": [
+     10.45,
+     11.11
+    ],
+    "diff": 0.002
+   },
+   {
+    "label": "text-strong / canvas",
+    "fg": "--color-text-strong",
+    "bg": "--color-canvas",
+    "doc": [
+     15.47,
+     17.02
+    ],
+    "got": [
+     15.47,
+     17.02
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "text-muted / canvas",
+    "fg": "--color-text-muted",
+    "bg": "--color-canvas",
+    "doc": [
+     5.76,
+     8.41
+    ],
+    "got": [
+     5.76,
+     8.41
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "text-muted / surface",
+    "fg": "--color-text-muted",
+    "bg": "--color-surface",
+    "doc": [
+     6.36,
+     7.12
+    ],
+    "got": [
+     6.36,
+     7.12
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "text-muted / surface-band",
+    "fg": "--color-text-muted",
+    "bg": "--color-surface-band",
+    "doc": [
+     5.19,
+     6.08
+    ],
+    "got": [
+     5.19,
+     6.08
+    ],
+    "diff": 0.002
+   },
+   {
+    "label": "text-faint / canvas",
+    "fg": "--color-text-faint",
+    "bg": "--color-canvas",
+    "doc": [
+     4.07,
+     6.1
+    ],
+    "got": [
+     4.07,
+     6.1
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "text-faint / surface",
+    "fg": "--color-text-faint",
+    "bg": "--color-surface",
+    "doc": [
+     4.49,
+     5.17
+    ],
+    "got": [
+     4.49,
+     5.17
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "text-inverse / surface-inverse",
+    "fg": "--color-text-inverse",
+    "bg": "--color-surface-inverse",
+    "doc": [
+     11.59,
+     10.17
+    ],
+    "got": [
+     11.59,
+     10.17
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "accent（链接、焦点） / canvas",
+    "fg": "--color-accent",
+    "bg": "--color-canvas",
+    "doc": [
+     5.77,
+     11.38
+    ],
+    "got": [
+     5.77,
+     11.38
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "accent / surface",
+    "fg": "--color-accent",
+    "bg": "--color-surface",
+    "doc": [
+     6.37,
+     9.65
+    ],
+    "got": [
+     6.37,
+     9.65
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "accent-strong / canvas",
+    "fg": "--color-accent-strong",
+    "bg": "--color-canvas",
+    "doc": [
+     8.43,
+     14.97
+    ],
+    "got": [
+     8.43,
+     14.97
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "text-on-accent / accent",
+    "fg": "--color-text-on-accent",
+    "bg": "--color-accent",
+    "doc": [
+     6.02,
+     6.1
+    ],
+    "got": [
+     6.02,
+     6.1
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "text-on-accent / accent-strong",
+    "fg": "--color-text-on-accent",
+    "bg": "--color-accent-strong",
+    "doc": [
+     8.8,
+     8.03
+    ],
+    "got": [
+     8.8,
+     8.03
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "on-accent-container / accent-container",
+    "fg": "--color-on-accent-container",
+    "bg": "--color-accent-container",
+    "doc": [
+     6.11,
+     6.08
+    ],
+    "got": [
+     6.11,
+     6.08
+    ],
+    "diff": 0.002
+   },
+   {
+    "label": "on-accent-quiet / accent-quiet",
+    "fg": "--color-on-accent-quiet",
+    "bg": "--color-accent-quiet",
+    "doc": [
+     6.08,
+     6.05
+    ],
+    "got": [
+     6.08,
+     6.05
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "rose / surface",
+    "fg": "--color-rose",
+    "bg": "--color-surface",
+    "doc": [
+     6.4,
+     12.04
+    ],
+    "got": [
+     6.4,
+     12.04
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "on-rose-container / rose-container",
+    "fg": "--color-on-rose-container",
+    "bg": "--color-rose-container",
+    "doc": [
+     6.09,
+     7.23
+    ],
+    "got": [
+     6.09,
+     7.23
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "link-visited / canvas",
+    "fg": "--color-link-visited",
+    "bg": "--color-canvas",
+    "doc": [
+     5.82,
+     11.33
+    ],
+    "got": [
+     5.82,
+     11.33
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "link-underline / canvas",
+    "fg": "--color-link-underline",
+    "bg": "--color-canvas",
+    "doc": [
+     2.08,
+     2.99
+    ],
+    "got": [
+     2.08,
+     2.99
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "line-strong / canvas",
+    "fg": "--color-line-strong",
+    "bg": "--color-canvas",
+    "doc": [
+     3.86,
+     4.22
+    ],
+    "got": [
+     3.86,
+     4.22
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "line-strong / surface",
+    "fg": "--color-line-strong",
+    "bg": "--color-surface",
+    "doc": [
+     4.26,
+     3.58
+    ],
+    "got": [
+     4.26,
+     3.58
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "line / surface",
+    "fg": "--color-line",
+    "bg": "--color-surface",
+    "doc": [
+     2.12,
+     1.79
+    ],
+    "got": [
+     2.12,
+     1.79
+    ],
+    "diff": 0.001
+   },
+   {
+    "label": "line-subtle / surface",
+    "fg": "--color-line-subtle",
+    "bg": "--color-surface",
+    "doc": [
+     1.48,
+     1.24
+    ],
+    "got": [
+     1.48,
+     1.24
+    ],
+    "diff": 0.002
+   },
+   {
+    "label": "info / canvas",
+    "fg": "--color-info",
+    "bg": "--color-canvas",
+    "doc": [
+     6.75,
+     8.71
+    ],
+    "got": [
+     6.75,
+     8.71
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "success / canvas",
+    "fg": "--color-success",
+    "bg": "--color-canvas",
+    "doc": [
+     6.42,
+     9.18
+    ],
+    "got": [
+     6.42,
+     9.18
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "warning / canvas",
+    "fg": "--color-warning",
+    "bg": "--color-canvas",
+    "doc": [
+     6.16,
+     8.42
+    ],
+    "got": [
+     6.16,
+     8.42
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "danger / canvas",
+    "fg": "--color-danger",
+    "bg": "--color-canvas",
+    "doc": [
+     5.77,
+     7.19
+    ],
+    "got": [
+     5.77,
+     7.19
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "info / info-surface",
+    "fg": "--color-info",
+    "bg": "--color-info-surface",
+    "doc": [
+     5.96,
+     7.97
+    ],
+    "got": [
+     5.96,
+     7.97
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "success / success-surface",
+    "fg": "--color-success",
+    "bg": "--color-success-surface",
+    "doc": [
+     5.69,
+     8.41
+    ],
+    "got": [
+     5.69,
+     8.41
+    ],
+    "diff": 0.002
+   },
+   {
+    "label": "warning / warning-surface",
+    "fg": "--color-warning",
+    "bg": "--color-warning-surface",
+    "doc": [
+     5.38,
+     7.6
+    ],
+    "got": [
+     5.38,
+     7.6
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "danger / danger-surface",
+    "fg": "--color-danger",
+    "bg": "--color-danger-surface",
+    "doc": [
+     5.15,
+     6.67
+    ],
+    "got": [
+     5.15,
+     6.67
+    ],
+    "diff": 0.005
+   },
+   {
+    "label": "text / 各状态 surface",
+    "doc": [
+     [
+      10.13,
+      10.34
+     ],
+     [
+      13.88,
+      14.26
+     ]
+    ],
+    "got": [
+     [
+      10.13,
+      10.34
+     ],
+     [
+      13.88,
+      14.26
+     ]
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "状态线 / canvas",
+    "doc": [
+     [
+      2.4,
+      2.57
+     ],
+     [
+      2.69,
+      3.13
+     ]
+    ],
+    "got": [
+     [
+      2.4,
+      2.57
+     ],
+     [
+      2.69,
+      3.13
+     ]
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "text-strong / selection",
+    "fg": "--color-text-strong",
+    "bg": "--color-selection",
+    "doc": [
+     11.58,
+     6.85
+    ],
+    "got": [
+     11.58,
+     6.85
+    ],
+    "diff": 0.004
+   },
+   {
+    "label": "text / mark",
+    "fg": "--color-text",
+    "bg": "--color-mark",
+    "doc": [
+     9.94,
+     8.89
+    ],
+    "got": [
+     9.94,
+     8.89
+    ],
+    "diff": 0.003
+   },
+   {
+    "label": "accent（滑杆已填充段） / line（未填充轨道）",
+    "fg": "--color-accent",
+    "bg": "--color-line",
+    "doc": [
+     3.0,
+     5.39
+    ],
+    "got": [
+     3.0,
+     5.39
+    ],
+    "diff": 0.003
+   }
+  ],
+  "table": [
+   {
+    "fg": "--color-text",
+    "bg": "--color-canvas",
+    "light": 11.6,
+    "dark": 15.37,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text",
+    "bg": "--color-surface",
+    "light": 12.81,
+    "dark": 13.02,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text",
+    "bg": "--color-surface-well",
+    "light": 11.03,
+    "dark": 13.94,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text",
+    "bg": "--color-surface-band",
+    "light": 10.45,
+    "dark": 11.11,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-strong",
+    "bg": "--color-canvas",
+    "light": 15.47,
+    "dark": 17.02,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-muted",
+    "bg": "--color-canvas",
+    "light": 5.76,
+    "dark": 8.41,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-muted",
+    "bg": "--color-surface",
+    "light": 6.36,
+    "dark": 7.12,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-muted",
+    "bg": "--color-surface-band",
+    "light": 5.19,
+    "dark": 6.08,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-faint",
+    "bg": "--color-canvas",
+    "light": 4.07,
+    "dark": 6.1,
+    "aa_body": [
+     false,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-faint",
+    "bg": "--color-surface",
+    "light": 4.49,
+    "dark": 5.17,
+    "aa_body": [
+     false,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-inverse",
+    "bg": "--color-surface-inverse",
+    "light": 11.59,
+    "dark": 10.17,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-accent",
+    "bg": "--color-canvas",
+    "light": 5.77,
+    "dark": 11.38,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-accent",
+    "bg": "--color-surface",
+    "light": 6.37,
+    "dark": 9.65,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-accent-strong",
+    "bg": "--color-canvas",
+    "light": 8.43,
+    "dark": 14.97,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-on-accent",
+    "bg": "--color-accent",
+    "light": 6.02,
+    "dark": 6.1,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-on-accent",
+    "bg": "--color-accent-strong",
+    "light": 8.8,
+    "dark": 8.03,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-on-accent-container",
+    "bg": "--color-accent-container",
+    "light": 6.11,
+    "dark": 6.08,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-on-accent-quiet",
+    "bg": "--color-accent-quiet",
+    "light": 6.08,
+    "dark": 6.05,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-rose",
+    "bg": "--color-surface",
+    "light": 6.4,
+    "dark": 12.04,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-on-rose-container",
+    "bg": "--color-rose-container",
+    "light": 6.09,
+    "dark": 7.23,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-link-visited",
+    "bg": "--color-canvas",
+    "light": 5.82,
+    "dark": 11.33,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-link-underline",
+    "bg": "--color-canvas",
+    "light": 2.08,
+    "dark": 2.99,
+    "aa_body": [
+     false,
+     false
+    ],
+    "aa_large": [
+     false,
+     false
+    ]
+   },
+   {
+    "fg": "--color-line-strong",
+    "bg": "--color-canvas",
+    "light": 3.86,
+    "dark": 4.22,
+    "aa_body": [
+     false,
+     false
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-line-strong",
+    "bg": "--color-surface",
+    "light": 4.26,
+    "dark": 3.58,
+    "aa_body": [
+     false,
+     false
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-line",
+    "bg": "--color-surface",
+    "light": 2.12,
+    "dark": 1.79,
+    "aa_body": [
+     false,
+     false
+    ],
+    "aa_large": [
+     false,
+     false
+    ]
+   },
+   {
+    "fg": "--color-line-subtle",
+    "bg": "--color-surface",
+    "light": 1.48,
+    "dark": 1.24,
+    "aa_body": [
+     false,
+     false
+    ],
+    "aa_large": [
+     false,
+     false
+    ]
+   },
+   {
+    "fg": "--color-info",
+    "bg": "--color-canvas",
+    "light": 6.75,
+    "dark": 8.71,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-success",
+    "bg": "--color-canvas",
+    "light": 6.42,
+    "dark": 9.18,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-warning",
+    "bg": "--color-canvas",
+    "light": 6.16,
+    "dark": 8.42,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-danger",
+    "bg": "--color-canvas",
+    "light": 5.77,
+    "dark": 7.19,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-info",
+    "bg": "--color-info-surface",
+    "light": 5.96,
+    "dark": 7.97,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-success",
+    "bg": "--color-success-surface",
+    "light": 5.69,
+    "dark": 8.41,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-warning",
+    "bg": "--color-warning-surface",
+    "light": 5.38,
+    "dark": 7.6,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-danger",
+    "bg": "--color-danger-surface",
+    "light": 5.15,
+    "dark": 6.67,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text-strong",
+    "bg": "--color-selection",
+    "light": 11.58,
+    "dark": 6.85,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-text",
+    "bg": "--color-mark",
+    "light": 9.94,
+    "dark": 8.89,
+    "aa_body": [
+     true,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   },
+   {
+    "fg": "--color-accent",
+    "bg": "--color-line",
+    "light": 3.0,
+    "dark": 5.39,
+    "aa_body": [
+     false,
+     true
+    ],
+    "aa_large": [
+     true,
+     true
+    ]
+   }
+  ],
+  "explorer": {
+   "text": [
+    "--color-text",
+    "--color-text-strong",
+    "--color-text-muted",
+    "--color-text-faint",
+    "--color-text-inverse",
+    "--color-text-on-accent",
+    "--color-accent",
+    "--color-accent-strong",
+    "--color-on-accent-container",
+    "--color-on-accent-quiet",
+    "--color-rose",
+    "--color-on-rose-container",
+    "--color-link",
+    "--color-link-hover",
+    "--color-link-visited",
+    "--color-line-strong",
+    "--color-info",
+    "--color-success",
+    "--color-warning",
+    "--color-danger",
+    "--color-data-1",
+    "--color-data-2",
+    "--color-data-3",
+    "--color-data-4",
+    "--color-data-5"
+   ],
+   "surface": [
+    "--color-canvas",
+    "--color-surface",
+    "--color-surface-raised",
+    "--color-surface-tint",
+    "--color-surface-well",
+    "--color-surface-band",
+    "--color-surface-inverse",
+    "--color-accent",
+    "--color-accent-strong",
+    "--color-accent-container",
+    "--color-accent-quiet",
+    "--color-accent-wash",
+    "--color-accent-wash-strong",
+    "--color-rose-container",
+    "--color-selection",
+    "--color-mark",
+    "--color-info-surface",
+    "--color-success-surface",
+    "--color-warning-surface",
+    "--color-danger-surface",
+    "--color-accent-surface",
+    "--color-code-highlight"
+   ]
+  },
+  "resolved": {
+   "--color-accent": {
+    "light": "#715483",
+    "dark": "#d9bde7"
+   },
+   "--color-accent-container": {
+    "light": "#ebc8ff",
+    "dark": "#604a6e"
+   },
+   "--color-accent-quiet": {
+    "light": "#efdcf5",
+    "dark": "#43374a"
+   },
+   "--color-accent-strong": {
+    "light": "#573c69",
+    "dark": "#f3daff"
+   },
+   "--color-accent-surface": {
+    "light": "#f0e5f0",
+    "dark": "#1b171d"
+   },
+   "--color-accent-wash": {
+    "light": "#71548312",
+    "dark": "#d9bde712"
+   },
+   "--color-accent-wash-strong": {
+    "light": "#71548321",
+    "dark": "#d9bde721"
+   },
+   "--color-canvas": {
+    "light": "#faf1f9",
+    "dark": "#100d11"
+   },
+   "--color-code-highlight": {
+    "light": "#f1eff4",
+    "dark": "#312a34"
+   },
+   "--color-danger": {
+    "light": "#a8364b",
+    "dark": "#f97386"
+   },
+   "--color-danger-surface": {
+    "light": "#f5e2ea",
+    "dark": "#1f1419"
+   },
+   "--color-data-1": {
+    "light": "#a871c9",
+    "dark": "#dcaff8"
+   },
+   "--color-data-2": {
+    "light": "#008777",
+    "dark": "#83f6e1"
+   },
+   "--color-data-3": {
+    "light": "#9a5505",
+    "dark": "#de9a60"
+   },
+   "--color-data-4": {
+    "light": "#085491",
+    "dark": "#5b97d3"
+   },
+   "--color-data-5": {
+    "light": "#76254c",
+    "dark": "#b9698b"
+   },
+   "--color-info": {
+    "light": "#005798",
+    "dark": "#67b3ff"
+   },
+   "--color-info-surface": {
+    "light": "#e7e4f2",
+    "dark": "#171820"
+   },
+   "--color-line-strong": {
+    "light": "#807882",
+    "dark": "#7b737d"
+   },
+   "--color-link": {
+    "light": "#715483",
+    "dark": "#d9bde7"
+   },
+   "--color-link-hover": {
+    "light": "#573c69",
+    "dark": "#f3daff"
+   },
+   "--color-link-visited": {
+    "light": "#815064",
+    "dark": "#f4b5cc"
+   },
+   "--color-mark": {
+    "light": "#f3daff",
+    "dark": "#4b305d"
+   },
+   "--color-on-accent-container": {
+    "light": "#593e6c",
+    "dark": "#f4dbff"
+   },
+   "--color-on-accent-quiet": {
+    "light": "#5a4d61",
+    "dark": "#cbb9d1"
+   },
+   "--color-on-rose-container": {
+    "light": "#65374b",
+    "dark": "#ffd9e5"
+   },
+   "--color-rose": {
+    "light": "#825064",
+    "dark": "#ffd1e1"
+   },
+   "--color-rose-container": {
+    "light": "#fdbdd5",
+    "dark": "#66394c"
+   },
+   "--color-selection": {
+    "light": "#ebc8ff",
+    "dark": "#604a6e"
+   },
+   "--color-success": {
+    "light": "#006457",
+    "dark": "#00c9b1"
+   },
+   "--color-success-surface": {
+    "light": "#e8e5eb",
+    "dark": "#15191c"
+   },
+   "--color-surface": {
+    "light": "#ffffff",
+    "dark": "#231e25"
+   },
+   "--color-surface-band": {
+    "light": "#efe5ef",
+    "dark": "#302a33"
+   },
+   "--color-surface-inverse": {
+    "light": "#332f34",
+    "dark": "#e8e0e6"
+   },
+   "--color-surface-raised": {
+    "light": "#ffffff",
+    "dark": "#29242c"
+   },
+   "--color-surface-tint": {
+    "light": "#fff7fd",
+    "dark": "#161217"
+   },
+   "--color-surface-well": {
+    "light": "#f5ebf4",
+    "dark": "#1c181e"
+   },
+   "--color-text": {
+    "light": "#363039",
+    "dark": "#ede2ee"
+   },
+   "--color-text-faint": {
+    "light": "#7d747f",
+    "dark": "#978e98"
+   },
+   "--color-text-inverse": {
+    "light": "#f7eef5",
+    "dark": "#332f34"
+   },
+   "--color-text-muted": {
+    "light": "#645d66",
+    "dark": "#b2a8b3"
+   },
+   "--color-text-on-accent": {
+    "light": "#fff6fd",
+    "dark": "#4d385a"
+   },
+   "--color-text-strong": {
+    "light": "#1f1a22",
+    "dark": "#f9edf9"
+   },
+   "--color-warning": {
+    "light": "#8a4b00",
+    "dark": "#ee9748"
+   },
+   "--color-warning-surface": {
+    "light": "#f0e1e4",
+    "dark": "#201817"
+   }
+  },
+  "method": "WCAG 2.x relative luminance; color-mix() in OKLab (premultiplied), quantised to 8-bit sRGB; translucent layers composited in sRGB over --color-canvas",
+  "seq_labels": [
+   {
+    "level": 1,
+    "light": [
+     15.09,
+     13.42
+    ],
+    "dark": [
+     1.0,
+     1.16
+    ],
+    "best": "light",
+    "best_min": 13.42
+   },
+   {
+    "level": 2,
+    "light": [
+     11.58,
+     9.85
+    ],
+    "dark": [
+     1.3,
+     1.18
+    ],
+    "best": "light",
+    "best_min": 9.85
+   },
+   {
+    "level": 3,
+    "light": [
+     7.9,
+     6.57
+    ],
+    "dark": [
+     1.9,
+     1.76
+    ],
+    "best": "light",
+    "best_min": 6.57
+   },
+   {
+    "level": 4,
+    "light": [
+     5.76,
+     4.74
+    ],
+    "dark": [
+     2.61,
+     2.45
+    ],
+    "best": "light",
+    "best_min": 4.74
+   },
+   {
+    "level": 5,
+    "light": [
+     3.18,
+     2.45
+    ],
+    "dark": [
+     4.74,
+     4.72
+    ],
+    "best": "dark",
+    "best_min": 4.72
+   },
+   {
+    "level": 6,
+    "light": [
+     2.29,
+     1.74
+    ],
+    "dark": [
+     6.57,
+     6.65
+    ],
+    "best": "dark",
+    "best_min": 6.57
+   },
+   {
+    "level": 7,
+    "light": [
+     1.53,
+     1.3
+    ],
+    "dark": [
+     9.84,
+     8.92
+    ],
+    "best": "dark",
+    "best_min": 8.92
+   }
+  ]
+ },
+ "css": {
+  "files": [
+   {
+    "path": "assets/css/tokens.css",
+    "bytes": 27001,
+    "lines": 503,
+    "gzip": 7849
+   },
+   {
+    "path": "assets/css/base/base.css",
+    "bytes": 10517,
+    "lines": 196,
+    "gzip": 3091
+   },
+   {
+    "path": "assets/css/base/fonts.css",
+    "bytes": 2070,
+    "lines": 37,
+    "gzip": 573
+   },
+   {
+    "path": "assets/css/base/reset.css",
+    "bytes": 1143,
+    "lines": 19,
+    "gzip": 580
+   },
+   {
+    "path": "assets/css/components/data.css",
+    "bytes": 24570,
+    "lines": 355,
+    "gzip": 6027
+   },
+   {
+    "path": "assets/css/components/editorial.css",
+    "bytes": 22720,
+    "lines": 474,
+    "gzip": 5014
+   },
+   {
+    "path": "assets/css/components/feedback.css",
+    "bytes": 36303,
+    "lines": 584,
+    "gzip": 7210
+   },
+   {
+    "path": "assets/css/components/media.css",
+    "bytes": 15228,
+    "lines": 245,
+    "gzip": 3693
+   },
+   {
+    "path": "assets/css/components/navigation.css",
+    "bytes": 32516,
+    "lines": 636,
+    "gzip": 6325
+   },
+   {
+    "path": "assets/css/components/research.css",
+    "bytes": 15124,
+    "lines": 229,
+    "gzip": 3140
+   },
+   {
+    "path": "assets/css/components/spatial.css",
+    "bytes": 9840,
+    "lines": 183,
+    "gzip": 3005
+   },
+   {
+    "path": "assets/css/components/technical.css",
+    "bytes": 15355,
+    "lines": 266,
+    "gzip": 3420
+   },
+   {
+    "path": "assets/css/html-style.css",
+    "bytes": 942,
+    "lines": 23,
+    "gzip": 370
+   },
+   {
+    "path": "assets/css/layout/layout.css",
+    "bytes": 11536,
+    "lines": 254,
+    "gzip": 2847
+   },
+   {
+    "path": "assets/css/motion/motion.css",
+    "bytes": 8474,
+    "lines": 125,
+    "gzip": 2750
+   },
+   {
+    "path": "assets/css/patterns/patterns.css",
+    "bytes": 9130,
+    "lines": 133,
+    "gzip": 2349
+   },
+   {
+    "path": "assets/css/print.css",
+    "bytes": 6393,
+    "lines": 104,
+    "gzip": 2343
+   },
+   {
+    "path": "assets/css/utilities.css",
+    "bytes": 1583,
+    "lines": 35,
+    "gzip": 631
+   }
+  ],
+  "total": {
+   "files": 18,
+   "bytes": 250445,
+   "gzip": 61217,
+   "gzip_concat": 51604,
+   "lines": 4401
+  },
+  "breakpoints": [
+   480,
+   768,
+   1024,
+   1200,
+   1440
+  ],
+  "breakpoints_doc": [
+   480,
+   768,
+   1024,
+   1200,
+   1440
+  ]
+ },
+ "js": {
+  "files": [
+   {
+    "path": "assets/js/hs-code.js",
+    "bytes": 10051,
+    "lines": 205,
+    "gzip": 4017,
+    "registers": [],
+    "apis": [
+     "highlight"
+    ]
+   },
+   {
+    "path": "assets/js/hs-data.js",
+    "bytes": 76727,
+    "lines": 1255,
+    "gzip": 24326,
+    "registers": [
+     "table"
+    ],
+    "apis": [
+     "chart",
+     "explorable",
+     "rangeFill"
+    ]
+   },
+   {
+    "path": "assets/js/hs-feedback.js",
+    "bytes": 33745,
+    "lines": 661,
+    "gzip": 10580,
+    "registers": [
+     "tooltips",
+     "validate",
+     "filter",
+     "stepper"
+    ],
+    "apis": []
+   },
+   {
+    "path": "assets/js/hs-media.js",
+    "bytes": 20543,
+    "lines": 342,
+    "gzip": 6786,
+    "registers": [
+     "lightbox",
+     "carousel",
+     "compare",
+     "hotspots",
+     "media"
+    ],
+    "apis": []
+   },
+   {
+    "path": "assets/js/hs-motion.js",
+    "bytes": 17802,
+    "lines": 327,
+    "gzip": 5843,
+    "registers": [
+     "reveal",
+     "text-reveal",
+     "draw",
+     "playback",
+     "tilt",
+     "scrolly"
+    ],
+    "apis": [
+     "flip",
+     "roll",
+     "transition"
+    ]
+   },
+   {
+    "path": "assets/js/hs-navigation.js",
+    "bytes": 42012,
+    "lines": 728,
+    "gzip": 14101,
+    "registers": [
+     "toc",
+     "floatnav",
+     "tabs",
+     "back-to-top",
+     "progress",
+     "command"
+    ],
+    "apis": [
+     "slashShortcut"
+    ]
+   },
+   {
+    "path": "assets/js/hs-reading.js",
+    "bytes": 18074,
+    "lines": 341,
+    "gzip": 6069,
+    "registers": [
+     "keys",
+     "depth",
+     "predict"
+    ],
+    "apis": []
+   },
+   {
+    "path": "assets/js/hs-spatial.js",
+    "bytes": 61737,
+    "lines": 949,
+    "gzip": 20072,
+    "registers": [
+     "panzoom",
+     "viewer3d",
+     "graph",
+     "reorder"
+    ],
+    "apis": [
+     "viewer3d"
+    ]
+   },
+   {
+    "path": "assets/js/html-style.js",
+    "bytes": 38945,
+    "lines": 722,
+    "gzip": 12885,
+    "registers": [],
+    "apis": []
+   }
+  ],
+  "total": {
+   "files": 9,
+   "bytes": 319636,
+   "gzip": 104679,
+   "lines": 5530,
+   "core_bytes": 38945,
+   "core_gzip": 12885,
+   "modules": 8
+  },
+  "registry": {
+   "table": "hs-data.js",
+   "tooltips": "hs-feedback.js",
+   "validate": "hs-feedback.js",
+   "filter": "hs-feedback.js",
+   "stepper": "hs-feedback.js",
+   "lightbox": "hs-media.js",
+   "carousel": "hs-media.js",
+   "compare": "hs-media.js",
+   "hotspots": "hs-media.js",
+   "media": "hs-media.js",
+   "reveal": "hs-motion.js",
+   "text-reveal": "hs-motion.js",
+   "draw": "hs-motion.js",
+   "playback": "hs-motion.js",
+   "tilt": "hs-motion.js",
+   "scrolly": "hs-motion.js",
+   "toc": "hs-navigation.js",
+   "floatnav": "hs-navigation.js",
+   "tabs": "hs-navigation.js",
+   "back-to-top": "hs-navigation.js",
+   "progress": "hs-navigation.js",
+   "command": "hs-navigation.js",
+   "keys": "hs-reading.js",
+   "depth": "hs-reading.js",
+   "predict": "hs-reading.js",
+   "panzoom": "hs-spatial.js",
+   "viewer3d": "hs-spatial.js",
+   "graph": "hs-spatial.js",
+   "reorder": "hs-spatial.js"
+  }
+ },
+ "fonts": {
+  "files": [
+   {
+    "file": "jetbrains-mono-latin-wght.woff2",
+    "bytes": 40404
+   },
+   {
+    "file": "newsreader-latin-wght-italic.woff2",
+    "bytes": 64520
+   },
+   {
+    "file": "newsreader-latin-wght.woff2",
+    "bytes": 58084
+   },
+   {
+    "file": "outfit-latin-wght.woff2",
+    "bytes": 32292
+   }
+  ],
+  "bytes": 195300,
+  "licenses": [
+   {
+    "file": "LICENSE-jetbrains-mono-OFL.txt",
+    "copyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+    "license": "SIL Open Font License 1.1"
+   },
+   {
+    "file": "LICENSE-newsreader-OFL.txt",
+    "copyright": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
+    "license": "SIL Open Font License 1.1"
+   },
+   {
+    "file": "LICENSE-outfit-OFL.txt",
+    "copyright": "Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)",
+    "license": "SIL Open Font License 1.1"
+   }
+  ],
+  "faces": [
+   [
+    "Outfit",
+    "outfit-latin-wght.woff2"
+   ],
+   [
+    "Newsreader",
+    "newsreader-latin-wght.woff2"
+   ],
+   [
+    "Newsreader",
+    "newsreader-latin-wght-italic.woff2"
+   ],
+   [
+    "JetBrains Mono",
+    "jetbrains-mono-latin-wght.woff2"
+   ]
+  ]
+ },
+ "templates": [
+  {
+   "path": "assets/templates/page.html",
+   "bytes": 6020
+  },
+  {
+   "path": "assets/templates/page.src.html",
+   "bytes": 5634
+  }
+ ],
+ "families": [
+  {
+   "key": "navigation",
+   "label": "导航",
+   "file": "assets/css/components/navigation.css",
+   "defined": 55,
+   "used_anywhere": 38
+  },
+  {
+   "key": "editorial",
+   "label": "编辑",
+   "file": "assets/css/components/editorial.css",
+   "defined": 60,
+   "used_anywhere": 45
+  },
+  {
+   "key": "research",
+   "label": "研究",
+   "file": "assets/css/components/research.css",
+   "defined": 29,
+   "used_anywhere": 22
+  },
+  {
+   "key": "technical",
+   "label": "技术",
+   "file": "assets/css/components/technical.css",
+   "defined": 48,
+   "used_anywhere": 36
+  },
+  {
+   "key": "data",
+   "label": "数据",
+   "file": "assets/css/components/data.css",
+   "defined": 95,
+   "used_anywhere": 61
+  },
+  {
+   "key": "media",
+   "label": "媒体",
+   "file": "assets/css/components/media.css",
+   "defined": 43,
+   "used_anywhere": 20
+  },
+  {
+   "key": "feedback",
+   "label": "反馈",
+   "file": "assets/css/components/feedback.css",
+   "defined": 53,
+   "used_anywhere": 40
+  },
+  {
+   "key": "spatial",
+   "label": "空间",
+   "file": "assets/css/components/spatial.css",
+   "defined": 19,
+   "used_anywhere": 12
+  },
+  {
+   "key": "layout",
+   "label": "布局",
+   "file": "assets/css/layout/layout.css",
+   "defined": 41,
+   "used_anywhere": 20
+  },
+  {
+   "key": "patterns",
+   "label": "模式",
+   "file": "assets/css/patterns/patterns.css",
+   "defined": 26,
+   "used_anywhere": 23
+  },
+  {
+   "key": "motion",
+   "label": "动效",
+   "file": "assets/css/motion/motion.css",
+   "defined": 19,
+   "used_anywhere": 11
+  }
+ ],
+ "family_unused": {
+  "navigation": [
+   "hs-aside",
+   "hs-aside__title",
+   "hs-command",
+   "hs-command__empty",
+   "hs-command__field",
+   "hs-command__foot",
+   "hs-command__group",
+   "hs-command__hint",
+   "hs-command__input",
+   "hs-command__item",
+   "hs-command__list",
+   "hs-command__section",
+   "hs-doctree",
+   "hs-js",
+   "hs-nav-drawer__list",
+   "hs-nav-drawer__tools",
+   "hs-nav-toggle"
+  ],
+  "editorial": [
+   "hs-anchor",
+   "hs-callout--quiet",
+   "hs-caption",
+   "hs-checklist",
+   "hs-cite--author",
+   "hs-figure--full",
+   "hs-figure--margin",
+   "hs-lead--serif",
+   "hs-list-plain",
+   "hs-plate--flush",
+   "hs-plate__caption",
+   "hs-quote",
+   "hs-section-head",
+   "hs-section-head__summary",
+   "hs-term"
+  ],
+  "research": [
+   "hs-block__foot",
+   "hs-case",
+   "hs-case__meta",
+   "hs-equation__body",
+   "hs-versus",
+   "hs-versus__head",
+   "hs-versus__row"
+  ],
+  "technical": [
+   "dg-arrow--accent",
+   "dg-edge--accent",
+   "dg-edge--dashed",
+   "dg-group",
+   "dg-group-label",
+   "dg-label",
+   "dg-node--accent",
+   "dg-node--data",
+   "dg-node--muted",
+   "dg-sub",
+   "hs-diff-mark",
+   "hs-line"
+  ],
+  "data": [
+   "ch-area",
+   "ch-band",
+   "ch-err",
+   "ch-err--bar",
+   "ch-focus-ring",
+   "ch-label--inverse",
+   "ch-s3",
+   "hm-none",
+   "hs-annot",
+   "hs-chart__head",
+   "hs-chart__sub",
+   "hs-chart__title",
+   "hs-dash",
+   "hs-dash__panel",
+   "hs-dec",
+   "hs-dec__tail",
+   "hs-insight",
+   "hs-insight__basis",
+   "hs-insight__figure",
+   "hs-insight__text",
+   "hs-kpi--card",
+   "hs-legend--seq",
+   "hs-legend__ends",
+   "hs-legend__ramp",
+   "hs-legend__ramp--div",
+   "hs-meter",
+   "hs-statbar",
+   "hs-statbar__fill",
+   "hs-statbar__row",
+   "hs-statbar__track",
+   "hs-statbar__value",
+   "hs-swatch--line",
+   "hs-table--plate",
+   "hs-timeline__date"
+  ],
+  "media": [
+   "hs-audio",
+   "hs-audio__head",
+   "hs-audio__meta",
+   "hs-audio__title",
+   "hs-audio__transcript",
+   "hs-compare-media__layer",
+   "hs-cover--image",
+   "hs-cover--type",
+   "hs-fullmedia",
+   "hs-lightbox",
+   "hs-lightbox__bar",
+   "hs-lightbox__caption",
+   "hs-lightbox__close",
+   "hs-lightbox__count",
+   "hs-lightbox__next",
+   "hs-lightbox__prev",
+   "hs-lightbox__stage",
+   "hs-masonry",
+   "hs-media__fallback",
+   "hs-poster",
+   "hs-poster__big",
+   "hs-poster__caption",
+   "hs-vtimeline"
+  ],
+  "feedback": [
+   "hs-form-status",
+   "hs-popover__close",
+   "hs-range__ticks",
+   "hs-slider__label",
+   "hs-stepper__button",
+   "hs-toast",
+   "hs-toast__actions",
+   "hs-toast__icon",
+   "hs-toast__message",
+   "hs-toaster",
+   "hs-toaster__bar",
+   "hs-toaster__clear",
+   "hs-tooltip"
+  ],
+  "spatial": [
+   "gx-edge",
+   "gx-hit",
+   "gx-node",
+   "gx-ring",
+   "hs-map-legend",
+   "hs-sim",
+   "hs-viewport__sep"
+  ],
+  "layout": [
+   "hs-band",
+   "hs-briefing",
+   "hs-briefing__verdict",
+   "hs-center",
+   "hs-chronicle",
+   "hs-chronicle__detail",
+   "hs-container",
+   "hs-exhibit",
+   "hs-grid",
+   "hs-lane-margin",
+   "hs-lane-text",
+   "hs-plate--full",
+   "hs-plate--wide",
+   "hs-rail--inline",
+   "hs-rail--toc",
+   "hs-section",
+   "hs-shell--docs",
+   "hs-split--golden",
+   "hs-split--reverse",
+   "hs-stack",
+   "hs-switcher"
+  ],
+  "patterns": [
+   "hs-adr",
+   "hs-adr__status",
+   "hs-fold-note"
+  ],
+  "motion": [
+   "hs-ambient--spin",
+   "hs-flip",
+   "hs-morph",
+   "hs-motion-ready",
+   "hs-reveal",
+   "hs-scroll-fade",
+   "hs-stagger",
+   "hs-weight-shift"
+  ]
+ },
+ "family_classes": {
+  "navigation": [
+   "hs-accordion",
+   "hs-accordion__body",
+   "hs-aside",
+   "hs-aside__title",
+   "hs-back-to-top",
+   "hs-brand",
+   "hs-brand__mark",
+   "hs-brand__sub",
+   "hs-breadcrumb",
+   "hs-button",
+   "hs-button--ghost",
+   "hs-button--quiet",
+   "hs-button--small",
+   "hs-command",
+   "hs-command-trigger",
+   "hs-command-trigger__label",
+   "hs-command__empty",
+   "hs-command__field",
+   "hs-command__foot",
+   "hs-command__group",
+   "hs-command__hint",
+   "hs-command__input",
+   "hs-command__item",
+   "hs-command__list",
+   "hs-command__section",
+   "hs-doctree",
+   "hs-floatnav",
+   "hs-floatnav__current",
+   "hs-footer",
+   "hs-footer__colophon",
+   "hs-footer__inner",
+   "hs-header",
+   "hs-header__inner",
+   "hs-header__tools",
+   "hs-icon-button",
+   "hs-js",
+   "hs-nav",
+   "hs-nav-drawer__list",
+   "hs-nav-drawer__tools",
+   "hs-nav-toggle",
+   "hs-pager",
+   "hs-pager__dir",
+   "hs-pager__title",
+   "hs-pagination",
+   "hs-progress",
+   "hs-rail",
+   "hs-rail--inline-only",
+   "hs-rail__title",
+   "hs-search",
+   "hs-skip",
+   "hs-tabs",
+   "hs-toc",
+   "hs-toc--inline",
+   "hs-toc__meta",
+   "hs-toggle"
+  ],
+  "editorial": [
+   "hs-abstract",
+   "hs-abstract__label",
+   "hs-anchor",
+   "hs-asterism",
+   "hs-backref",
+   "hs-bibliography",
+   "hs-callout",
+   "hs-callout--quiet",
+   "hs-callout__kind",
+   "hs-callout__title",
+   "hs-caption",
+   "hs-checklist",
+   "hs-cite",
+   "hs-cite--author",
+   "hs-claim",
+   "hs-deflist",
+   "hs-deflist--inline",
+   "hs-dek",
+   "hs-doc-head",
+   "hs-dropcap",
+   "hs-epigraph",
+   "hs-figure",
+   "hs-figure--full",
+   "hs-figure--margin",
+   "hs-figure--wide",
+   "hs-figure__frame",
+   "hs-footnotes",
+   "hs-key",
+   "hs-kicker",
+   "hs-label",
+   "hs-lead",
+   "hs-lead--serif",
+   "hs-list-plain",
+   "hs-margin",
+   "hs-meta",
+   "hs-noteref",
+   "hs-panel",
+   "hs-panel__tag",
+   "hs-panels",
+   "hs-plate",
+   "hs-plate--flush",
+   "hs-plate--lit",
+   "hs-plate--outline",
+   "hs-plate__caption",
+   "hs-plate__head",
+   "hs-plate__hint",
+   "hs-plate__title",
+   "hs-pullquote",
+   "hs-quote",
+   "hs-ref__links",
+   "hs-ref__title",
+   "hs-ref__venue",
+   "hs-section-head",
+   "hs-section-head__summary",
+   "hs-sidenote",
+   "hs-source",
+   "hs-summary",
+   "hs-term",
+   "hs-title",
+   "hs-title--display"
+  ],
+  "research": [
+   "hs-ablation",
+   "hs-algorithm",
+   "hs-algorithm__io",
+   "hs-block",
+   "hs-block__body",
+   "hs-block__foot",
+   "hs-block__head",
+   "hs-block__kind",
+   "hs-block__name",
+   "hs-case",
+   "hs-case__meta",
+   "hs-ci",
+   "hs-delta",
+   "hs-derivation",
+   "hs-derivation__expr",
+   "hs-derivation__why",
+   "hs-equation",
+   "hs-equation__body",
+   "hs-equation__note",
+   "hs-equation__num",
+   "hs-notation",
+   "hs-num",
+   "hs-results",
+   "hs-rq-list",
+   "hs-setup",
+   "hs-slots",
+   "hs-versus",
+   "hs-versus__head",
+   "hs-versus__row"
+  ],
+  "technical": [
+   "dg-arrow",
+   "dg-arrow--accent",
+   "dg-edge",
+   "dg-edge--accent",
+   "dg-edge--dashed",
+   "dg-group",
+   "dg-group-label",
+   "dg-label",
+   "dg-node",
+   "dg-node--accent",
+   "dg-node--data",
+   "dg-node--muted",
+   "dg-sub",
+   "hs-api",
+   "hs-api__badges",
+   "hs-api__sig",
+   "hs-checkpoint",
+   "hs-cmd",
+   "hs-code",
+   "hs-code__actions",
+   "hs-code__file",
+   "hs-code__head",
+   "hs-code__lang",
+   "hs-copy",
+   "hs-debug",
+   "hs-debug__label",
+   "hs-default",
+   "hs-diagram",
+   "hs-diff-mark",
+   "hs-err",
+   "hs-line",
+   "hs-ok",
+   "hs-out",
+   "hs-output",
+   "hs-output__label",
+   "hs-params",
+   "hs-prompt",
+   "hs-required",
+   "hs-step__body",
+   "hs-step__title",
+   "hs-steps",
+   "hs-terminal",
+   "hs-terminal__head",
+   "hs-terminal__meta",
+   "hs-terminal__title",
+   "hs-tree",
+   "hs-tree__note",
+   "hs-type"
+  ],
+  "data": [
+   "ch-annot",
+   "ch-annot-text",
+   "ch-area",
+   "ch-axis",
+   "ch-band",
+   "ch-bar",
+   "ch-context",
+   "ch-dash",
+   "ch-dot",
+   "ch-err",
+   "ch-err--bar",
+   "ch-focus-ring",
+   "ch-grid",
+   "ch-label",
+   "ch-label--inverse",
+   "ch-label--muted",
+   "ch-line",
+   "ch-marker",
+   "ch-rule",
+   "ch-s1",
+   "ch-s2",
+   "ch-s3",
+   "ch-s4",
+   "ch-s5",
+   "ch-tick",
+   "ch-tick--lg",
+   "ch-title",
+   "hm-1",
+   "hm-2",
+   "hm-3",
+   "hm-4",
+   "hm-5",
+   "hm-6",
+   "hm-7",
+   "hm-cell",
+   "hm-label",
+   "hm-label--dark",
+   "hm-label--light",
+   "hm-none",
+   "hs-annot",
+   "hs-chart",
+   "hs-chart__canvas",
+   "hs-chart__canvas--scroll",
+   "hs-chart__data",
+   "hs-chart__head",
+   "hs-chart__readout",
+   "hs-chart__sub",
+   "hs-chart__title",
+   "hs-dash",
+   "hs-dash__panel",
+   "hs-dec",
+   "hs-dec__tail",
+   "hs-insight",
+   "hs-insight__basis",
+   "hs-insight__figure",
+   "hs-insight__text",
+   "hs-kpi",
+   "hs-kpi--card",
+   "hs-kpi__label",
+   "hs-kpi__note",
+   "hs-kpi__unit",
+   "hs-kpi__value",
+   "hs-kpis",
+   "hs-legend",
+   "hs-legend--seq",
+   "hs-legend__ends",
+   "hs-legend__ramp",
+   "hs-legend__ramp--div",
+   "hs-matrix",
+   "hs-meter",
+   "hs-no",
+   "hs-nowrap",
+   "hs-partial",
+   "hs-statbar",
+   "hs-statbar__fill",
+   "hs-statbar__row",
+   "hs-statbar__track",
+   "hs-statbar__value",
+   "hs-swatch",
+   "hs-swatch--dot",
+   "hs-swatch--line",
+   "hs-table",
+   "hs-table--dense",
+   "hs-table--freeze",
+   "hs-table--plate",
+   "hs-table-count",
+   "hs-table-empty",
+   "hs-table-tools",
+   "hs-table-wrap",
+   "hs-timeline",
+   "hs-timeline--dated",
+   "hs-timeline__body",
+   "hs-timeline__date",
+   "hs-timeline__title",
+   "hs-yes"
+  ],
+  "media": [
+   "hs-audio",
+   "hs-audio__head",
+   "hs-audio__meta",
+   "hs-audio__title",
+   "hs-audio__transcript",
+   "hs-carousel",
+   "hs-carousel__nav",
+   "hs-carousel__status",
+   "hs-carousel__track",
+   "hs-compare-media",
+   "hs-compare-media__divider",
+   "hs-compare-media__layer",
+   "hs-compare-media__tag",
+   "hs-compare-media__top",
+   "hs-cover",
+   "hs-cover--image",
+   "hs-cover--split",
+   "hs-cover--type",
+   "hs-cover__media",
+   "hs-cover__text",
+   "hs-fullmedia",
+   "hs-gallery",
+   "hs-hotspot",
+   "hs-hotspot-list",
+   "hs-hotspots",
+   "hs-lightbox",
+   "hs-lightbox__bar",
+   "hs-lightbox__caption",
+   "hs-lightbox__close",
+   "hs-lightbox__count",
+   "hs-lightbox__next",
+   "hs-lightbox__prev",
+   "hs-lightbox__stage",
+   "hs-masonry",
+   "hs-media",
+   "hs-media__badge",
+   "hs-media__fallback",
+   "hs-media__play",
+   "hs-poster",
+   "hs-poster__big",
+   "hs-poster__caption",
+   "hs-thumb",
+   "hs-vtimeline"
+  ],
+  "feedback": [
+   "hs-alert",
+   "hs-alert__title",
+   "hs-badge",
+   "hs-banner",
+   "hs-banner__action",
+   "hs-check",
+   "hs-chip",
+   "hs-chip__count",
+   "hs-drawer",
+   "hs-drawer__body",
+   "hs-drawer__head",
+   "hs-field",
+   "hs-field__error",
+   "hs-field__hint",
+   "hs-field__label",
+   "hs-field__success",
+   "hs-form-status",
+   "hs-input",
+   "hs-modal",
+   "hs-modal__body",
+   "hs-modal__foot",
+   "hs-modal__head",
+   "hs-popover",
+   "hs-popover__close",
+   "hs-popover__title",
+   "hs-progress-steps",
+   "hs-progress-steps__label",
+   "hs-progress-steps__state",
+   "hs-range",
+   "hs-range__ticks",
+   "hs-reorder",
+   "hs-reorder__handle",
+   "hs-reorder__moves",
+   "hs-segmented",
+   "hs-select",
+   "hs-skeleton",
+   "hs-slider",
+   "hs-slider__label",
+   "hs-state",
+   "hs-state__title",
+   "hs-stepper",
+   "hs-stepper__button",
+   "hs-switch",
+   "hs-switch-row",
+   "hs-textarea",
+   "hs-toast",
+   "hs-toast__actions",
+   "hs-toast__icon",
+   "hs-toast__message",
+   "hs-toaster",
+   "hs-toaster__bar",
+   "hs-toaster__clear",
+   "hs-tooltip"
+  ],
+  "spatial": [
+   "gx-edge",
+   "gx-hit",
+   "gx-node",
+   "gx-ring",
+   "hs-infinite",
+   "hs-map-legend",
+   "hs-scene3d",
+   "hs-scene3d__object",
+   "hs-sim",
+   "hs-transport",
+   "hs-transport__time",
+   "hs-viewport",
+   "hs-viewport__controls",
+   "hs-viewport__hint",
+   "hs-viewport__readout",
+   "hs-viewport__sep",
+   "hs-viewport__stage",
+   "hs-world",
+   "hs-world__card"
+  ],
+  "layout": [
+   "hs-annotated",
+   "hs-article",
+   "hs-band",
+   "hs-briefing",
+   "hs-briefing__verdict",
+   "hs-center",
+   "hs-chronicle",
+   "hs-chronicle__detail",
+   "hs-cluster",
+   "hs-container",
+   "hs-exhibit",
+   "hs-grid",
+   "hs-lane-full",
+   "hs-lane-margin",
+   "hs-lane-page",
+   "hs-lane-text",
+   "hs-lane-wide",
+   "hs-main",
+   "hs-plate--full",
+   "hs-plate--wide",
+   "hs-rail--inline",
+   "hs-rail--sticky",
+   "hs-rail--toc",
+   "hs-scrolly",
+   "hs-scrolly__stage",
+   "hs-scrolly__step",
+   "hs-scrolly__steps",
+   "hs-section",
+   "hs-shell",
+   "hs-shell--docs",
+   "hs-shell--longform",
+   "hs-spec",
+   "hs-split",
+   "hs-split--golden",
+   "hs-split--reverse",
+   "hs-stack",
+   "hs-switcher",
+   "hs-workbench",
+   "hs-workbench__controls",
+   "hs-workbench__readout",
+   "hs-workbench__stage"
+  ],
+  "patterns": [
+   "hs-adr",
+   "hs-adr__status",
+   "hs-claim-card",
+   "hs-claim-card__claim",
+   "hs-evidence-links",
+   "hs-exercise",
+   "hs-exercise__label",
+   "hs-explorable",
+   "hs-explorable__controls",
+   "hs-explorable__presets",
+   "hs-explorable__readout",
+   "hs-fold-note",
+   "hs-predict",
+   "hs-predict__options",
+   "hs-predict__reveal",
+   "hs-predict__verdict",
+   "hs-solution",
+   "hs-source-pair",
+   "hs-source-pair__original",
+   "hs-source-pair__reading",
+   "hs-spine",
+   "hs-spine__role",
+   "hs-spine__text",
+   "hs-storyboard",
+   "hs-storyboard__frame",
+   "hs-var"
+  ],
+  "motion": [
+   "dg-edge--flow",
+   "hs-ambient",
+   "hs-ambient--pulse",
+   "hs-ambient--spin",
+   "hs-count",
+   "hs-draw",
+   "hs-flip",
+   "hs-live-dot",
+   "hs-morph",
+   "hs-motion-ready",
+   "hs-parallax",
+   "hs-press",
+   "hs-reveal",
+   "hs-scroll-draw",
+   "hs-scroll-fade",
+   "hs-stagger",
+   "hs-text-reveal",
+   "hs-tilt",
+   "hs-weight-shift"
+  ]
+ },
+ "classes_defined": 488,
+ "classes_used_anywhere": 328,
+ "pages": {
+  "essay": {
+   "slug": "essay",
+   "path": "examples/essay/index.html",
+   "bytes": 96082,
+   "title": "把论文读成地图",
+   "h1": "把论文读成地图",
+   "kicker": [
+    "随笔",
+    "读论文的方法"
+   ],
+   "nav": "随笔",
+   "description": "一篇随笔：把论文读成“问题、机制、证据、边界”四站的地图，用《Attention Is All You Need》试走一次，并提议一种笔记格式。",
+   "classes_used": 60,
+   "by_family": {
+    "navigation": 20,
+    "editorial": 22,
+    "research": 1,
+    "technical": 6,
+    "data": 0,
+    "media": 0,
+    "feedback": 1,
+    "spatial": 0,
+    "layout": 3,
+    "patterns": 6,
+    "motion": 1
+   },
+   "hs_names": [
+    "back-to-top",
+    "depth",
+    "draw",
+    "keys",
+    "progress"
+   ],
+   "js_modules": [
+    "hs-motion.js",
+    "hs-navigation.js",
+    "hs-reading.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-reading.js",
+    "hs-motion.js"
+   ],
+   "layouts": [
+    "L1"
+   ],
+   "lit_plates": 0,
+   "files_in_folder": 3,
+   "folder_bytes": 163421
+  },
+  "flagship": {
+   "slug": "flagship",
+   "path": "examples/flagship/index.html",
+   "bytes": 91517,
+   "title": "温度：一个除法如何改变整个分布",
+   "h1": "温度一个除法如何改变整个分布",
+   "kicker": [
+    "可操作的随笔",
+    "采样与校准"
+   ],
+   "nav": "温度",
+   "description": "一篇可操作的随笔：softmax 里的温度如何改变熵、采样、蒸馏与校准。所有数字来自随页附带的脚本。",
+   "classes_used": 148,
+   "by_family": {
+    "navigation": 26,
+    "editorial": 30,
+    "research": 16,
+    "technical": 15,
+    "data": 36,
+    "media": 5,
+    "feedback": 3,
+    "spatial": 0,
+    "layout": 11,
+    "patterns": 6,
+    "motion": 0
+   },
+   "hs_names": [
+    "back-to-top",
+    "lightbox",
+    "progress",
+    "toc"
+   ],
+   "js_modules": [
+    "hs-media.js",
+    "hs-navigation.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-reading.js",
+    "hs-motion.js",
+    "hs-data.js",
+    "hs-code.js",
+    "hs-media.js"
+   ],
+   "layouts": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "lit_plates": 2,
+   "files_in_folder": 8,
+   "folder_bytes": 184561
+  },
+  "interaction-lab": {
+   "slug": "interaction-lab",
+   "path": "examples/interaction-lab/index.html",
+   "bytes": 265912,
+   "title": "交互实验室：状态写在属性里，焦点总有去处",
+   "h1": "状态写在属性里，焦点总有去处",
+   "kicker": [
+    "交互实验室",
+    "html-style"
+   ],
+   "nav": "交互",
+   "description": "html-style 的全部交互状态与模式：每个演示都能直接操作，并附键盘映射、语义契约、触控行为与焦点规则。",
+   "classes_used": 135,
+   "by_family": {
+    "navigation": 35,
+    "editorial": 17,
+    "research": 1,
+    "technical": 0,
+    "data": 9,
+    "media": 17,
+    "feedback": 40,
+    "spatial": 8,
+    "layout": 8,
+    "patterns": 0,
+    "motion": 0
+   },
+   "hs_names": [
+    "back-to-top",
+    "carousel",
+    "compare",
+    "filter",
+    "floatnav",
+    "graph",
+    "hotspots",
+    "lightbox",
+    "panzoom",
+    "progress",
+    "reorder",
+    "stepper",
+    "table",
+    "tabs",
+    "toc",
+    "tooltips",
+    "validate",
+    "viewer3d"
+   ],
+   "js_modules": [
+    "hs-data.js",
+    "hs-feedback.js",
+    "hs-media.js",
+    "hs-navigation.js",
+    "hs-spatial.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-motion.js",
+    "hs-data.js",
+    "hs-code.js",
+    "hs-media.js",
+    "hs-feedback.js",
+    "hs-spatial.js"
+   ],
+   "layouts": [
+    "L1",
+    "L2"
+   ],
+   "lit_plates": 1,
+   "files_in_folder": 3,
+   "folder_bytes": 340977
+  },
+  "motion-lab": {
+   "slug": "motion-lab",
+   "path": "examples/motion-lab/index.html",
+   "bytes": 182862,
+   "title": "动效实验台",
+   "h1": "动效实验台每一段运动都能被触发、打断，也能被关闭",
+   "kicker": [
+    "实验台",
+    "Motion System"
+   ],
+   "nav": "动效",
+   "description": "html-style Motion System 的实验台：时长阶梯、缓动曲线与 L0–L5 各级动效都可以触发、打断和关闭，每台仪器写明用途、层级、所用 token、打断行为与减少动态时的表现。",
+   "classes_used": 99,
+   "by_family": {
+    "navigation": 29,
+    "editorial": 8,
+    "research": 1,
+    "technical": 5,
+    "data": 10,
+    "media": 8,
+    "feedback": 14,
+    "spatial": 4,
+    "layout": 7,
+    "patterns": 3,
+    "motion": 10
+   },
+   "hs_names": [
+    "back-to-top",
+    "lightbox",
+    "media",
+    "playback",
+    "progress",
+    "tabs",
+    "text-reveal",
+    "tilt",
+    "toc",
+    "validate"
+   ],
+   "js_modules": [
+    "hs-feedback.js",
+    "hs-media.js",
+    "hs-motion.js",
+    "hs-navigation.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-motion.js",
+    "hs-data.js",
+    "hs-media.js",
+    "hs-feedback.js"
+   ],
+   "layouts": [
+    "L2",
+    "L6"
+   ],
+   "lit_plates": 22,
+   "files_in_folder": 7,
+   "folder_bytes": 649275
+  },
+  "paper-notes": {
+   "slug": "paper-notes",
+   "path": "examples/paper-notes/index.html",
+   "bytes": 133532,
+   "title": "论文笔记：Adam 与它的一个反例",
+   "h1": "Adam: A Method for Stochastic Optimization",
+   "kicker": [
+    "论文笔记",
+    "随机优化"
+   ],
+   "nav": "论文笔记",
+   "description": "Kingma 与 Ba《Adam: A Method for Stochastic Optimization》（ICLR 2015）的阅读笔记：逐行读算法、推导偏差修正、用随页脚本做玩具复现，并复现 Reddi 等人 2018 年的不收敛反例。",
+   "classes_used": 128,
+   "by_family": {
+    "navigation": 26,
+    "editorial": 29,
+    "research": 21,
+    "technical": 14,
+    "data": 16,
+    "media": 0,
+    "feedback": 2,
+    "spatial": 0,
+    "layout": 7,
+    "patterns": 13,
+    "motion": 0
+   },
+   "hs_names": [
+    "back-to-top",
+    "predict",
+    "progress",
+    "toc"
+   ],
+   "js_modules": [
+    "hs-navigation.js",
+    "hs-reading.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-reading.js",
+    "hs-code.js"
+   ],
+   "layouts": [
+    "L1",
+    "L2"
+   ],
+   "lit_plates": 0,
+   "files_in_folder": 5,
+   "folder_bytes": 320903
+  },
+  "stress": {
+   "slug": "stress",
+   "path": "examples/stress/index.html",
+   "bytes": 481959,
+   "title": "压力测试：把最难排的真实内容交给 html-style",
+   "h1": "把最难排的真实内容交给 html-style，逐项记下它的表现",
+   "kicker": [
+    "压力测试",
+    "设计系统的边界条件"
+   ],
+   "nav": "",
+   "description": "十七个边界案例：超长标题、中英混排、长 URL、长代码、不可断的词、复杂公式、宽表、高密度图表、退化数据、空状态、极端数字、RTL 与打印。每个案例都在五种屏幕条件与打印模拟下实测，失败照实记录。",
+   "classes_used": 141,
+   "by_family": {
+    "navigation": 29,
+    "editorial": 32,
+    "research": 12,
+    "technical": 14,
+    "data": 39,
+    "media": 0,
+    "feedback": 4,
+    "spatial": 0,
+    "layout": 11,
+    "patterns": 0,
+    "motion": 0
+   },
+   "hs_names": [
+    "back-to-top",
+    "filter",
+    "progress",
+    "table",
+    "tabs",
+    "toc"
+   ],
+   "js_modules": [
+    "hs-data.js",
+    "hs-feedback.js",
+    "hs-navigation.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-reading.js",
+    "hs-data.js",
+    "hs-feedback.js",
+    "hs-code.js"
+   ],
+   "layouts": [
+    "L1",
+    "L2",
+    "L8"
+   ],
+   "lit_plates": 1,
+   "files_in_folder": 5,
+   "folder_bytes": 818716
+  },
+  "tutorial": {
+   "slug": "tutorial",
+   "path": "examples/tutorial/index.html",
+   "bytes": 210910,
+   "title": "从零写一个字节级 BPE 分词器",
+   "h1": "从零写一个字节级 BPE 分词器",
+   "kicker": [
+    "教程",
+    "分词器"
+   ],
+   "nav": "教程",
+   "description": "教程：只用 Python 标准库写一个字节级 BPE 分词器——训练、编码、解码、往返测试与命令行，每一步都附真实运行的输出，并复现一个会吞掉句点的 bug。",
+   "classes_used": 127,
+   "by_family": {
+    "navigation": 32,
+    "editorial": 27,
+    "research": 1,
+    "technical": 32,
+    "data": 16,
+    "media": 0,
+    "feedback": 8,
+    "spatial": 0,
+    "layout": 8,
+    "patterns": 3,
+    "motion": 0
+   },
+   "hs_names": [
+    "back-to-top",
+    "progress",
+    "table",
+    "toc"
+   ],
+   "js_modules": [
+    "hs-data.js",
+    "hs-navigation.js"
+   ],
+   "scripts": [
+    "html-style.js",
+    "hs-navigation.js",
+    "hs-reading.js",
+    "hs-code.js",
+    "hs-data.js"
+   ],
+   "layouts": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "lit_plates": 1,
+   "files_in_folder": 29,
+   "folder_bytes": 417960
+  }
+ },
+ "page_order": [
+  "flagship",
+  "essay",
+  "paper-notes",
+  "tutorial",
+  "motion-lab",
+  "interaction-lab",
+  "stress"
+ ],
+ "baseline": {
+  "feature": "`light-dark()` / `color-scheme`",
+  "support": "Widely（2024-05），123/120/17.5 / Widely（2022-01），81/96/13",
+  "verdict": "**采纳**；浏览器下限定为 Baseline 2024",
+  "source": "docs/research/engineering-research.md B4"
+ },
+ "layout_markers": [
+  {
+   "code": "L1",
+   "name": "随笔",
+   "classes": [
+    "hs-annotated"
+   ]
+  },
+  {
+   "code": "L2",
+   "name": "长文外壳",
+   "classes": [
+    "hs-shell--longform"
+   ]
+  },
+  {
+   "code": "L3",
+   "name": "滚动舞台",
+   "classes": [
+    "hs-scrolly"
+   ]
+  },
+  {
+   "code": "L4",
+   "name": "操作步骤",
+   "classes": [
+    "hs-steps"
+   ]
+  },
+  {
+   "code": "L5",
+   "name": "文档外壳",
+   "classes": [
+    "hs-shell--docs"
+   ]
+  },
+  {
+   "code": "L6",
+   "name": "工作台",
+   "classes": [
+    "hs-workbench"
+   ]
+  },
+  {
+   "code": "L7",
+   "name": "结论先行",
+   "classes": [
+    "hs-briefing"
+   ]
+  },
+  {
+   "code": "L8",
+   "name": "规格表",
+   "classes": [
+    "hs-spec"
+   ]
+  },
+  {
+   "code": "L9",
+   "name": "展览",
+   "classes": [
+    "hs-exhibit"
+   ]
+  },
+  {
+   "code": "L10",
+   "name": "编年",
+   "classes": [
+    "hs-chronicle"
+   ]
+  }
+ ],
+ "docs": {
+  "files": [
+   {
+    "path": "skills/html-style/NOTICE.md",
+    "bytes": 3189,
+    "lines": 27,
+    "han": 399,
+    "headings": 4
+   },
+   {
+    "path": "skills/html-style/README.md",
+    "bytes": 6067,
+    "lines": 83,
+    "han": 869,
+    "headings": 8
+   },
+   {
+    "path": "skills/html-style/SKILL.md",
+    "bytes": 12504,
+    "lines": 78,
+    "han": 2008,
+    "headings": 5
+   },
+   {
+    "path": "skills/html-style/references/components/data.md",
+    "bytes": 59931,
+    "lines": 550,
+    "han": 9535,
+    "headings": 24
+   },
+   {
+    "path": "skills/html-style/references/components/editorial.md",
+    "bytes": 40050,
+    "lines": 567,
+    "han": 6504,
+    "headings": 27
+   },
+   {
+    "path": "skills/html-style/references/components/feedback.md",
+    "bytes": 56141,
+    "lines": 559,
+    "han": 9277,
+    "headings": 26
+   },
+   {
+    "path": "skills/html-style/references/components/index.md",
+    "bytes": 34513,
+    "lines": 238,
+    "han": 4396,
+    "headings": 12
+   },
+   {
+    "path": "skills/html-style/references/components/media.md",
+    "bytes": 31572,
+    "lines": 403,
+    "han": 4897,
+    "headings": 19
+   },
+   {
+    "path": "skills/html-style/references/components/navigation.md",
+    "bytes": 53282,
+    "lines": 564,
+    "han": 8532,
+    "headings": 23
+   },
+   {
+    "path": "skills/html-style/references/components/research.md",
+    "bytes": 35907,
+    "lines": 505,
+    "han": 5341,
+    "headings": 28
+   },
+   {
+    "path": "skills/html-style/references/components/spatial.md",
+    "bytes": 38703,
+    "lines": 335,
+    "han": 6712,
+    "headings": 16
+   },
+   {
+    "path": "skills/html-style/references/components/technical.md",
+    "bytes": 32258,
+    "lines": 405,
+    "han": 4680,
+    "headings": 20
+   },
+   {
+    "path": "skills/html-style/references/content-system.md",
+    "bytes": 13121,
+    "lines": 134,
+    "han": 3362,
+    "headings": 13
+   },
+   {
+    "path": "skills/html-style/references/design/color.md",
+    "bytes": 24198,
+    "lines": 289,
+    "han": 2938,
+    "headings": 19
+   },
+   {
+    "path": "skills/html-style/references/design/evolution.md",
+    "bytes": 12767,
+    "lines": 121,
+    "han": 2540,
+    "headings": 14
+   },
+   {
+    "path": "skills/html-style/references/design/graphics-media.md",
+    "bytes": 18326,
+    "lines": 169,
+    "han": 2695,
+    "headings": 14
+   },
+   {
+    "path": "skills/html-style/references/design/layout.md",
+    "bytes": 18883,
+    "lines": 190,
+    "han": 2618,
+    "headings": 15
+   },
+   {
+    "path": "skills/html-style/references/design/philosophy.md",
+    "bytes": 13089,
+    "lines": 109,
+    "han": 2589,
+    "headings": 10
+   },
+   {
+    "path": "skills/html-style/references/design/tokens.md",
+    "bytes": 42083,
+    "lines": 586,
+    "han": 4627,
+    "headings": 37
+   },
+   {
+    "path": "skills/html-style/references/design/typography.md",
+    "bytes": 18056,
+    "lines": 179,
+    "han": 2488,
+    "headings": 17
+   },
+   {
+    "path": "skills/html-style/references/interaction.md",
+    "bytes": 43660,
+    "lines": 347,
+    "han": 7882,
+    "headings": 27
+   },
+   {
+    "path": "skills/html-style/references/layouts.md",
+    "bytes": 26670,
+    "lines": 266,
+    "han": 4187,
+    "headings": 17
+   },
+   {
+    "path": "skills/html-style/references/motion.md",
+    "bytes": 36317,
+    "lines": 293,
+    "han": 6284,
+    "headings": 16
+   },
+   {
+    "path": "skills/html-style/references/patterns.md",
+    "bytes": 30896,
+    "lines": 408,
+    "han": 4393,
+    "headings": 25
+   },
+   {
+    "path": "tests/README.md",
+    "bytes": 19904,
+    "lines": 121,
+    "han": 3343,
+    "headings": 6
+   },
+   {
+    "path": "tests/results.md",
+    "bytes": 1517,
+    "lines": 19,
+    "han": 88,
+    "headings": 1
+   }
+  ],
+  "count": 26,
+  "bytes": 723604,
+  "han": 113184
+ },
+ "gaps": {
+  "files": [
+   {
+    "path": "skills/html-style/references/components/data.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 11
+   },
+   {
+    "path": "skills/html-style/references/components/editorial.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 3
+   },
+   {
+    "path": "skills/html-style/references/components/feedback.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 8
+   },
+   {
+    "path": "skills/html-style/references/components/media.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 5
+   },
+   {
+    "path": "skills/html-style/references/components/navigation.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 8
+   },
+   {
+    "path": "skills/html-style/references/components/research.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 7
+   },
+   {
+    "path": "skills/html-style/references/components/spatial.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 6
+   },
+   {
+    "path": "skills/html-style/references/components/technical.md",
+    "sections": [
+     "实现现状与注意事项"
+    ],
+    "items": 4
+   },
+   {
+    "path": "skills/html-style/references/design/color.md",
+    "sections": [
+     "10. 已知缺口与设计边界"
+    ],
+    "items": 5
+   },
+   {
+    "path": "skills/html-style/references/design/graphics-media.md",
+    "sections": [
+     "12. 已知缺口"
+    ],
+    "items": 4
+   },
+   {
+    "path": "skills/html-style/references/design/layout.md",
+    "sections": [
+     "10. 已知缺口与设计边界"
+    ],
+    "items": 6
+   },
+   {
+    "path": "skills/html-style/references/design/typography.md",
+    "sections": [
+     "15. 已知缺口"
+    ],
+    "items": 3
+   }
+  ],
+  "total": 70
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "decision": "主题用 `light-dark()` 单源书写；主题只切换 `color-scheme`（`:root[data-theme]`、局部 `[data-theme]`、`.hs-plate--lit` 等）",
+   "rationale": "每个颜色只写一次，不存在两份需要同步的色表。未注册的自定义属性在使用处才解析 `light-dark()`，所以局部夜色岛屿自动取暗值；一旦用 `@property` 注册，值会在 `:root` 计算成固定颜色，岛屿失效。代价是浏览器下限为 `light-dark()` 可用（Baseline 2024）"
+  },
+  {
+   "id": "D2",
+   "decision": "减少动态时**保留时长**，把位移、缩放、错开归零，弹簧换成 standard（tokens.css 末尾两段覆写）",
+   "rationale": "状态变化变成同时长的淡化，读者仍能察觉“变了”；避免 `0ms` 过渡不触发 `transitionend`（`docs/research/motion-research.md` T6）和全局 `0.01ms` 写法关掉颜色反馈的问题（同文 P6）"
+  },
+  {
+   "id": "D3",
+   "decision": "等宽字体只用于代码",
+   "rationale": "拒绝 `docs/research/design-research.md` P14 提议的“等宽注释声部”：小号等宽标签是模板化痕迹，也会稀释“机器声部”的含义。单位、图号、读数改用无衬线 + `tabular-nums`"
+  },
+  {
+   "id": "D4",
+   "decision": "编号只给真实序列",
+   "rationale": "编号暗示顺序与完整性；滥用会让读者误以为可以跳读或有遗漏"
+  },
+  {
+   "id": "D5",
+   "decision": "代码块是纸面，终端是夜色",
+   "rationale": "`--color-code-surface` 取 `--color-surface`，保持浅色主题中正文与代码区的连续阅读感；夜色只留给终端（机器输出）和可操作发光板，让夜色本身成为明确信号"
+  },
+  {
+   "id": "D6",
+   "decision": "行长用 `em` 而不是 `ch`；默认 36em、中文 40em、longform/docs 外壳 44em",
+   "rationale": "`ch` 是数字 0 的宽度，与汉字宽度无关；`em` 直接对应字身宽，在宽屏带目录栏的外壳下也能给正文留出舒适阅读宽度"
+  },
+  {
+   "id": "D7",
+   "decision": "类别色错开明度",
+   "rationale": "五个基准色相若等明度，色觉模拟下玫瑰与青绿几乎重合；错开后最差 ΔE_ok 为 11.9（浅）/ 10.7（深），见 [color.md](color.md) §5"
+  },
+  {
+   "id": "D8",
+   "decision": "中文字体放在系统 Latin 字体之前，且不下载中文网字",
+   "rationale": "防止系统 Latin 字体抢先渲染汉字与全角标点；中文字体子集动辄上百 KB，系统黑体/宋体已足够"
+  },
+  {
+   "id": "D9",
+   "decision": "窄屏不隐藏侧注，改为紧随段落的内联块",
+   "rationale": "Tufte CSS 窄屏隐藏侧注的做法被 Gwern 批评为“defeats the point”；信息不能因为屏幕变窄而消失"
+  },
+  {
+   "id": "D10",
+   "decision": "打印是一等输出",
+   "rationale": "学术与课程内容的打印重要性高；`print.css` 把发光板改成纸面、展开折叠内容、打印外链 URL"
+  },
+  {
+   "id": "D11",
+   "decision": "token 分私有原语层与公共语义层",
+   "rationale": "原语（`--scheme-*`、`--palette-*`、`--hue-*`、`--data-cat-*`、`--data-cool-*`、`--shadow-ink-*`、`--scrim-*`）只描述“是什么颜色”，语义层描述“做什么用”；组件只认语义名，换色不改组件"
+  }
+ ],
+ "case_sources": {
+  "lightbox": {
+   "path": "references/components/media.md",
+   "phrase": "data-hs=\"lightbox\"",
+   "present": true
+  },
+  "faint": {
+   "path": "references/design/color.md",
+   "phrase": "`--color-text-faint` 仅用于装饰",
+   "present": true
+  },
+  "check": {
+   "path": "references/design/color.md",
+   "phrase": "scripts/contrast.py --verify references/design/color.md",
+   "present": true
+  },
+  "container": {
+   "path": "references/design/layout.md",
+   "phrase": "绝大多数组件响应视口媒体查询",
+   "present": true
+  },
+  "stacked": {
+   "path": "references/components/data.md",
+   "phrase": "误差条不画在堆叠柱上",
+   "present": true
+  }
+ },
+ "notice": {
+  "refs": [
+   "assets/fonts/",
+   "assets/fonts/LICENSE-jetbrains-mono-OFL.txt",
+   "assets/fonts/LICENSE-newsreader-OFL.txt",
+   "assets/fonts/LICENSE-outfit-OFL.txt",
+   "assets/fonts/jetbrains-mono-latin-wght.woff2",
+   "assets/fonts/newsreader-latin-wght-italic.woff2",
+   "assets/fonts/newsreader-latin-wght.woff2",
+   "assets/fonts/outfit-latin-wght.woff2"
+  ],
+  "missing": []
+ },
+ "shared": {
+  "presence": {
+   "hs-kicker": [
+    "flagship",
+    "essay",
+    "paper-notes",
+    "tutorial",
+    "motion-lab",
+    "interaction-lab",
+    "stress"
+   ],
+   "hs-title": [
+    "flagship",
+    "tutorial",
+    "interaction-lab",
+    "stress"
+   ],
+   "hs-dek": [
+    "flagship",
+    "essay",
+    "paper-notes",
+    "tutorial",
+    "motion-lab",
+    "interaction-lab",
+    "stress"
+   ],
+   "hs-meta": [
+    "flagship",
+    "paper-notes",
+    "tutorial",
+    "interaction-lab",
+    "stress"
+   ],
+   "hs-doc-head": [
+    "tutorial",
+    "stress"
+   ],
+   "hs-cover": [
+    "flagship",
+    "motion-lab",
+    "interaction-lab"
+   ],
+   "hs-toc": [
+    "flagship",
+    "paper-notes",
+    "tutorial",
+    "motion-lab",
+    "interaction-lab",
+    "stress"
+   ],
+   "hs-pager": [
+    "flagship",
+    "essay",
+    "paper-notes",
+    "tutorial"
+   ],
+   "hs-summary": [
+    "flagship",
+    "paper-notes"
+   ]
+  },
+  "core": [
+   "hs-back-to-top",
+   "hs-brand",
+   "hs-brand__mark",
+   "hs-brand__sub",
+   "hs-command-trigger",
+   "hs-command-trigger__label",
+   "hs-dek",
+   "hs-footer",
+   "hs-footer__colophon",
+   "hs-footer__inner",
+   "hs-header",
+   "hs-header__inner",
+   "hs-header__tools",
+   "hs-icon-button",
+   "hs-kicker",
+   "hs-nav",
+   "hs-progress",
+   "hs-skip",
+   "hs-toggle"
+  ],
+  "core_by_family": {
+   "navigation": 17,
+   "editorial": 2,
+   "research": 0,
+   "technical": 0,
+   "data": 0,
+   "media": 0,
+   "feedback": 0,
+   "spatial": 0,
+   "layout": 0,
+   "patterns": 0,
+   "motion": 0
+  },
+  "jaccard": {
+   "flagship|essay": 0.284,
+   "flagship|paper-notes": 0.577,
+   "flagship|tutorial": 0.495,
+   "flagship|motion-lab": 0.247,
+   "flagship|interaction-lab": 0.263,
+   "flagship|stress": 0.562,
+   "essay|paper-notes": 0.343,
+   "essay|tutorial": 0.29,
+   "essay|motion-lab": 0.161,
+   "essay|interaction-lab": 0.161,
+   "essay|stress": 0.272,
+   "paper-notes|tutorial": 0.441,
+   "paper-notes|motion-lab": 0.182,
+   "paper-notes|interaction-lab": 0.212,
+   "paper-notes|stress": 0.528,
+   "tutorial|motion-lab": 0.277,
+   "tutorial|interaction-lab": 0.33,
+   "tutorial|stress": 0.497,
+   "motion-lab|interaction-lab": 0.36,
+   "motion-lab|stress": 0.25,
+   "interaction-lab|stress": 0.308
+  },
+  "jaccard_mean": 0.335,
+  "jaccard_min": [
+   "essay|motion-lab",
+   0.161
+  ],
+  "jaccard_max": [
+   "flagship|paper-notes",
+   0.577
+  ],
+  "only_one_page": 159
+ },
+ "drift": {
+  "faint_listed_in_color_md": [],
+  "faint_rules": [
+   {
+    "file": "assets/css/components/data.css",
+    "selector": ".hs-table th button::after"
+   },
+   {
+    "file": "assets/css/components/data.css",
+    "selector": ".hs-no::before"
+   },
+   {
+    "file": "assets/css/components/editorial.css",
+    "selector": ".hs-cite::before"
+   },
+   {
+    "file": "assets/css/components/editorial.css",
+    "selector": ".hs-cite::after"
+   },
+   {
+    "file": "assets/css/components/feedback.css",
+    "selector": ".hs-state[data-state=\"empty\"] .hs-state__title::before"
+   },
+   {
+    "file": "assets/css/components/navigation.css",
+    "selector": ".hs-breadcrumb li + li::before"
+   },
+   {
+    "file": "assets/css/components/navigation.css",
+    "selector": ".hs-pagination span[aria-disabled]"
+   },
+   {
+    "file": "assets/css/components/technical.css",
+    "selector": ".hs-tree [data-type=\"dir\"] > :is(span, summary)::after"
+   }
+  ],
+  "tokens_md_missing": [],
+  "notice_missing": []
+ },
+ "repo_checks": {
+  "scripts": [
+   "scripts/build.mjs",
+   "scripts/check.py",
+   "scripts/contrast.py",
+   "scripts/datafill.py",
+   "scripts/export.py",
+   "scripts/gen_token_catalog.py",
+   "scripts/pagelib.py",
+   "scripts/release-denylist.txt",
+   "scripts/run_browser.mjs",
+   "scripts/section.py",
+   "scripts/tokenlib.py"
+  ],
+  "tests": [
+   "tests/audit.mjs",
+   "tests/build_test.mjs",
+   "tests/datafill_test.py",
+   "tests/depth_test.mjs",
+   "tests/export_test.py",
+   "tests/pagelib_test.py"
+  ],
+  "tokens_header_claims_check": true
+ },
+ "stack": {
+  "order": [
+   "tokens",
+   "reset",
+   "base",
+   "layout",
+   "components",
+   "patterns",
+   "motion",
+   "page",
+   "utilities",
+   "print"
+  ],
+  "layers": [
+   {
+    "name": "tokens",
+    "note": "唯一的数值来源：颜色、字体、尺寸、间距、圆角、阴影、层级、时长与缓动",
+    "files": [
+     {
+      "path": "assets/css/tokens.css",
+      "bytes": 27001,
+      "gzip": 7849,
+      "rules": 8,
+      "classes": 0,
+      "custom_props": 345
+     }
+    ],
+    "bytes": 27001,
+    "gzip": 7849,
+    "rules": 8,
+    "classes": 0
+   },
+   {
+    "name": "reset",
+    "note": "去掉浏览器默认样式，保留 hidden=\"until-found\"",
+    "files": [
+     {
+      "path": "assets/css/base/reset.css",
+      "bytes": 1143,
+      "gzip": 580,
+      "rules": 14,
+      "classes": 0,
+      "custom_props": 0
+     }
+    ],
+    "bytes": 1143,
+    "gzip": 580,
+    "rules": 14,
+    "classes": 0
+   },
+   {
+    "name": "base",
+    "note": "本地字体、正文排印、标题、链接、代码与公式的默认外观",
+    "files": [
+     {
+      "path": "assets/css/base/fonts.css",
+      "bytes": 2070,
+      "gzip": 573,
+      "rules": 4,
+      "classes": 0,
+      "custom_props": 0
+     },
+     {
+      "path": "assets/css/base/base.css",
+      "bytes": 10517,
+      "gzip": 3091,
+      "rules": 77,
+      "classes": 22,
+      "custom_props": 0
+     }
+    ],
+    "bytes": 12587,
+    "gzip": 3664,
+    "rules": 81,
+    "classes": 22
+   },
+   {
+    "name": "layout",
+    "note": "文章通道网格、外壳、布局原语与 L1–L10 构图",
+    "files": [
+     {
+      "path": "assets/css/layout/layout.css",
+      "bytes": 11536,
+      "gzip": 2847,
+      "rules": 87,
+      "classes": 46,
+      "custom_props": 9
+     }
+    ],
+    "bytes": 11536,
+    "gzip": 2847,
+    "rules": 87,
+    "classes": 46
+   },
+   {
+    "name": "components",
+    "note": "八个组件族：导航、编辑、研究、技术、数据、媒体、反馈、空间",
+    "files": [
+     {
+      "path": "assets/css/components/navigation.css",
+      "bytes": 32516,
+      "gzip": 6325,
+      "rules": 192,
+      "classes": 55,
+      "custom_props": 5
+     },
+     {
+      "path": "assets/css/components/editorial.css",
+      "bytes": 22720,
+      "gzip": 5014,
+      "rules": 162,
+      "classes": 60,
+      "custom_props": 9
+     },
+     {
+      "path": "assets/css/components/research.css",
+      "bytes": 15124,
+      "gzip": 3140,
+      "rules": 106,
+      "classes": 29,
+      "custom_props": 3
+     },
+     {
+      "path": "assets/css/components/technical.css",
+      "bytes": 15355,
+      "gzip": 3420,
+      "rules": 114,
+      "classes": 36,
+      "custom_props": 4
+     },
+     {
+      "path": "assets/css/components/data.css",
+      "bytes": 24570,
+      "gzip": 6027,
+      "rules": 186,
+      "classes": 59,
+      "custom_props": 6
+     },
+     {
+      "path": "assets/css/components/media.css",
+      "bytes": 15228,
+      "gzip": 3693,
+      "rules": 95,
+      "classes": 44,
+      "custom_props": 2
+     },
+     {
+      "path": "assets/css/components/feedback.css",
+      "bytes": 36303,
+      "gzip": 7210,
+      "rules": 211,
+      "classes": 56,
+      "custom_props": 10
+     },
+     {
+      "path": "assets/css/components/spatial.css",
+      "bytes": 9840,
+      "gzip": 3005,
+      "rules": 56,
+      "classes": 17,
+      "custom_props": 0
+     }
+    ],
+    "bytes": 171656,
+    "gzip": 37834,
+    "rules": 1122,
+    "classes": 356
+   },
+   {
+    "name": "patterns",
+    "note": "组件的组合：论证主线、主张卡、先预测后揭示、可探索模型等",
+    "files": [
+     {
+      "path": "assets/css/patterns/patterns.css",
+      "bytes": 9130,
+      "gzip": 2349,
+      "rules": 56,
+      "classes": 28,
+      "custom_props": 1
+     }
+    ],
+    "bytes": 9130,
+    "gzip": 2349,
+    "rules": 56,
+    "classes": 28
+   },
+   {
+    "name": "motion",
+    "note": "动效工具类与按动效状态门控的过渡",
+    "files": [
+     {
+      "path": "assets/css/motion/motion.css",
+      "bytes": 8474,
+      "gzip": 2750,
+      "rules": 54,
+      "classes": 18,
+      "custom_props": 1
+     }
+    ],
+    "bytes": 8474,
+    "gzip": 2750,
+    "rules": 54,
+    "classes": 18
+   },
+   {
+    "name": "page",
+    "note": "页面自己的 <style>@layer page { … }，只能用语义 token",
+    "files": [],
+    "bytes": 0,
+    "gzip": 0,
+    "rules": 0,
+    "classes": 0
+   },
+   {
+    "name": "utilities",
+    "note": "少量显式工具类，在页面层之后",
+    "files": [
+     {
+      "path": "assets/css/utilities.css",
+      "bytes": 1583,
+      "gzip": 631,
+      "rules": 20,
+      "classes": 20,
+      "custom_props": 0
+     }
+    ],
+    "bytes": 1583,
+    "gzip": 631,
+    "rules": 20,
+    "classes": 20
+   },
+   {
+    "name": "print",
+    "note": "打印：浅色纸面、展开折叠内容、隐藏界面与浮层",
+    "files": [
+     {
+      "path": "assets/css/print.css",
+      "bytes": 6393,
+      "gzip": 2343,
+      "rules": 48,
+      "classes": 60,
+      "custom_props": 2
+     }
+    ],
+    "bytes": 6393,
+    "gzip": 2343,
+    "rules": 48,
+    "classes": 60
+   }
+  ],
+  "imports": 17,
+  "page_layer_blocks": {
+   "essay": 1,
+   "flagship": 1,
+   "interaction-lab": 1,
+   "motion-lab": 1,
+   "paper-notes": 1,
+   "stress": 1,
+   "tutorial": 1
+  },
+  "js": [
+   {
+    "path": "assets/js/hs-code.js",
+    "bytes": 10051,
+    "gzip": 4017,
+    "registers": []
+   },
+   {
+    "path": "assets/js/hs-data.js",
+    "bytes": 76727,
+    "gzip": 24326,
+    "registers": [
+     "table"
+    ]
+   },
+   {
+    "path": "assets/js/hs-feedback.js",
+    "bytes": 33745,
+    "gzip": 10580,
+    "registers": [
+     "tooltips",
+     "validate",
+     "filter",
+     "stepper"
+    ]
+   },
+   {
+    "path": "assets/js/hs-media.js",
+    "bytes": 20543,
+    "gzip": 6786,
+    "registers": [
+     "lightbox",
+     "carousel",
+     "compare",
+     "hotspots",
+     "media"
+    ]
+   },
+   {
+    "path": "assets/js/hs-motion.js",
+    "bytes": 17802,
+    "gzip": 5843,
+    "registers": [
+     "reveal",
+     "text-reveal",
+     "draw",
+     "playback",
+     "tilt",
+     "scrolly"
+    ]
+   },
+   {
+    "path": "assets/js/hs-navigation.js",
+    "bytes": 42012,
+    "gzip": 14101,
+    "registers": [
+     "toc",
+     "floatnav",
+     "tabs",
+     "back-to-top",
+     "progress",
+     "command"
+    ]
+   },
+   {
+    "path": "assets/js/hs-reading.js",
+    "bytes": 18074,
+    "gzip": 6069,
+    "registers": [
+     "keys",
+     "depth",
+     "predict"
+    ]
+   },
+   {
+    "path": "assets/js/hs-spatial.js",
+    "bytes": 61737,
+    "gzip": 20072,
+    "registers": [
+     "panzoom",
+     "viewer3d",
+     "graph",
+     "reorder"
+    ]
+   },
+   {
+    "path": "assets/js/html-style.js",
+    "bytes": 38945,
+    "gzip": 12885,
+    "registers": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,104 @@
+/* html-style · print — paper is a first-class output.
+   Light scheme, no chrome, expanded disclosures, margin notes inline,
+   lit plates rendered as paper, URLs printed for external links. */
+@layer print {
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  @page :first { margin-top: 14mm; }
+
+  @media print {
+    html, body { background: var(--color-surface) !important; }
+    body { font-size: var(--text-print); line-height: var(--leading-print); }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Chrome and controls */
+    .hs-header, .hs-footer nav, .hs-skip, .hs-back-to-top, .hs-floatnav, .hs-toaster, .hs-command,
+    .hs-copy, .hs-code__actions, .hs-viewport__controls, .hs-viewport__hint, .hs-carousel__nav,
+    .hs-explorable__controls, .hs-explorable__presets, .hs-transport, .hs-table-tools, .hs-anchor,
+    .hs-rail, [data-print="hide"], button:not(.hs-thumb) { display: none !important; }
+    /* Keep sortable table header text visible on paper; hide only the sort arrow glyph. */
+    .hs-table th button { display: inline !important; margin: 0; padding: 0; min-height: 0; }
+    .hs-table th button::after { display: none !important; }
+
+    /* Overlays open at print time (lightbox, modal, drawer, command menu, footnote preview,
+       tooltip) would sit on top of the first page and cover the text, with a scrim over the
+       rest. Paper gets the page itself: every dialog and popover is left out, open or not, and
+       so is its backdrop. A dialog or popover meant to print belongs in the page as a plain
+       element instead. */
+    dialog, [popover] { display: none !important; }
+    dialog::backdrop, [popover]::backdrop { display: none !important; background: none !important; }
+
+    /* Layout: single column, full width */
+    .hs-shell { display: block; width: auto; }
+    .hs-article { display: block; }
+    .hs-article > *, .hs-band > * { max-width: none; }
+    .hs-annotated { display: block; }
+    .hs-sidenote, .hs-margin {
+      display: block;
+      margin: 0.4em 0 0.8em;
+      padding: 0.3em 0 0.3em 0.8em;
+      border-inline-start: var(--border-print-note) solid var(--color-line);
+      background: none;
+      font-size: var(--text-print-note);
+    }
+
+    /* Surfaces: every theme-switched block prints as paper */
+    [data-theme], .hs-plate--lit, .hs-terminal, .hs-viewport, .hs-lightbox { color-scheme: light !important; }
+    .hs-plate--lit::before { display: none; }
+    .hs-plate, .hs-plate--lit, .hs-viewport, .hs-terminal, .hs-code, .hs-block, .hs-callout, .hs-summary, .hs-setup {
+      background: var(--color-surface) !important;
+      border: var(--border-print) solid var(--color-line) !important;
+      box-shadow: none !important;
+    }
+    .hs-viewport { min-block-size: 0; }
+    .hs-viewport__stage > canvas { display: none; }
+
+    /* Breaks */
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    p, li, dd { orphans: 3; widows: 3; }
+    figure, pre, table, .hs-plate, .hs-block, .hs-callout, .hs-equation, .hs-code, .hs-kpis, .hs-setup, .hs-steps > li, .hs-api, .hs-debug, .hs-claim-card { break-inside: avoid; page-break-inside: avoid; }
+    .hs-table-wrap, .hs-code pre, .hs-terminal pre, .hs-output pre, .hs-algorithm ol { overflow: visible !important; max-block-size: none !important; }
+    /* Code and pseudocode wrap on paper: lines keep their numbers, long lines continue on the next row. */
+    .hs-code pre, .hs-terminal pre, .hs-output pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hs-code code { min-inline-size: 0 !important; }
+    .hs-code .hs-line, .hs-algorithm li { min-inline-size: 0 !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+    /* Tables fit the paper width: no minimum width, every cell may wrap, smaller type. */
+    .hs-table-wrap > table { min-inline-size: 0 !important; inline-size: 100%; }
+    .hs-table { font-size: var(--text-print-note); }
+    .hs-table :is(td, th, caption):not(.hs-dec) { white-space: normal !important; overflow-wrap: anywhere; }
+    .hs-table :is(td, th) { padding: var(--space-1); }
+    .hs-table thead { display: table-header-group; position: static; }
+    .hs-table thead th, .hs-table--freeze tr > :first-child { position: static; box-shadow: none; }
+    /* Display math is never a scroll box on paper; a formula wider than the column runs into the
+       page margin instead of being cut at the box edge. Split very long formulas (.hs-derivation). */
+    math[display="block"] { overflow: visible !important; }
+    math:not([display="block"]) { overflow: visible !important; max-inline-size: none !important; }
+    /* Horizontal media strips become a wrapped grid on paper: every slide and every
+       timeline entry prints, none is cut at the page edge. */
+    .hs-carousel__track, .hs-vtimeline { grid-auto-flow: row !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)) !important; grid-auto-columns: auto !important; overflow: visible !important; }
+    .hs-carousel__track > *, .hs-vtimeline > li { break-inside: avoid; }
+    /* A chart that scrolls on screen is scaled to the paper width in print (no hidden part). */
+    .hs-chart__canvas--scroll { overflow: visible !important; }
+    .hs-chart__canvas--scroll > svg { min-inline-size: 0 !important; --hs-k: 1 !important; }
+    /* Predict-then-reveal prints the answer (the screen hides it until the reader chooses). */
+    .hs-predict .hs-predict__reveal { display: block; }
+
+    /* Links */
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-line-strong); }
+    .hs-article a[href^="http"]:not(.hs-cite):not(.hs-noteref)::after {
+      content: " ⟨" attr(href) "⟩";
+      font-size: 0.8em;
+      color: var(--color-text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Disclosures print open (JS also opens <details> on beforeprint) */
+    details > :not(summary) { display: block !important; }
+    .hs-accordion details::details-content { block-size: auto !important; content-visibility: visible !important; }
+
+    /* Motion never prints mid-state */
+    .hs-reveal { opacity: 1 !important; translate: none !important; }
+    .hs-draw { stroke-dashoffset: 0 !important; }
+    .hs-text-reveal > span { opacity: 1 !important; clip-path: none !important; translate: none !important; }
+    * { animation: none !important; transition: none !important; }
+  }
+}

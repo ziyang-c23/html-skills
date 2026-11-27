@@ -1,0 +1,148 @@
+/* html-style · patterns — compositions of components that encode reading tasks.
+   Argument spine · Claim–evidence card · Evidence trace · Source pair (original ↔ reading) ·
+   Predict-then-reveal · Worked example → exercise · Decision record · Layered reading ·
+   Storyboard fallback · Explorable (lit plate + controls + readout) */
+@layer patterns {
+
+  /* ---- Argument spine: problem → mechanism → evidence → limits ------------- */
+  .hs-spine { list-style: none; padding: 0; display: grid; gap: 0; counter-reset: hs-spine; }
+  .hs-spine > li {
+    counter-increment: hs-spine;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--hs-spine-w, 6.5rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-4) 0;
+    border-top: var(--border-hairline) solid var(--color-line-subtle);
+  }
+  .hs-spine > li:first-child { border-top: var(--border-rule) solid var(--color-text-strong); }
+  .hs-spine__role { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .hs-spine__role::before { content: counter(hs-spine) " "; color: var(--color-text-muted); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
+  .hs-spine__text { color: var(--color-text-strong); }
+  .hs-spine__text a { font-size: var(--text-sm); margin-inline-start: var(--space-2); }
+  .hs-spine > li[data-role="limits"] .hs-spine__role { color: var(--color-warning); }
+  @media (max-width: 479.98px) { .hs-spine > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
+
+  /* ---- Claim–evidence card ------------------------------------------------- */
+  .hs-claim-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    --hs-surface: var(--color-surface);
+    border: var(--border-hairline) solid var(--color-line-subtle);
+  }
+  .hs-claim-card__claim { font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.5; color: var(--color-text-strong); }
+  .hs-claim-card .hs-slots { font-size: var(--text-sm); }
+  .hs-evidence-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .hs-evidence-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2rem;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-well);
+    color: var(--color-text-strong);
+    font-size: var(--text-xs);
+    text-decoration: none;
+  }
+  .hs-evidence-links a:hover { background: var(--color-accent-quiet); }
+  /* Evidence trace: the object a claim points to lights up while the claim is focused */
+  [data-hs-traced] { outline: var(--border-strong) solid var(--color-accent); outline-offset: 6px; border-radius: var(--radius-sm); transition: outline-color var(--duration-state) var(--ease-standard); }
+
+  /* ---- Source pair: the original on one side, the reading on the other ----- */
+  .hs-source-pair { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .hs-source-pair__original {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-well);
+    font-family: var(--font-serif);
+    font-size: 0.98em;
+    color: var(--color-text);
+  }
+  .hs-source-pair__original::before { content: attr(data-label); display: block; margin-bottom: var(--space-2); color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-xs); }
+  .hs-source-pair__reading > * + * { margin-top: var(--space-3); }
+  @media (min-width: 1024px) { .hs-source-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); } }
+
+  /* ---- Predict, then reveal ----------------------------------------------- */
+  .hs-predict { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .hs-predict.hs-plate { padding: var(--space-5) var(--space-6); }
+  .hs-predict__options { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .hs-predict__options .hs-chip {
+    inline-size: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-2) var(--space-3);
+    line-height: var(--leading-snug);
+  }
+  @media (min-width: 768px) {
+    .hs-predict__options {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+  /* Without JS the answer is simply shown and the choice buttons stay hidden; once the component
+     is live (html-style.js sets data-hs-ready) the answer waits for a choice. Never put `hidden`
+     on .hs-predict__reveal: that would hide the answer from no-JS readers and from print. */
+  .hs-predict:not([data-hs-ready]) .hs-predict__options { display: none; }
+  @media not print {
+    .hs-predict[data-hs-ready]:not([data-state="revealed"]) .hs-predict__reveal { display: none; }
+  }
+  .hs-predict__verdict:empty { display: none; }
+  .hs-predict[data-state="revealed"] .hs-predict__options .hs-chip:not([aria-pressed="true"]) { opacity: 0.55; }
+  .hs-predict__verdict { font-weight: var(--weight-semibold); }
+  .hs-predict__verdict[data-correct="true"] { color: var(--color-success); }
+  .hs-predict__verdict[data-correct="false"] { color: var(--color-warning); }
+
+  /* ---- Worked example → exercise ------------------------------------------- */
+  .hs-exercise { padding: var(--space-5) var(--space-6); border: var(--border-rule) solid var(--color-accent); border-radius: var(--radius-lg); }
+  .hs-exercise > * + * { margin-top: var(--space-3); }
+  .hs-exercise__label { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .hs-solution > summary { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .hs-solution[open] > summary { margin-bottom: var(--space-3); }
+
+  /* ---- Decision record (ADR) ----------------------------------------------- */
+  .hs-adr { display: grid; gap: 0; border-top: var(--border-rule) solid var(--color-text-strong); }
+  .hs-adr > section { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-bottom: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-adr h3 { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: var(--weight-medium); }
+  .hs-adr__status { justify-self: start; }
+  @media (min-width: 768px) { .hs-adr > section { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-6); } }
+
+  /* ---- Layered reading: skim / read / deep ---------------------------------- */
+  [data-depth-control] { display: inline-flex; }
+  @media not print { /* paper gets every layer, whatever depth the reader chose on screen */
+    [data-depth="skim"] [data-layer="read"], [data-depth="skim"] [data-layer="deep"], [data-depth="read"] [data-layer="deep"] { display: none; }
+  }
+  [data-layer="deep"] { border-inline-start: var(--border-strong) solid var(--color-accent-container); padding-inline-start: var(--space-4); }
+  /* A folded layer's note (hs-reading.js, layers marked data-fold): shown only while its layer is hidden. */
+  .hs-fold-note { display: none; }
+  @media not print {
+    [data-depth="skim"] .hs-fold-note:is([data-for-layer="read"], [data-for-layer="deep"]), [data-depth="read"] .hs-fold-note[data-for-layer="deep"] {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+      margin-block: var(--space-3); padding-inline-start: var(--space-4);
+      border-inline-start: var(--border-strong) dashed var(--color-accent-container);
+      font-size: var(--text-sm); color: var(--color-text-muted);
+    }
+  }
+
+  /* ---- Storyboard fallback: every dynamic state as a static, printable frame --- */
+  .hs-storyboard { list-style: none; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); counter-reset: hs-frame; }
+  .hs-storyboard > li { counter-increment: hs-frame; display: grid; gap: var(--space-2); margin: 0; padding: 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+  .hs-storyboard > li::before { content: counter(hs-frame); color: var(--color-accent); font-weight: var(--weight-semibold); }
+  .hs-storyboard__frame { border-radius: var(--radius-md); background: var(--color-surface); border: var(--border-hairline) solid var(--color-line-subtle); overflow: hidden; }
+
+  /* ---- Explorable: lit plate + controls + readout bound to one model ---------- */
+  .hs-explorable { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .hs-explorable__controls { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: end; }
+  .hs-explorable__readout { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .hs-explorable__readout b { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-explorable__presets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+  /* Inline reactive number in prose */
+  .hs-var { color: var(--color-accent); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .hs-var[data-hs-scrub] { cursor: ew-resize; border-bottom: var(--border-hairline) dashed var(--color-accent); touch-action: none; }
+}

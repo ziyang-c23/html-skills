@@ -1,0 +1,272 @@
+/* html-style · components/technical
+   Code block (lang · file · line numbers · highlight · diff · copy) · Inline code (base) ·
+   Syntax tokens · Terminal · Execution output · File tree · API reference ·
+   Parameter table · Step procedure · Checkpoint · Debugging example ·
+   Diagram primitives (architecture / flow / workflow SVG classes) */
+@layer components {
+
+  /* ---- Code block ------------------------------------------------------------ */
+  .hs-code {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: var(--border-hairline) solid var(--color-line-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--color-code-surface);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .hs-code__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.5rem;
+    margin: 0;
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+    border-bottom: var(--border-hairline) solid var(--color-line-subtle);
+    background: var(--color-surface-well);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    max-width: none;
+  }
+  .hs-code__file { color: var(--color-text-strong); font-family: var(--font-mono); font-size: var(--text-code-sm); overflow-wrap: anywhere; }
+  .hs-code__lang { color: var(--color-text-muted); }
+  .hs-code__file + .hs-code__lang::before { content: ""; display: inline-block; inline-size: 1px; block-size: 0.9em; margin-inline-end: var(--space-3); background: var(--color-line); vertical-align: -0.1em; }
+  .hs-code__actions { display: flex; gap: var(--space-1); margin-inline-start: auto; }
+  .hs-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2rem;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+  }
+  .hs-copy:hover { background: var(--color-accent-wash); color: var(--color-text-strong); }
+  .hs-copy[data-state="done"] { color: var(--color-success); }
+  .hs-copy[data-state="error"] { color: var(--color-danger); }
+  /* Intent-revealed secondary action on fine pointers; always visible on touch, keyboard focus, active feedback, and no-JS */
+  @media (hover: hover) and (pointer: fine) {
+    :root.hs-js :is(.hs-code, .hs-terminal) .hs-copy { opacity: 0; }
+    :root.hs-js :is(.hs-code, .hs-terminal):is(:hover, :focus-within) .hs-copy,
+    :root.hs-js :is(.hs-code, .hs-terminal) .hs-copy:is(:focus-visible, [data-state="done"], [data-state="error"]) { opacity: 1; }
+  }
+  .hs-code pre {
+    margin: 0;
+    padding: var(--space-4) 0;
+    overflow-x: auto;
+    color: var(--color-code-text);
+    font-size: var(--text-code);
+    line-height: var(--leading-code);
+    scrollbar-width: thin;
+  }
+  .hs-code pre:focus-visible { outline-offset: -3px; }
+  .hs-code code { display: block; min-inline-size: max-content; padding-inline: var(--space-5); font-size: inherit; background: none; }
+  .hs-code[data-wrap] pre { white-space: pre-wrap; }
+  .hs-code[data-wrap] code { min-inline-size: 0; overflow-wrap: anywhere; }
+  .hs-code[data-max] pre { max-block-size: var(--hs-code-max, 26rem); overflow-y: auto; }
+
+  /* Lines: <span class="hs-line"> per line (JS adds them when data-lines is set) */
+  .hs-code .hs-line { display: block; position: relative; padding-inline: var(--space-5); margin-inline: calc(-1 * var(--space-5)); }
+  .hs-code[data-lines] code { counter-reset: hs-line var(--hs-line-start, 0); padding-inline-start: 0; }
+  /* before hs-code.js wraps the lines (or without JS) the text keeps its normal inset */
+  :root:not(.hs-js) .hs-code[data-lines] code, .hs-code[data-lines]:not([data-hs-ready]) code:not(:has(.hs-line)) { padding-inline-start: var(--space-5); }
+  .hs-code[data-lines] .hs-line { counter-increment: hs-line; padding-inline-start: 3.6rem; margin-inline-start: 0; }
+  .hs-code[data-lines] .hs-line::before {
+    content: counter(hs-line);
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: 2.6rem;
+    color: var(--color-code-line-number);
+    text-align: end;
+    user-select: none;
+  }
+  .hs-code .hs-line[data-mark] { background: var(--color-code-highlight); box-shadow: inset 2px 0 var(--color-accent); }
+  :dir(rtl) .hs-code .hs-line[data-mark] { box-shadow: inset -2px 0 var(--color-accent); }
+  .hs-code .hs-line[data-diff="+"] { background: var(--color-code-inserted); }
+  .hs-code .hs-line[data-diff="-"] { background: var(--color-code-deleted); }
+  .hs-code .hs-line[data-diff="+"] .hs-diff-mark { color: var(--color-success); font-weight: var(--weight-semibold); }
+  .hs-code .hs-line[data-diff="-"] .hs-diff-mark { color: var(--color-danger); font-weight: var(--weight-semibold); }
+
+  /* Syntax tokens (hand-written or emitted by hs-code.js; every token ≥ 5.4:1) */
+  .tok-k { color: var(--color-code-keyword); font-weight: var(--weight-medium); }
+  .tok-s { color: var(--color-code-string); }
+  .tok-c { color: var(--color-code-comment); font-style: italic; }
+  .tok-n { color: var(--color-code-number); }
+  .tok-f { color: var(--color-code-function); }
+  .tok-t { color: var(--color-code-type); }
+  .tok-o, .tok-p { color: var(--color-text-muted); }
+  .tok-v { color: var(--color-text-strong); }
+  .tok-a { color: var(--color-code-type); }
+  .tok-err { color: var(--color-danger); text-decoration: underline wavy var(--color-danger); text-underline-offset: 0.2em; }
+
+  /* ---- Terminal & execution output (machine voice: night surface) -------------------- */
+  .hs-terminal {
+    color-scheme: dark;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-tint);
+    color: var(--color-text);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .hs-terminal__head {
+    max-width: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.25rem;
+    padding: 0 var(--space-2) 0 var(--space-4);
+    border-bottom: var(--border-hairline) solid var(--color-line-subtle);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+  .hs-terminal__head .hs-copy { margin-inline-start: auto; }
+  .hs-terminal__title { font-family: var(--font-mono); font-size: var(--text-code-sm); }
+  .hs-terminal pre { margin: 0; padding: var(--space-4) var(--space-5); overflow-x: auto; font-size: var(--text-code); line-height: 1.7; scrollbar-width: thin; }
+  .hs-terminal code { background: none; padding: 0; color: inherit; }
+  .hs-prompt { color: var(--color-accent); user-select: none; }
+  .hs-cmd { color: var(--color-text-strong); }
+  .hs-out { color: var(--color-text-muted); }
+  .hs-err { color: var(--color-danger); }
+  .hs-ok { color: var(--color-success); }
+  .hs-terminal__meta { padding: var(--space-2) var(--space-5) var(--space-3); border-top: var(--border-hairline) solid var(--color-line-subtle); color: var(--color-text-muted); font-size: var(--text-xs); }
+
+  .hs-output {
+    border-inline-start: var(--border-strong) solid var(--color-success-line);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-tint);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: var(--text-sm);
+  }
+  .hs-output__label { display: block; margin-bottom: var(--space-2); color: var(--color-success); font-size: var(--text-xs); font-weight: var(--weight-semibold); }
+  .hs-output pre { margin: 0; overflow-x: auto; font-size: var(--text-code); }
+  .hs-code + .hs-output { margin-top: var(--space-2) !important; }
+
+  /* ---- File tree --------------------------------------------------------------------- */
+  .hs-tree { font-family: var(--font-mono); font-size: var(--text-code); line-height: 1.85; padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); border: var(--border-hairline) solid var(--color-line-subtle); overflow-x: auto; }
+  .hs-tree ul { list-style: none; padding: 0; margin: 0; }
+  .hs-tree ul ul { padding-inline-start: 1.25rem; margin-inline-start: 0.45rem; border-inline-start: var(--border-hairline) solid var(--color-line); }
+  .hs-tree li { position: relative; margin: 0; padding: 0; white-space: nowrap; }
+  .hs-tree ul ul > li { padding-inline-start: 0.9rem; }
+  .hs-tree ul ul > li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.92em; inline-size: 0.65rem; border-top: var(--border-hairline) solid var(--color-line); }
+  .hs-tree [data-type="dir"] > :is(span, summary) { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-tree [data-type="dir"] > :is(span, summary)::after { content: "/"; color: var(--color-text-faint); }
+  .hs-tree summary { list-style: none; }
+  .hs-tree summary::-webkit-details-marker { display: none; }
+  .hs-tree .hs-tree__note { margin-inline-start: var(--space-3); color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-xs); }
+  .hs-tree [data-state="new"] > span:first-child { color: var(--color-success); }
+  .hs-tree [data-state="changed"] > span:first-child { color: var(--color-warning); }
+  .hs-tree [data-state="new"] > span:first-child::after { content: " +"; }
+  .hs-tree [data-state="changed"] > span:first-child::after { content: " ~"; }
+
+  /* ---- API reference ------------------------------------------------------------------- */
+  .hs-api { display: grid; gap: var(--space-4); padding-block: var(--space-6); border-top: var(--border-hairline) solid var(--color-line); }
+  .hs-api__sig {
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+    line-height: 1.6;
+    color: var(--color-text-strong);
+    overflow-x: auto;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-well);
+    white-space: pre-wrap;           /* long signatures wrap at their own spaces instead of overflowing */
+    overflow-wrap: anywhere;
+  }
+  .hs-api__sig .tok-f { font-weight: var(--weight-semibold); }
+  .hs-api__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .hs-api h3 { font-family: var(--font-mono); font-size: var(--text-lg); letter-spacing: 0; }
+
+  /* ---- Parameter table ----------------------------------------------------------------- */
+  .hs-params td:first-child code, .hs-params th[scope="row"] code { color: var(--color-text-strong); font-weight: var(--weight-medium); background: none; padding: 0; }
+  .hs-params .hs-type { color: var(--color-code-type); font-family: var(--font-mono); font-size: 0.84em; white-space: nowrap; }
+  .hs-params .hs-default { color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.84em; white-space: nowrap; }
+  .hs-required { color: var(--color-danger); font-size: var(--text-xs); font-weight: var(--weight-semibold); margin-inline-start: var(--space-2); }
+
+  /* ---- Step procedure --------------------------------------------------------------------- */
+  .hs-steps { list-style: none; padding: 0; counter-reset: hs-proc; display: grid; gap: 0; }
+  .hs-steps > li {
+    counter-increment: hs-proc;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-bottom: var(--space-8);
+    margin: 0;
+  }
+  .hs-steps > li::before {
+    content: counter(hs-proc);
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: var(--border-rule) solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-canvas);
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    z-index: var(--z-raised);
+  }
+  .hs-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: 2.75rem 0;
+    inset-inline-start: calc(1.375rem - 0.75px);
+    inline-size: 1.5px;
+    background: var(--color-line);
+  }
+  .hs-steps > li[data-state="done"]::before { background: var(--color-accent); color: var(--color-text-on-accent); content: "✓"; }
+  .hs-steps > li[aria-current="step"]::before { box-shadow: 0 0 0 4px var(--color-accent-wash-strong); }
+  .hs-step__body { min-width: 0; padding-top: 0.45rem; }
+  .hs-step__body > * + * { margin-top: var(--space-4); }
+  .hs-step__title { font-size: var(--text-lg); margin: 0; }
+
+  .hs-checkpoint {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-success-surface);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .hs-checkpoint::before { content: "✓"; color: var(--color-success); font-weight: var(--weight-bold); }
+  .hs-checkpoint strong { color: var(--color-success); }
+
+  /* ---- Debugging example: symptom → cause → fix --------------------------------------- */
+  .hs-debug { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: var(--border-hairline) solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); --hs-surface: var(--color-surface); }
+  .hs-debug > section { display: grid; gap: var(--space-3); padding: var(--space-5); min-width: 0; }
+  .hs-debug > section > p:not(.hs-debug__label) { max-inline-size: var(--measure); }
+  .hs-debug > section + section { border-top: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-debug__label { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .hs-debug [data-part="symptom"] .hs-debug__label { color: var(--color-danger); }
+  .hs-debug [data-part="cause"] .hs-debug__label { color: var(--color-warning); }
+  .hs-debug [data-part="fix"] .hs-debug__label { color: var(--color-success); }
+  .hs-debug [data-part="symptom"] { background: var(--color-danger-surface); }
+
+  /* ---- Diagram primitives (inline SVG) ---------------------------------------------------- */
+  .hs-diagram svg { inline-size: 100%; height: auto; font-family: var(--font-sans); }
+  .dg-node :is(rect, circle, ellipse, path, polygon) { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: var(--graphic-stroke); }
+  .dg-node--accent :is(rect, circle, ellipse, path, polygon) { fill: var(--color-accent-quiet); stroke: var(--color-accent); }
+  .dg-node--muted :is(rect, circle, ellipse, path, polygon) { fill: var(--color-surface-well); stroke: var(--color-line); }
+  .dg-node--data :is(rect, circle, ellipse, path, polygon) { fill: var(--color-surface-tint); stroke-dasharray: 4 3; }
+  /* :where() keeps plain node text at (0,0,1) so .dg-label / .dg-sub / .dg-group-label win inside a node */
+  :where(.dg-node) text, .dg-label { fill: var(--color-text-strong); font-size: calc(var(--hs-fs, var(--text-svg-lg)) * var(--hs-k, 1)); }
+  .dg-sub { fill: var(--color-text-muted); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); }
+  .dg-edge { fill: none; stroke: var(--color-line-strong); stroke-width: var(--graphic-stroke); }
+  .dg-edge--accent { stroke: var(--color-accent); stroke-width: var(--graphic-stroke-bold); }
+  .dg-edge--dashed { stroke-dasharray: 5 4; }
+  .dg-arrow { fill: var(--color-line-strong); }
+  .dg-arrow--accent { fill: var(--color-accent); }
+  .dg-group { fill: none; stroke: var(--color-line); stroke-dasharray: 3 4; }
+  .dg-group-label { fill: var(--color-text-muted); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); }
+  .dg-node[data-active] :is(rect, circle, ellipse, path, polygon) { stroke: var(--color-accent); stroke-width: var(--graphic-stroke-bold); }
+  [data-dim] { opacity: 0.32; transition: opacity var(--duration-state) var(--ease-standard); }
+}

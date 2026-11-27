@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- html-style · direct HTML page template (opens directly from assets/templates/).
+     Copy this file, then: set lang/title/description, keep the boot script FIRST in <head>,
+     adjust the "../" prefix to reach html-style/assets/, pick only the modules the page uses,
+     and replace <main> with content composed from the components.
+     For *.src.html built with scripts/build.mjs, copy page.src.html instead.
+     Everything works from file:// — classic `defer` scripts only, no network. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>页面标题</title>
+<meta name="description" content="一句话说明这页能帮读者做什么。">
+<!-- hs-boot: restore theme / motion before first paint (keep inline, keep first) -->
+<script>(function(d){try{var s=localStorage,t=s.getItem('html-style:theme'),m=s.getItem('html-style:motion'),a=s.getItem('html-style:ambient');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(m==='reduce'||m==='full')d.setAttribute('data-motion',m);if(a==='paused')d.setAttribute('data-ambient','paused')}catch(e){}var o=d.getAttribute('data-motion'),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-motion-state',o==='reduce'||o==='full'?o:(r?'reduce':'full'))})(document.documentElement)</script>
+<link rel="stylesheet" href="../css/html-style.css">
+<style>
+@layer page {
+  /* 页面局部样式，只引用语义 token */
+}
+</style>
+<script src="../js/html-style.js" defer></script>
+<!-- Optional modules — include only what the page uses (order: after html-style.js) -->
+<script src="../js/hs-navigation.js" defer></script>
+<!-- <script src="../js/hs-reading.js" defer></script>  sidenotes · defs · trace · depth -->
+<!-- <script src="../js/hs-motion.js" defer></script>   reveal · playback · flip · tween -->
+<!-- <script src="../js/hs-data.js" defer></script>     tables · charts · explorables -->
+<!-- <script src="../js/hs-code.js" defer></script>     highlighting · line numbers -->
+<!-- <script src="../js/hs-media.js" defer></script>    lightbox · carousel · compare · hotspots -->
+<!-- <script src="../js/hs-feedback.js" defer></script> toast/undo · tooltip · validation · filters -->
+<!-- <script src="../js/hs-spatial.js" defer></script>  pan-zoom · 3D viewer · graph · reorder -->
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="#main"><span class="hs-brand__mark" aria-hidden="true">✦</span>页面标题</a>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="hs-article" data-hs-anchors>
+  <header class="hs-doc-head hs-lane-page">
+    <p class="hs-kicker"><span>栏目</span></p>
+    <h1 class="hs-title">标题写读者能得到的东西</h1>
+    <p class="hs-dek">一段导语：问题是什么、这页怎样回答、读完能做什么。</p>
+  </header>
+
+  <h2 id="overview">第一节</h2>
+  <p>在这里写正文内容。先按读者读完要做的动作确定构图（L1–L10）与首屏形态，页面局部样式写在 <code>@layer page</code> 内且只引用语义 token。需要从源文件构建单文件离线页时，使用同目录的 <code>page.src.html</code> 与 <code>scripts/build.mjs</code>。</p>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版。正文默认静态可读；动效与交互只在帮助理解时出现，并遵循系统的“减少动态效果”设置。</p>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+</body>
+</html>

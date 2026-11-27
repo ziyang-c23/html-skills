@@ -1,0 +1,19 @@
+/* html-style · reset — minimal, modern. Keeps native semantics; only removes
+   inconsistencies that fight the token system. */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre { margin: 0; }
+  ul, ol { margin: 0; padding: 0; }
+  img, picture, video, canvas, svg, iframe { display: block; max-width: 100%; }
+  img, video { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  table { border-collapse: collapse; border-spacing: 0; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; }
+  dialog { padding: 0; border: 0; color: inherit; background: none; max-width: none; max-height: none; }
+  [popover] { margin: 0; padding: 0; border: 0; color: inherit; background: none; }
+  /* `hidden="until-found"` must keep working (find-in-page reveals it). */
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+}

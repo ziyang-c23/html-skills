@@ -1,0 +1,10 @@
+$ python3 -m unittest -v test_bpe
+test_merge_overlapping_run (test_bpe.RoundTripTest.test_merge_overlapping_run) ... ok
+test_merges_shorten_text (test_bpe.RoundTripTest.test_merges_shorten_text) ... ok
+test_round_trip (test_bpe.RoundTripTest.test_round_trip) ... ok
+test_vocab_size_below_256 (test_bpe.RoundTripTest.test_vocab_size_below_256) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.085s
+
+OK

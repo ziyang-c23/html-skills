@@ -1,0 +1,503 @@
+/* ==========================================================================
+   html-style · assets/css/tokens.css
+   THE single source of truth for every raw visual and motion value.
+
+   Rules (enforced by scripts/check.py):
+   1. Raw colours, font stacks, sizes, spacing, radii, shadows, z-index,
+      durations and easings are written ONLY in this file.
+   2. Tier "primitive" (--scheme-*, --palette-*, --hue-*) is private:
+      only this file may reference it. Everything else uses the
+      "semantic" tier (--color-*, --text-*, --space-* …).
+   3. Component-local custom properties are allowed only as --hs-<name>-*
+      and may only reference semantic tokens.
+   4. Themes switch `color-scheme`; colours are written once with
+      light-dark(). Never register theme colours with @property.
+
+   Provenance tags used in comments:
+     [scheme] role from the base Material HCT scheme (hue 315, TonalSpot, spec 2025)
+     [ramp]   tone taken from the HCT tonal palettes (hue 314.92 / rose 354.9)
+     [derive] extension computed for html-style; method in references/design/color.md
+   ========================================================================== */
+
+@layer tokens {
+
+  /* ------------------------------------------------------------------------
+     @tier primitive — private. Do not reference outside this file.
+     ------------------------------------------------------------------------ */
+  :root {
+    /* HCT scheme roles, light [scheme] */
+    --scheme-l-canvas: #faf1f9;          /* surface-container-low = page bg   */
+    --scheme-l-paper: #ffffff;           /* surface-container-lowest = cards  */
+    --scheme-l-bright: #fff7fd;          /* surface / surface-bright          */
+    --scheme-l-container: #f5ebf4;       /* surface-container                 */
+    --scheme-l-container-high: #efe5ef;  /* surface-container-high            */
+    --scheme-l-ink: #363039;             /* on-surface                        */
+    --scheme-l-ink-variant: #645d66;     /* on-surface-variant                */
+    --scheme-l-outline: #807882;
+    --scheme-l-outline-variant: #b9afba;
+    --scheme-l-primary: #715483;
+    --scheme-l-on-primary: #fff6fd;
+    --scheme-l-primary-container: #ebc8ff;
+    --scheme-l-on-primary-container: #593e6c;
+    --scheme-l-secondary-container: #efdcf5;
+    --scheme-l-on-secondary-container: #5a4d61;
+    --scheme-l-tertiary: #825064;
+    --scheme-l-tertiary-container: #fdbdd5;
+    --scheme-l-on-tertiary-container: #65374b;
+    --scheme-l-error: #a8364b;
+
+    /* HCT scheme roles, dark [scheme] */
+    --scheme-d-canvas: #100d11;          /* surface                           */
+    --scheme-d-container-low: #161217;
+    --scheme-d-container: #1c181e;
+    --scheme-d-paper: #231e25;           /* container-high = cards            */
+    --scheme-d-container-highest: #29242c;
+    --scheme-d-bright: #302a33;          /* surface-bright                    */
+    --scheme-d-ink: #ede2ee;
+    --scheme-d-ink-variant: #b2a8b3;
+    --scheme-d-outline: #7b737d;
+    --scheme-d-outline-variant: #4c464f;
+    --scheme-d-primary: #d9bde7;
+    --scheme-d-on-primary: #4d385a;
+    --scheme-d-primary-container: #604a6e;
+    --scheme-d-on-primary-container: #f4dbff;
+    --scheme-d-secondary-container: #43374a;
+    --scheme-d-on-secondary-container: #cbb9d1;
+    --scheme-d-tertiary: #ffd1e1;
+    --scheme-d-error: #f97386;
+
+    /* Tonal ramps from the HCT engine (hue 314.92) [ramp] */
+    --palette-plum-15: #341a45;
+    --palette-plum-25: #4b305d;
+    --palette-plum-30: #573c69;
+    --palette-plum-36: #664a78;  /* [ramp] tones 36/45/62/64/72/75 are from the HCT plum      */
+    --palette-plum-40: #705382;  /* palette (HCT 314.92, chroma 32), chosen so the sequential  */
+    --palette-plum-45: #7d5f8f;  /* scale keeps one label ink at ≥ 4.5:1 on every step         */
+    --palette-plum-62: #aa8abd;
+    --palette-plum-64: #af8fc3;
+    --palette-plum-70: #c09fd3;
+    --palette-plum-72: #c6a4d9;
+    --palette-plum-75: #ceace2;
+    --palette-plum-85: #ebc8ff;
+    --palette-plum-90: #f3daff;
+    --palette-plum-95: #fbecff;
+    --palette-rose-30: #66394c;
+    --palette-rose-40: #815064;
+    --palette-rose-50: #9d687d;
+    --palette-rose-60: #b98196;
+    --palette-rose-70: #d69bb1;
+    --palette-rose-80: #f4b5cc;
+    --palette-rose-90: #ffd9e5;
+    --palette-neutral-20: #332f34;
+    --palette-neutral-25: #3e3a3f;
+    --palette-neutral-55: #888287;   /* [ramp] neutral tone 55 (HCT 314.92, chroma 4.7) */
+    --palette-neutral-90: #e8e0e6;
+    --palette-neutral-95: #f7eef5;
+    --palette-nv-10: #1f1a22;
+    --palette-nv-20: #342e37;
+    --palette-nv-50: #7d747f;
+    --palette-nv-60: #978e98;
+    --palette-nv-85: #dcd1dd;
+    --palette-nv-95: #f9edf9;
+
+    /* Semantic hues: callout hues (180/250/60), gamut-corrected [derive] */
+    --hue-info-l: #005798;     --hue-info-d: #67b3ff;
+    --hue-success-l: #006457;  --hue-success-d: #00c9b1;
+    --hue-warning-l: #8a4b00;  --hue-warning-d: #ee9748;
+
+    /* Categorical data colours: staggered lightness, CVD worst-case ΔE_ok ≥ 10.7 [derive] */
+    --data-cat-1-l: #a871c9;  --data-cat-1-d: #dcaff8;   /* mauve 312° */
+    --data-cat-2-l: #008777;  --data-cat-2-d: #83f6e1;   /* teal 180°  */
+    --data-cat-3-l: #9a5505;  --data-cat-3-d: #de9a60;   /* amber 60°  */
+    --data-cat-4-l: #085491;  --data-cat-4-d: #5b97d3;   /* blue 250°  */
+    --data-cat-5-l: #76254c;  --data-cat-5-d: #b9698b;   /* rose 354°  */
+
+    /* Cool arm of the diverging scale, lightness-matched to rose tones [derive] */
+    --data-cool-1: #254c72;   /* oklch 40.6% .08 250 ↔ rose-30 */
+    --data-cool-2: #527eab;   /* oklch 58.0% .08 250 ↔ rose-50 */
+    --data-cool-3: #84b3e4;   /* oklch 75.2% .09 250 ↔ rose-70 */
+    --data-cool-4: #3b648e;   /* dark arm ↔ rose-40            */
+    --data-cool-5: #6b98c7;   /* dark arm ↔ rose-60            */
+    --data-cool-6: #a7cef6;   /* dark arm ↔ rose-80 (C .07, in gamut) */
+
+    /* Shadow ink */
+    --shadow-ink-l: oklch(16% 0.02 315 / 0.12);   /* [scheme] M3 shadow role */
+    --shadow-ink-d: oklch(0% 0 0 / 0.5);
+    --scrim-l: oklch(16% 0.02 315 / 0.32);        /* [scheme] scrim role */
+    --scrim-d: oklch(4% 0.01 315 / 0.62);
+  }
+
+  /* ------------------------------------------------------------------------
+     @tier semantic — the public API.
+     ------------------------------------------------------------------------ */
+  :root {
+    color-scheme: light dark;
+
+    /* --- Surfaces ---------------------------------------------------------
+       Light: white plates on blush stock (1.10:1). Dark: plum-black stock with
+       raised plates (1.18:1). Depth comes from tone; shadows only for floating
+       layers. */
+    --color-canvas: light-dark(var(--scheme-l-canvas), var(--scheme-d-canvas));
+    --color-surface: light-dark(var(--scheme-l-paper), var(--scheme-d-paper));
+    --color-surface-raised: light-dark(var(--scheme-l-paper), var(--scheme-d-container-highest));
+    --color-surface-tint: light-dark(var(--scheme-l-bright), var(--scheme-d-container-low));
+    --color-surface-well: light-dark(var(--scheme-l-container), var(--scheme-d-container));
+    --color-surface-band: light-dark(var(--scheme-l-container-high), var(--scheme-d-bright));
+    --color-surface-inverse: light-dark(var(--palette-neutral-20), var(--palette-neutral-90));
+    --color-scrim: light-dark(var(--scrim-l), var(--scrim-d));
+
+    /* --- Text -------------------------------------------------------------- */
+    --color-text: light-dark(var(--scheme-l-ink), var(--scheme-d-ink));                 /* 11.6 / 15.4 */
+    --color-text-strong: light-dark(var(--palette-nv-10), var(--palette-nv-95));         /* headings */
+    --color-text-muted: light-dark(var(--scheme-l-ink-variant), var(--scheme-d-ink-variant)); /* 5.8 / 8.4 */
+    --color-text-faint: light-dark(var(--palette-nv-50), var(--palette-nv-60));          /* decorative only: 4.1 / 6.1 */
+    --color-text-inverse: light-dark(var(--palette-neutral-95), var(--palette-neutral-20));
+    --color-text-on-accent: light-dark(var(--scheme-l-on-primary), var(--scheme-d-on-primary)); /* 6.0 / 6.1 */
+
+    /* --- Accent (primary #715483) ------------------------------------------ */
+    --color-accent: light-dark(var(--scheme-l-primary), var(--scheme-d-primary));
+    --color-accent-strong: light-dark(var(--palette-plum-30), var(--palette-plum-90));    /* hover / pressed */
+    --color-accent-container: light-dark(var(--scheme-l-primary-container), var(--scheme-d-primary-container));
+    --color-on-accent-container: light-dark(var(--scheme-l-on-primary-container), var(--scheme-d-on-primary-container));
+    --color-accent-quiet: light-dark(var(--scheme-l-secondary-container), var(--scheme-d-secondary-container)); /* selected, current */
+    --color-on-accent-quiet: light-dark(var(--scheme-l-on-secondary-container), var(--scheme-d-on-secondary-container));
+    --color-accent-wash: color-mix(in oklab, var(--color-accent) 7%, transparent);       /* hover state layer */
+    --color-accent-wash-strong: color-mix(in oklab, var(--color-accent) 13%, transparent); /* pressed layer, accent ring */
+
+    /* --- Second hue: rose (tertiary) --------------------------------------- */
+    --color-rose: light-dark(var(--scheme-l-tertiary), var(--scheme-d-tertiary));
+    --color-rose-container: light-dark(var(--scheme-l-tertiary-container), var(--palette-rose-30));
+    --color-on-rose-container: light-dark(var(--scheme-l-on-tertiary-container), var(--palette-rose-90));
+
+    /* --- Links -------------------------------------------------------------- */
+    --color-link: var(--color-accent);
+    --color-link-hover: var(--color-accent-strong);
+    --color-link-underline: light-dark(var(--palette-plum-70), var(--palette-plum-40));
+    --color-link-visited: light-dark(var(--palette-rose-40), var(--palette-rose-80));
+
+    /* --- Lines -------------------------------------------------------------- */
+    --color-line: light-dark(var(--scheme-l-outline-variant), var(--scheme-d-outline-variant)); /* decorative rules */
+    --color-line-subtle: light-dark(var(--palette-nv-85), var(--palette-nv-20));                /* hairlines in plates */
+    --color-line-strong: light-dark(var(--scheme-l-outline), var(--scheme-d-outline));          /* ≥3:1 control borders */
+    --color-focus: var(--color-accent);
+    --color-selection: light-dark(var(--scheme-l-primary-container), var(--scheme-d-primary-container));
+    --color-mark: light-dark(var(--palette-plum-90), var(--palette-plum-25));
+
+    /* --- Status (callout hues) --------------------------------------------- */
+    --color-info: light-dark(var(--hue-info-l), var(--hue-info-d));
+    --color-success: light-dark(var(--hue-success-l), var(--hue-success-d));
+    --color-warning: light-dark(var(--hue-warning-l), var(--hue-warning-d));
+    --color-danger: light-dark(var(--scheme-l-error), var(--scheme-d-error));
+    --color-info-surface: color-mix(in oklab, var(--color-info) 8%, var(--color-canvas));
+    --color-success-surface: color-mix(in oklab, var(--color-success) 8%, var(--color-canvas));
+    --color-warning-surface: color-mix(in oklab, var(--color-warning) 9%, var(--color-canvas));
+    --color-danger-surface: color-mix(in oklab, var(--color-danger) 8%, var(--color-canvas));
+    --color-accent-surface: color-mix(in oklab, var(--color-accent) 7%, var(--color-canvas));
+    --color-info-line: color-mix(in oklab, var(--color-info) 55%, var(--color-canvas));
+    --color-success-line: color-mix(in oklab, var(--color-success) 55%, var(--color-canvas));
+    --color-warning-line: color-mix(in oklab, var(--color-warning) 55%, var(--color-canvas));
+    --color-danger-line: color-mix(in oklab, var(--color-danger) 55%, var(--color-canvas));
+
+    /* --- Data visualisation -------------------------------------------------- */
+    --color-data-1: light-dark(var(--data-cat-1-l), var(--data-cat-1-d));
+    --color-data-2: light-dark(var(--data-cat-2-l), var(--data-cat-2-d));
+    --color-data-3: light-dark(var(--data-cat-3-l), var(--data-cat-3-d));
+    --color-data-4: light-dark(var(--data-cat-4-l), var(--data-cat-4-d));
+    --color-data-5: light-dark(var(--data-cat-5-l), var(--data-cat-5-d));
+    --color-data-focus: var(--color-accent);                                              /* the one highlighted series */
+    --color-data-context: var(--palette-neutral-55);   /* de-emphasised context; ≥ 3.4:1 on paper and canvas in both schemes (graphical-object minimum); label directly */
+    /* sequential: low → high (dark theme inverts so low values recede) */
+    /* every step keeps --color-text-strong or --color-text-inverse at ≥ 4.5:1 (light 15.1 · 11.6 ·
+       7.9 · 5.8 · 4.7 · 6.6 · 9.8; dark 13.4 · 9.9 · 6.6 · 4.7 · 4.7 · 6.7 · 8.9), so cell labels
+       never need a halo; the step is skipped where neither ink would reach it */
+    --color-seq-1: light-dark(var(--palette-plum-95), var(--palette-plum-15));
+    --color-seq-2: light-dark(var(--palette-plum-85), var(--palette-plum-25));
+    --color-seq-3: light-dark(var(--palette-plum-72), var(--palette-plum-36));
+    --color-seq-4: light-dark(var(--palette-plum-62), var(--palette-plum-45));
+    --color-seq-5: light-dark(var(--palette-plum-45), var(--palette-plum-64));
+    --color-seq-6: light-dark(var(--palette-plum-36), var(--palette-plum-75));
+    --color-seq-7: light-dark(var(--palette-plum-25), var(--palette-plum-85));
+    /* diverging: rose (−) ↔ neutral ↔ blue (+) */
+    --color-div-n3: light-dark(var(--palette-rose-30), var(--palette-rose-80));
+    --color-div-n2: light-dark(var(--palette-rose-50), var(--palette-rose-60));
+    --color-div-n1: light-dark(var(--palette-rose-70), var(--palette-rose-40));
+    --color-div-0: light-dark(var(--palette-neutral-90), var(--palette-neutral-25));
+    --color-div-p1: light-dark(var(--data-cool-3), var(--data-cool-4));
+    --color-div-p2: light-dark(var(--data-cool-2), var(--data-cool-5));
+    --color-div-p3: light-dark(var(--data-cool-1), var(--data-cool-6));
+    /* high-contrast set (all ≥ 5.7:1 on canvas) for print, small marks, forced emphasis */
+    --color-data-hc-1: var(--color-text);
+    --color-data-hc-2: var(--color-accent);
+    --color-data-hc-3: var(--color-success);
+    --color-data-hc-4: var(--color-warning);
+    --color-data-hc-5: var(--color-info);
+    --color-chart-grid: var(--color-line-subtle);
+    --color-chart-axis: var(--color-line-strong);
+    --color-chart-label: var(--color-text-muted);
+
+    /* --- Code (role-mapped; every token ≥ 5.4:1 on its plate) -------------- */
+    --color-code-surface: var(--color-surface);
+    --color-code-text: var(--color-text);
+    --color-code-comment: var(--color-text-muted);
+    --color-code-keyword: var(--color-accent);
+    --color-code-string: var(--color-success);
+    --color-code-number: var(--color-warning);
+    --color-code-function: var(--color-info);
+    --color-code-type: var(--color-rose);
+    --color-code-line-number: var(--color-text-faint);
+    --color-code-highlight: color-mix(in oklab, var(--color-accent) 9%, var(--color-surface));
+    --color-code-inserted: color-mix(in oklab, var(--color-success) 11%, var(--color-surface));
+    --color-code-deleted: color-mix(in oklab, var(--color-danger) 10%, var(--color-surface));
+
+    /* --- Typography -----------------------------------------------------------
+       Latin webfonts first, then CJK system families, then generics.
+       (CJK before any system Latin font, so no Latin font can "swallow" Han.) */
+    --font-sans: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --font-serif: "Newsreader", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-math: "STIX Two Math", "Latin Modern Math", "Cambria Math", math, serif;
+
+    --text-2xs: 0.75rem;                                         /* 12 — min. annotation */
+    --text-xs: 0.8125rem;                                        /* 13 — instrument labels */
+    --text-sm: 0.875rem;                                         /* 14 — captions, notes, UI */
+    --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);       /* 16 → 17 body */
+    --text-lg: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem);     /* 19 → 21 lead, h4 */
+    --text-xl: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem);      /* 21 → 26 h3 */
+    --text-2xl: clamp(1.625rem, 1.3rem + 1.3vw, 2.125rem);       /* 26 → 34 h2 */
+    --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);            /* 32 → 52 document title */
+    --text-display: clamp(2.75rem, 1.3rem + 6vw, 6.75rem);       /* 44 → 108 cover */
+    --text-mega: clamp(5rem, 2rem + 13vw, 14rem);                /* 80 → 224 chapter numerals */
+    --text-code: 0.84rem;                                        /* 13.4 — code blocks, terminal, output, tree, algorithm */
+    --text-code-sm: 0.8rem;                                      /* 12.8 — file names, terminal titles, key caps in UI */
+    --text-figure: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);      /* 28 → 40 KPI values */
+    --text-cover: clamp(2.75rem, 1.6rem + 3.8vw, 5.25rem);      /* 44 → 84 split-cover title */
+    --text-brand: 1.375rem;                                      /* 22 — wordmark */
+    --text-brand-sm: 1.125rem;                                   /* 18 — wordmark below 480 */
+    --text-glyph: 1rem;                                          /* 16 — single symbols: ✦ ⟷ ⠿ in controls */
+    --text-glyph-sm: 0.75rem;                                    /* 12 — small symbols: TOC star, asterism */
+    --text-svg: 12px;                                            /* SVG chart / diagram text, in user units scaled by --hs-k */
+    --text-svg-lg: 14px;                                         /* SVG node labels, large ticks */
+
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-black: 800;
+
+    --leading-display: 1.04;
+    --leading-heading: 1.2;
+    --leading-snug: 1.45;     /* 14/20 captions and sidenotes */
+    --leading-body: 1.78;     /* 17/30 body — one line unit */
+    --leading-code: 1.65;
+
+    --tracking-display: -0.03em;
+    --tracking-heading: -0.012em;
+    --tracking-cjk-heading: 0.02em;
+    --tracking-label: 0.08em;
+    --tracking-caps: 0.12em;
+
+    --measure: 36em;          /* ≈ 80 Latin chars / 36 Han at 17px Outfit */
+    --measure-cjk: 40em;      /* Chinese-dominant prose (WCAG 1.4.8 40-hanzi ceiling) */
+    --measure-narrow: 26em;
+    --measure-caption: 30em;
+
+    /* --- Space (L = one body line = 1.875rem) --------------------------------- */
+    --space-0: 0;
+    --space-1: 0.25rem;       /* 4   */
+    --space-2: 0.5rem;        /* 8   */
+    --space-3: 0.75rem;       /* 12  */
+    --space-4: 1rem;          /* 16  */
+    --space-5: 1.25rem;       /* 20  ⅔L — paragraph gap */
+    --space-6: 1.875rem;      /* 30  1L */
+    --space-7: 2.5rem;        /* 40  */
+    --space-8: 3.75rem;       /* 60  2L */
+    --space-9: 5.625rem;      /* 90  3L */
+    --space-10: 7.5rem;       /* 120 4L */
+    --space-11: 11.25rem;     /* 180 6L */
+    --space-flow: var(--space-5);
+    --space-block: clamp(1.875rem, 1.2rem + 2vw, 3.75rem);
+    --space-section: clamp(3.75rem, 2rem + 6vw, 7.5rem);
+    --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+
+    /* --- Layout lanes (see references/design/layout.md) --------------------- */
+    --lane-rail: 12.5rem;
+    --lane-margin: 13.5rem;
+    --lane-gap: clamp(1.25rem, 0.9rem + 1vw, 2.25rem);
+    --lane-bleed: 6rem;
+    --lane-bleed-sm: 3rem;    /* 768–1199: wide lane on each side */
+    --lane-toc: 13rem;        /* docs shell: page-TOC column at ≥ 1440 */
+    --measure-docs: 44em;     /* docs & longform shell text lane */
+    --container-max: 86rem;
+    --header-height: 3.75rem;
+    --scroll-offset: calc(var(--header-height) + var(--space-5));
+
+    /* Breakpoints — documentation & JS only (media queries cannot read vars).
+       CSS must use exactly: 480 / 768 / 1024 / 1200 / 1440 px. */
+    --bp-sm: 480px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1200px;
+    --bp-2xl: 1440px;
+
+    /* --- Shape, rules, elevation -------------------------------------------- */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.75rem;
+    --radius-2xl: 2.5rem;
+    --radius-full: 999px;
+
+    --border-hairline: 1px;
+    --border-rule: 1.5px;      /* KPI strip top rule, chart rules */
+    --border-strong: 2px;
+    --border-accent: 4px;      /* [scheme] accent bar */
+    --focus-width: 2px;        /* [scheme] */
+    --focus-offset: 2px;       /* [scheme] */
+
+    --shadow-ink: light-dark(var(--shadow-ink-l), var(--shadow-ink-d));
+    --shadow-raised: 0 1px 2px var(--shadow-ink), 0 4px 12px -6px var(--shadow-ink);
+    --shadow-overlay: 0 2px 6px -1px var(--shadow-ink), 0 16px 40px -12px var(--shadow-ink);
+    --shadow-modal: 0 10px 30px -8px var(--shadow-ink), 0 40px 90px -20px var(--shadow-ink);
+
+    --ratio-golden: 1.618;     /* .hs-split proportions */
+    --weight-shift: 640;       /* .hs-weight-shift hover/focus weight */
+    --opacity-disabled: 0.45;
+    --opacity-texture: 0.12;   /* [scheme] ambient texture ceiling */
+
+    --z-below: -1;
+    --z-raised: 1;
+    --z-sticky: 20;
+    --z-header: 30;
+    --z-overlay: 40;
+    --z-modal: 50;
+    --z-toast: 60;
+    --z-skip: 70;
+
+    /* --- Graphics & media ---------------------------------------------------- */
+    --graphic-stroke-hair: 1px;   /* grid, axes, annotations */
+    --graphic-stroke: 1.5px;
+    --graphic-stroke-line: 2.25px; /* data lines */
+    --graphic-stroke-bold: 2.5px;
+    --icon-sm: 1rem;
+    --icon-md: 1.25rem;
+    --icon-lg: 1.5rem;
+    --icon-stroke: 1.75;       /* on a 24-unit viewBox */
+    --ratio-wide: 16 / 9;
+    --ratio-classic: 3 / 2;
+    --ratio-square: 1 / 1;
+    --ratio-portrait: 4 / 5;
+    --ratio-cinema: 21 / 9;
+    --target-min: 24px;        /* WCAG 2.5.8 AA */
+    --target-comfort: 44px;    /* primary & touch controls */
+
+    /* --- Motion (references/motion.md) -------------------------------------- */
+    --duration-feedback: 100ms;   /* L1 press, check, copy tick           */
+    --duration-fast: 160ms;       /* L1 hover · L2 exits                  */
+    --duration-state: 250ms;      /* L2 disclosure, tabs, popover, toast  */
+    --duration-scene: 400ms;      /* L3 view change, lightbox, reorder    */
+    --duration-narrative: 640ms;  /* L4 one narrative/data step           */
+    --duration-story: 1000ms;     /* L4 ceiling for any unbroken sequence */
+    --duration-ambient: 18000ms;  /* L5 loop period (≥ 8s)                */
+    --duration-loop: 8000ms;      /* L5 minimum period for any small loop (live dot, flow) */
+    --duration-spin: 900ms;       /* busy indicator rotation — functional, not ambient */
+    --duration-shimmer: 1600ms;   /* skeleton sweep while content loads   */
+    --duration-follow: 60ms;      /* L0 pointer-follow smoothing (tilt)   */
+    --duration-spring-fast: 225ms;
+    --duration-spring: 320ms;
+    --duration-spring-slow: 485ms;
+    --duration-spring-expressive: 435ms;
+
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-linear: linear;
+    /* ζ 0.9 spring (M3 standard spatial) — transform only */
+    --ease-spring: linear(0, 0.006 1.3%, 0.022 2.7%, 0.091 5.9%, 0.179 8.9%, 0.493 18.7%, 0.588 22.1%, 0.668 25.4%, 0.736 28.6%, 0.794 31.9%, 0.844 35.4%, 0.885 39.1%, 0.922 43.3%, 0.95 47.9%, 0.986 58.9%, 1 72.9%, 1);
+    /* ζ 0.8 spring, 1.5% overshoot — transform only */
+    --ease-spring-expressive: linear(0, 0.006 1.4%, 0.025 2.8%, 0.101 6.1%, 0.198 9.2%, 0.534 18.8%, 0.633 22.1%, 0.717 25.2%, 0.786 28.2%, 0.845 31.4%, 0.893 34.6%, 0.933 38%, 0.964 41.8%, 0.987 45.8%, 1.012 55.2%, 1.015 64.5%, 1);
+
+    --stagger-dense: 20ms;
+    --stagger-step: 40ms;
+    --stagger-window: 240ms;
+    --stagger-lead: 80ms;     /* pause before the first phrase of a text reveal */
+
+    --travel-nudge: 2px;
+    --travel-small: 8px;
+    --travel-medium: 16px;
+    --travel-scene: 32px;
+    --parallax-distance: 24px;
+    --scale-press: 0.97;
+    --scale-enter: 0.96;
+    --scale-hover: 1.025;     /* media thumbnail on hover            */
+    --scale-grow: 1.06;       /* play button on hover                */
+    --scale-pop: 1.12;        /* pressed knob / thumb, active hotspot */
+  }
+
+  /* ------------------------------------------------------------------------
+     @tier theme — switches only; no colour value is repeated here.
+     ------------------------------------------------------------------------ */
+  :root[data-theme="light"], [data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"], [data-theme="dark"] { color-scheme: dark; }
+
+  /* Reduced motion: keep durations (so state changes become same-length fades),
+     zero out travel, scale and stagger, replace springs. data-motion="full"
+     lets a reader opt back in; data-motion="reduce" opts in regardless of OS. */
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion="full"]) {
+      --travel-nudge: 0px;
+      --travel-small: 0px;
+      --travel-medium: 0px;
+      --travel-scene: 0px;
+      --parallax-distance: 0px;
+      --scale-press: 1;
+      --scale-enter: 1;
+      --scale-hover: 1;
+      --scale-grow: 1;
+      --scale-pop: 1;
+      --stagger-dense: 0ms;
+      --stagger-step: 0ms;
+      --stagger-window: 0ms;
+      --stagger-lead: 0ms;
+      --ease-spring: var(--ease-standard);
+      --ease-spring-expressive: var(--ease-standard);
+    }
+  }
+  :root[data-motion="reduce"] {
+    --travel-nudge: 0px;
+    --travel-small: 0px;
+    --travel-medium: 0px;
+    --travel-scene: 0px;
+    --parallax-distance: 0px;
+    --scale-press: 1;
+    --scale-enter: 1;
+    --scale-hover: 1;
+    --scale-grow: 1;
+    --scale-pop: 1;
+    --stagger-dense: 0ms;
+    --stagger-step: 0ms;
+    --stagger-window: 0ms;
+    --stagger-lead: 0ms;
+    --ease-spring: var(--ease-standard);
+    --ease-spring-expressive: var(--ease-standard);
+  }
+
+  /* Paper. The print tokens are declared for every medium (a stray use on screen resolves to the
+     paper value instead of silently invalidating the declaration); print.css uses them. */
+  :root {
+    --text-print: 10.5pt;        /* body on A4 */
+    --text-print-note: 8.5pt;    /* sidenotes, captions inline */
+    --leading-print: 1.6;
+    --border-print: 0.75pt;      /* plate outlines on paper */
+    --border-print-note: 1.5pt;  /* inline sidenote rule */
+  }
+  @media print {
+    :root {
+      color-scheme: light;
+      --header-height: 0px;
+    }
+  }
+}

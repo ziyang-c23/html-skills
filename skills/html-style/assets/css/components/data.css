@@ -1,0 +1,357 @@
+/* html-style · components/data
+   KPI strip & card · Metrics grid · Stat bar · Meter/progress · Data table (scroll,
+   sticky head, numeric, sort, filter) · Comparison matrix · Timeline · Chart container
+   & SVG chart classes · Legend · Heatmap · Insight · Dashboard panel · Data annotation */
+@layer components {
+
+  /* ---- KPI strip: a ruled row, not a row of identical cards ----------------- */
+  .hs-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-5);
+    border-top: var(--border-rule) solid var(--color-text-strong);
+  }
+  @media (min-width: 768px) {
+    .hs-kpis { grid-template-columns: repeat(var(--hs-kpi-count, 4), minmax(0, 1fr)); gap: 0; }
+  }
+  .hs-kpis[data-kpi-wide] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0; }
+  .hs-kpi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5) var(--space-4) 0;
+    border-bottom: var(--border-hairline) solid var(--color-line-subtle);
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .hs-kpi + .hs-kpi { padding-inline-start: var(--space-5); border-inline-start: var(--border-hairline) solid var(--color-line-subtle); }
+  }
+  .hs-kpis[data-kpi-wide] .hs-kpi { padding-inline: var(--space-4); border-inline-start: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-kpi__label { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+  .hs-kpi__value {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: var(--hs-kpi-size, var(--text-figure));
+    font-weight: var(--weight-medium);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;  /* an extreme value (2^64, 1e308) breaks inside its cell rather than covering the neighbour */
+  }
+  .hs-kpi[data-kpi-fit] .hs-kpi__value { white-space: nowrap; }
+  .hs-kpi__unit { margin-inline-start: 0.12em; color: var(--color-text-muted); font-size: max(var(--text-2xs), 0.45em); font-weight: var(--weight-regular); letter-spacing: 0; }
+  .hs-kpi__note { color: var(--color-text-muted); font-size: var(--text-xs); line-height: var(--leading-snug); }
+  .hs-kpi[data-emphasis] .hs-kpi__value { color: var(--color-accent); }
+  /* Boxed KPI card for dashboards */
+  .hs-kpi--card { padding: var(--space-4) var(--space-5); border: var(--border-hairline) solid var(--color-line-subtle); border-radius: var(--radius-lg); background: var(--color-surface); }
+
+  /* ---- Stat bar (inline proportion) & meters --------------------------------------- */
+  .hs-statbar { display: grid; gap: var(--space-2); }
+  .hs-statbar__row { display: grid; grid-template-columns: minmax(6rem, 0.35fr) minmax(0, 1fr) 4.5rem; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+  .hs-statbar__track { position: relative; block-size: 0.6rem; border-radius: var(--radius-full); background: var(--color-surface-well); overflow: hidden; }
+  .hs-statbar__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 100%; border-radius: inherit; background: var(--hs-bar-color, var(--color-accent)); transform-origin: 0 50%; scale: var(--hs-value, 0) 1; transition: scale var(--duration-narrative) var(--ease-in-out); }
+  :dir(rtl) .hs-statbar__fill { transform-origin: 100% 50%; }
+  :root[data-motion-state="reduce"] .hs-statbar__fill { transition: none; }
+  .hs-statbar__value { text-align: end; font-variant-numeric: tabular-nums; color: var(--color-text-strong); }
+  progress.hs-meter, meter.hs-meter {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 0.5rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-well);
+    overflow: hidden;
+  }
+  progress.hs-meter::-webkit-progress-bar { background: var(--color-surface-well); }
+  progress.hs-meter::-webkit-progress-value { background: var(--color-accent); border-radius: var(--radius-full); }
+  progress.hs-meter::-moz-progress-bar { background: var(--color-accent); }
+  meter.hs-meter::-webkit-meter-bar { background: var(--color-surface-well); border: 0; border-radius: var(--radius-full); }
+  meter.hs-meter::-webkit-meter-optimum-value { background: var(--color-success); }
+  meter.hs-meter::-webkit-meter-suboptimum-value { background: var(--color-warning); }
+  meter.hs-meter::-webkit-meter-even-less-good-value { background: var(--color-danger); }
+  progress.hs-meter:indeterminate { background: linear-gradient(90deg, var(--color-surface-well) 30%, var(--color-accent-container) 50%, var(--color-surface-well) 70%) 0 0 / 200% 100%; }
+
+  /* ---- Data table ---------------------------------------------------------------- */
+  /* Scroll shadows: painted in the wrap's own (non-scrolling) background and sized by how far the
+     table can still scroll, driven by a scroll timeline. No "cover" colour is involved, so they are
+     right on any surface (canvas, paper plate, lit plate, callout). Browsers without scroll-driven
+     animations show no shadows; the scrollbar remains. */
+  @property --hs-shade-start { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --hs-shade-end { syntax: "<number>"; inherits: false; initial-value: 0; }
+  .hs-table-wrap {
+    position: relative;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(farthest-side at 0 50%, var(--shadow-ink), transparent) left / calc(var(--hs-shade-start) * var(--space-2)) 100% no-repeat,
+      radial-gradient(farthest-side at 100% 50%, var(--shadow-ink), transparent) right / calc(var(--hs-shade-end) * var(--space-2)) 100% no-repeat;
+    scrollbar-width: thin;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hs-table-wrap { animation: hs-scroll-shade linear both; animation-duration: auto; animation-timeline: scroll(self inline); }
+  }
+  @keyframes hs-scroll-shade {
+    from { --hs-shade-start: 0; --hs-shade-end: 1; }
+    3% { --hs-shade-start: 1; }
+    97% { --hs-shade-end: 1; }
+    to { --hs-shade-start: 1; --hs-shade-end: 0; }
+  }
+  .hs-table-wrap:focus-visible { outline-offset: 2px; }
+  .hs-table-wrap > table { min-inline-size: max(100%, var(--hs-table-min, 0px)); }
+  .hs-table tbody th[scope="row"] { white-space: nowrap; }
+  .hs-table-wrap[data-max] { max-block-size: var(--hs-table-max, 28rem); overflow-y: auto; }
+  /* separate + 0 spacing renders the same rules as collapse (cells only draw top/bottom lines), but sticky
+     header rows and the frozen column then carry their own backgrounds and borders (with collapse,
+     Chromium paints them at the unstuck position and body text shows through) */
+  .hs-table { font-size: var(--text-sm); border-collapse: separate; border-spacing: 0; }
+  .hs-table td { overflow-wrap: anywhere; }
+  .hs-table caption { font-size: var(--text-sm); overflow-wrap: anywhere; }
+  .hs-table caption .hs-label { margin-inline-end: 0.5em; }
+  .hs-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: calc(var(--z-raised) + 1);   /* above frozen body cells */
+    background: var(--hs-surface, var(--color-canvas));
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  .hs-table thead:has(> tr + tr) { position: sticky; top: 0; z-index: calc(var(--z-raised) + 1); }
+  .hs-table thead:has(> tr + tr) th { position: static; }
+  .hs-table--plate { --hs-surface: var(--color-surface); }
+  .hs-table--plate thead th { background: var(--color-surface); }
+  /* Opt-in frozen first column: row headers stay visible while a wide table scrolls sideways. */
+  .hs-table--freeze tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: var(--z-raised);
+    background-color: var(--hs-surface, var(--color-canvas));
+    box-shadow: inset calc(-1 * var(--border-hairline)) 0 var(--color-line-subtle);
+  }
+  :dir(rtl) .hs-table--freeze tr > :first-child { box-shadow: inset var(--border-hairline) 0 var(--color-line-subtle); }
+  .hs-table--freeze thead tr > :first-child { z-index: calc(var(--z-raised) + 2); }
+  /* row states stay opaque on the frozen cell: the state colour is layered over the surface */
+  .hs-table.hs-table--freeze tbody tr:hover > :first-child { background-color: var(--hs-surface, var(--color-canvas)); background-image: linear-gradient(var(--color-accent-wash), var(--color-accent-wash)); }
+  .hs-table.hs-table--freeze tbody tr[aria-selected="true"] > :first-child { background-color: var(--hs-surface, var(--color-canvas)); background-image: linear-gradient(var(--color-accent-quiet), var(--color-accent-quiet)); }
+  .hs-table tbody th { font-weight: var(--weight-medium); }
+  .hs-table td, .hs-table th { padding: var(--space-2) var(--space-3); }
+  .hs-table :is(td, th):first-child { padding-inline-start: 0; }
+  .hs-table :is(td, th):last-child { padding-inline-end: 0; }
+  .hs-table--plate :is(td, th):first-child { padding-inline-start: var(--space-3); }
+  .hs-table--plate :is(td, th):last-child { padding-inline-end: var(--space-3); }
+  .hs-table tbody tr { transition: background-color var(--duration-fast) var(--ease-standard); }
+  .hs-table tbody tr:hover > * { background: var(--color-accent-wash); }
+  .hs-table tbody tr[aria-selected="true"] > * { background: var(--color-accent-quiet); }
+  .hs-table tfoot td, .hs-table tfoot th { border-top: var(--border-rule) solid var(--color-line-strong); font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  .hs-table--dense td, .hs-table--dense th { padding-block: var(--space-1); }
+  .hs-num, .hs-table td.hs-num, .hs-table th.hs-num { text-align: end; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .hs-table td.hs-nowrap { white-space: nowrap; }
+  /* Decimal alignment (th[data-align="decimal"] marks a column, td[data-align="decimal"] a cell).
+     hs-data.js puts the text from the first "." on into .hs-dec__tail and gives every tail of the
+     column the width of the widest, so under end alignment the points line up. Without the
+     script these cells are right-aligned like .hs-num. */
+  .hs-table [data-align="decimal"], .hs-table .hs-dec { text-align: end; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .hs-dec__tail { display: inline-block; text-align: start; }
+  /* Filter matches: hs-data.js registers the ranges as the custom highlight "hs-match" (no
+     elements are inserted); painted like <mark> */
+  ::highlight(hs-match) { background-color: var(--color-mark); }
+  /* Sort buttons live inside th; aria-sort sits on the active th only */
+  .hs-table th button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 1.75rem;
+    margin-inline: calc(-1 * var(--space-1));
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-xs);
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+  }
+  .hs-table th:first-child button { margin-inline-start: 0; }
+  .hs-table th:last-child button { margin-inline-end: 0; }
+  .hs-table th button:hover { color: var(--color-text-strong); background: var(--color-accent-wash); }
+  .hs-table th button::after { content: "↕"; color: var(--color-text-faint); font-size: 0.85em; }
+  .hs-table th[aria-sort="ascending"] button::after { content: "↑"; color: var(--color-accent); }
+  .hs-table th[aria-sort="descending"] button::after { content: "↓"; color: var(--color-accent); }
+  .hs-table th[aria-sort] { color: var(--color-text-strong); }
+  .hs-table th.hs-num button { flex-direction: row-reverse; }
+
+  .hs-table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+  .hs-table-tools .hs-search { flex: 1 1 14rem; max-inline-size: 22rem; min-height: 2.5rem; }
+  .hs-table-count { color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .hs-table-empty td { padding-block: var(--space-6); text-align: center; color: var(--color-text-muted); }
+
+  /* ---- Comparison matrix ------------------------------------------------------------- */
+  .hs-matrix th[scope="col"] { text-align: center; }
+  .hs-matrix td { text-align: center; }
+  .hs-matrix td:first-child, .hs-matrix th[scope="row"] { text-align: start; }
+  .hs-yes, .hs-no, .hs-partial { display: inline-flex; align-items: center; gap: 0.35em; font-size: var(--text-sm); white-space: nowrap; }
+  .hs-yes::before { content: "●"; color: var(--color-success); }
+  .hs-no::before { content: "○"; color: var(--color-text-faint); }
+  .hs-partial::before { content: "◐"; color: var(--color-warning); }
+  .hs-no { color: var(--color-text-muted); }
+
+  /* ---- Timeline ------------------------------------------------------------------------ */
+  .hs-timeline { list-style: none; padding: 0; display: grid; gap: 0; position: relative; }
+  .hs-timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0 0 var(--space-7) var(--space-7);
+  }
+  .hs-timeline > li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.3rem;
+    top: 0.55em;
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    border: var(--border-rule) solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-canvas);
+  }
+  .hs-timeline > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.6rem - 0.5px);
+    inset-block: calc(0.55em + 0.75rem) 0.25rem;
+    inline-size: 1px;
+    background: var(--color-line);
+  }
+  .hs-timeline > li[data-major]::before { background: var(--color-accent); }
+  .hs-timeline > li[aria-current]:not([aria-current="false"])::before { box-shadow: 0 0 0 4px var(--color-accent-wash-strong); background: var(--color-accent); }
+  .hs-timeline time, .hs-timeline__date { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .hs-timeline__title { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-timeline__body { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+  @media (min-width: 768px) {
+    .hs-timeline--dated > li { grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-6); padding-inline-start: 0; }
+    .hs-timeline--dated > li::before { inset-inline-start: calc(7rem + var(--space-3) - 0.3rem); }
+    .hs-timeline--dated > li:not(:last-child)::after { inset-inline-start: calc(7rem + var(--space-3)); }
+    .hs-timeline--dated > li > :first-child { text-align: end; padding-inline-end: var(--space-4); }
+    .hs-timeline--dated > li > :not(:first-child) { grid-column: 2; padding-inline-start: var(--space-4); }
+  }
+
+  /* ---- Chart container -------------------------------------------------------------- */
+  .hs-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+  .hs-chart__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-5); }
+  .hs-chart__title { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-chart__sub { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .hs-chart__canvas { position: relative; min-width: 0; }
+  .hs-chart__canvas > svg { inline-size: 100%; height: auto; overflow: visible; }
+  /* Dense charts whose labels cannot shrink with the viewBox: give the figure a minimum
+     drawing width (--hs-chart-min) and let it scroll inside its own box instead of
+     squeezing labels past the frame. The core overflow scan makes it a named, focusable
+     region whenever it actually scrolls. */
+  .hs-chart__canvas--scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .hs-chart__canvas--scroll > svg { min-inline-size: var(--hs-chart-min, 0px); }
+  .hs-chart__data summary { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .hs-chart__data[open] summary { margin-bottom: var(--space-3); }
+  .hs-chart__readout { font-variant-numeric: tabular-nums; color: var(--color-text-strong); font-size: var(--text-sm); }
+
+  /* SVG chart vocabulary (emitted by hs-data.js, usable by hand) */
+  .ch-grid line, line.ch-grid { stroke: var(--color-chart-grid); stroke-width: var(--graphic-stroke-hair); shape-rendering: crispEdges; }
+  .ch-axis line, .ch-axis path, line.ch-axis { stroke: var(--color-chart-axis); stroke-width: var(--graphic-stroke-hair); shape-rendering: crispEdges; }
+  .ch-tick, .ch-axis text { fill: var(--color-chart-label); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .ch-tick--lg { --hs-fs: var(--text-svg-lg); }
+  .ch-title { fill: var(--color-text-muted); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); font-family: var(--font-sans); }
+  .ch-line { fill: none; stroke: var(--hs-series, var(--color-data-focus)); stroke-width: var(--graphic-stroke-line); stroke-linejoin: round; stroke-linecap: round; }
+  .ch-area { fill: var(--hs-series, var(--color-data-focus)); opacity: 0.16; stroke: none; }
+  .ch-band { fill: var(--hs-series, var(--color-data-focus)); opacity: 0.14; }
+  .ch-bar { fill: var(--hs-series, var(--color-data-focus)); }
+  .ch-dot { fill: var(--hs-series, var(--color-data-focus)); stroke: var(--color-surface); stroke-width: var(--graphic-stroke); }
+  /* error bar (series errorbars: true): y0–y1 with a cap at each end, in the series colour; on a
+     bar it is drawn in the text ink so it shows over the bar's own colour */
+  .ch-err { fill: none; stroke: var(--hs-series, var(--color-data-focus)); stroke-width: var(--graphic-stroke); stroke-linecap: butt; }
+  .ch-err--bar { stroke: var(--color-text-strong); }
+  .ch-context { --hs-series: var(--color-data-context); }
+  .ch-s1 { --hs-series: var(--color-data-1); }
+  .ch-s2 { --hs-series: var(--color-data-2); }
+  .ch-s3 { --hs-series: var(--color-data-3); }
+  .ch-s4 { --hs-series: var(--color-data-4); }
+  .ch-s5 { --hs-series: var(--color-data-5); }
+  .ch-dash { stroke-dasharray: 5 4; }
+  .ch-label { fill: var(--color-text-strong); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .ch-label--muted { fill: var(--color-text-muted); }
+  /* label inside a filled mark (stacked segment) when the mark is dark: HS.chart sets it by contrast */
+  .ch-label--inverse { fill: var(--color-text-inverse); }
+  .ch-annot { stroke: var(--color-text-muted); stroke-width: var(--graphic-stroke-hair); fill: none; }
+  .ch-annot-text { fill: var(--color-text); font-size: calc(var(--hs-fs, var(--text-svg)) * var(--hs-k, 1)); font-family: var(--font-sans); }
+  .ch-marker { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: var(--border-strong); }
+  .ch-rule { stroke: var(--color-accent); stroke-width: var(--graphic-stroke); stroke-dasharray: 3 3; }
+  .ch-focus-ring { fill: none; stroke: var(--color-focus); stroke-width: var(--border-strong); }
+  [data-hs-series-dim] .ch-line:not([data-active]), [data-hs-series-dim] .ch-bar:not([data-active]) { opacity: 0.25; }
+  .ch-bar, .ch-dot, .ch-line, .ch-area { transition: opacity var(--duration-fast) var(--ease-standard); }
+
+  /* ---- Legend ------------------------------------------------------------------------ */
+  .hs-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; padding: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .hs-legend li { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0; }
+  .hs-swatch { flex: none; inline-size: 0.9rem; block-size: 0.9rem; border-radius: 3px; background: var(--hs-series, var(--color-data-focus)); }
+  .hs-swatch--line { block-size: 3px; border-radius: 2px; inline-size: 1.2rem; }
+  .hs-swatch--dot { border-radius: 50%; inline-size: 0.7rem; block-size: 0.7rem; }
+  .hs-legend--seq { display: grid; gap: var(--space-1); max-inline-size: 16rem; }
+  .hs-legend__ramp { block-size: 0.6rem; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--color-seq-1), var(--color-seq-2), var(--color-seq-3), var(--color-seq-4), var(--color-seq-5), var(--color-seq-6), var(--color-seq-7)); }
+  .hs-legend__ramp--div { background: linear-gradient(90deg, var(--color-div-n3), var(--color-div-n2), var(--color-div-n1), var(--color-div-0), var(--color-div-p1), var(--color-div-p2), var(--color-div-p3)); }
+  .hs-legend__ends { display: flex; justify-content: space-between; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+
+  /* ---- Heatmap cells ------------------------------------------------------------------- */
+  .hm-cell { stroke: var(--color-surface); stroke-width: var(--graphic-stroke-hair); }
+  .hm-1 { fill: var(--color-seq-1); } .hm-2 { fill: var(--color-seq-2); } .hm-3 { fill: var(--color-seq-3); }
+  .hm-4 { fill: var(--color-seq-4); } .hm-5 { fill: var(--color-seq-5); } .hm-6 { fill: var(--color-seq-6); } .hm-7 { fill: var(--color-seq-7); }
+  /* missing value (null, NaN, ±Infinity): an empty well, not a colour of the ramp */
+  .hm-none { fill: var(--color-surface-well); }
+  /* Never below the 12px annotation minimum (--text-2xs), even if a page lowers --hs-fs.
+     HS.chart picks --light / --dark per cell by computed contrast with the cell fill. */
+  .hm-label { font-size: calc(max(var(--hs-fs, var(--text-2xs)), var(--text-2xs)) * var(--hs-k, 1)); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .hm-label--light { fill: var(--color-text-strong); }
+  .hm-label--dark { fill: var(--color-text-inverse); }
+  /* Mid-tone fills where neither ink reaches 4.5:1: body-text polarity (strong digits) plus a halo
+     in --color-text-inverse, which becomes the digits' background (set by HS.chart; 3px ≈ 1.5px
+     outside the glyph, enough to fill the counters of 12px digits). */
+  :is(.hm-label, .ch-label)[class*="--halo"] { paint-order: stroke; stroke: var(--color-text-inverse); stroke-width: calc(3px * var(--hs-k, 1)); stroke-linejoin: round; }
+
+  /* ---- Insight: a sentence anchored by its number --------------------------------------- */
+  .hs-insight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-top: var(--border-hairline) solid var(--color-line);
+  }
+  .hs-insight__figure { color: var(--color-accent); font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.1; }
+  .hs-insight__text { color: var(--color-text-strong); }
+  .hs-insight__basis { color: var(--color-text-muted); font-size: var(--text-xs); }
+  @media (min-width: 768px) { .hs-insight { grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-6); } .hs-insight__basis { grid-column: 2; } }
+
+  /* ---- Dashboard panels (varied spans, not a uniform card grid) ------------------------- */
+  .hs-dash { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+  .hs-dash > * { grid-column: 1 / -1; min-width: 0; }
+  .hs-dash__panel { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); border: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-dash__panel > h3 { font-size: var(--text-base); margin-bottom: var(--space-3); }
+  @media (min-width: 1024px) {
+    .hs-dash { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .hs-dash > [data-span="3"] { grid-column: span 3; } .hs-dash > [data-span="4"] { grid-column: span 4; }
+    .hs-dash > [data-span="5"] { grid-column: span 5; } .hs-dash > [data-span="6"] { grid-column: span 6; }
+    .hs-dash > [data-span="7"] { grid-column: span 7; } .hs-dash > [data-span="8"] { grid-column: span 8; }
+    .hs-dash > [data-span="9"] { grid-column: span 9; }
+  }
+
+  /* ---- HTML annotation over a chart or image ------------------------------------------------ */
+  .hs-annot {
+    position: absolute;
+    max-inline-size: 14rem;
+    padding: var(--space-2) var(--space-3);
+    border-inline-start: var(--border-strong) solid var(--color-accent);
+    background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    pointer-events: none;
+  }
+}

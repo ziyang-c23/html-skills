@@ -1,0 +1,9 @@
+$ python3 run_steps.py faq
+decode([256]) = '�'   # b'\xe4\xb8'
+UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 0-1: unexpected end of data
+ValueError: vocab_size must be >= 256, got 100
+KeyError: 9999
+FileNotFoundError: [Errno 2] No such file or directory: 'missing.json'
+pair_counts([1, 2, 3, 1, 2, 3]) = {(1, 2): 2, (2, 3): 2, (3, 1): 1}
+max(counts, key=counts.get) = (1, 2)
+BPETokenizer().train('abcabc', 300) = 2   # merges: [(97, 98), (256, 99)]

@@ -1,0 +1,125 @@
+/* html-style · motion — utilities for the Motion System (references/motion.md).
+   Gate: decorative and narrative motion runs only when
+     :root[data-motion-state="full"]  (hidden initial states additionally need
+     .hs-motion-ready, added by hs-motion.js, so content can never stay hidden
+     when a script fails to load; .hs-reveal and .hs-text-reveal also need their
+     data-hs hook, so a missing hook never hides content)
+   which the inline boot script resolves from the reader override (data-motion)
+   and prefers-reduced-motion. No JS → no decorative motion (static is the safe
+   default). Ambient loops additionally stop when :root[data-ambient="paused"]
+   and pause while offscreen (hs-motion.js marks them data-hs-offscreen).
+   Tokens already zero travel/scale/stagger under reduce, so component state
+   transitions become same-length fades without extra rules here. */
+@layer motion {
+
+  /* ---- L3/L4 reveal of SECONDARY content (never body text) ----------------- */
+  :root.hs-motion-ready[data-motion-state="full"] :is([data-hs~="reveal"].hs-reveal, [data-hs~="reveal"] .hs-reveal):not([data-revealed]) {
+    opacity: 0;
+    translate: 0 var(--travel-medium);
+  }
+  /* The transition belongs to the revealed state only: entering the hidden state (when
+     hs-motion.js runs after the first style pass) is instant, never a fade-out. */
+  :root[data-motion-state="full"] .hs-reveal[data-revealed] {
+    transition-property: opacity, translate;
+    transition-duration: var(--duration-scene);
+    transition-timing-function: var(--ease-standard), var(--ease-enter);
+  }
+  :root[data-motion-state="full"] .hs-reveal { transition-delay: calc(min(var(--i, 0), 6) * var(--stagger-step)); }
+  /* Stagger a set (≤ 12 items share the window; the rest arrive together). */
+  :root[data-motion-state="full"] .hs-stagger > * {
+    transition-delay: calc(min(var(--i, 0), 12) * var(--stagger-dense));
+  }
+
+  /* ---- Text: phrase-level mask reveal (author splits into <span>s) ---------- */
+  .hs-text-reveal > span { display: inline-block; }
+  /* Waiting to play (hook present, script ran): phrases rest at the first keyframe so a title
+     already in view does not show, vanish and rise. Opacity keeps the text in the a11y tree. */
+  :root.hs-motion-ready[data-motion-state="full"] [data-hs~="text-reveal"].hs-text-reveal:not([data-play]) > span { opacity: 0; }
+  :root[data-motion-state="full"] .hs-text-reveal[data-play] > span {
+    animation: hs-rise var(--duration-scene) var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger-step) + var(--stagger-lead));
+  }
+  @keyframes hs-rise {
+    from { opacity: 0; translate: 0 0.45em; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; translate: 0 0; clip-path: inset(0 0 -0.2em 0); }
+  }
+
+  /* Variable-weight emphasis (Outfit wght axis), answers hover/focus only */
+  .hs-weight-shift { font-variation-settings: "wght" var(--hs-wght, 400); transition: font-variation-settings var(--duration-state) var(--ease-standard); }
+  .hs-weight-shift:is(:hover, :focus-visible) { --hs-wght: var(--weight-shift); }
+
+  /* Rolling number: JS writes the digits; CSS keeps width stable */
+  .hs-count { font-variant-numeric: tabular-nums; display: inline-block; min-inline-size: var(--hs-count-w, auto); }
+
+  /* ---- Scroll-driven (CSS timelines; decorative layers only) ------------------- */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :root[data-motion-state="full"] .hs-parallax {
+      animation: hs-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    :root[data-motion-state="full"] .hs-scroll-fade {
+      animation: hs-scroll-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    :root[data-motion-state="full"] .hs-scroll-draw path {
+      stroke-dasharray: 1;
+      animation: hs-draw-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+  @keyframes hs-parallax { from { translate: 0 var(--parallax-distance); } to { translate: 0 calc(-1 * var(--parallax-distance)); } }
+  @keyframes hs-scroll-fade { from { opacity: 0.15; } to { opacity: 1; } }
+  @keyframes hs-draw-scroll { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* ---- SVG: path drawing, flow, morph ------------------------------------------------ */
+  /* <path pathLength="1" class="hs-draw"> ; the data-hs="draw" hook (or the author) sets data-drawn.
+     The transition sits on the drawn state, so going to the undrawn start is instant. */
+  :root.hs-motion-ready[data-motion-state="full"] .hs-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :root.hs-motion-ready[data-motion-state="full"] :is(.hs-draw[data-drawn], [data-drawn] .hs-draw) { stroke-dashoffset: 0; transition: stroke-dashoffset var(--duration-narrative) var(--ease-in-out); }
+  :root[data-motion-state="full"]:not([data-ambient="paused"]) .dg-edge--flow { stroke-dasharray: 6 7; animation: hs-flow var(--duration-loop) linear infinite; }
+  @keyframes hs-flow { to { stroke-dashoffset: -104; } } /* 8 dash periods per loop: seamless, ~13 units/s */
+  .hs-morph path { transition: d var(--duration-narrative) var(--ease-in-out); }
+
+  /* ---- L5 ambient (bounded, pausable, never beside running text) ---------------------- */
+  :root[data-motion-state="full"]:not([data-ambient="paused"]) .hs-ambient { animation: hs-drift var(--duration-ambient) linear infinite alternate; }
+  :root[data-motion-state="full"]:not([data-ambient="paused"]) .hs-ambient--spin { animation: hs-orbit calc(var(--duration-ambient) * 2) linear infinite; }
+  :root[data-motion-state="full"]:not([data-ambient="paused"]) .hs-ambient--pulse { animation: hs-glow calc(var(--duration-ambient) / 3) var(--ease-in-out) infinite alternate; }
+  @keyframes hs-drift { from { translate: calc(-1 * var(--travel-small)) 0; } to { translate: var(--travel-small) calc(-1 * var(--travel-small)); } }
+  @keyframes hs-orbit { to { rotate: 1turn; } }
+  @keyframes hs-glow { from { opacity: 0.55; } to { opacity: 1; } }
+  .hs-live-dot { display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--color-success); }
+  :root[data-motion-state="full"]:not([data-ambient="paused"]) .hs-live-dot { animation: hs-glow var(--duration-loop) var(--ease-in-out) infinite alternate; }
+  /* Offscreen loops keep their phase but stop running (same specificity as the rules above, later). */
+  :root[data-motion-state] [data-hs-offscreen]:is(.hs-ambient, .hs-ambient--spin, .hs-ambient--pulse, .hs-live-dot, .dg-edge--flow) { animation-play-state: paused; }
+
+  /* Data marks: HtmlStyle.chart and page scripts move SVG geometry with HtmlStyle.tween
+     (one rAF mechanism, keyed by datum, --duration-narrative, instant under reduce).
+     No CSS geometry transition here, so nothing stacks on top of the tween. */
+
+  /* ---- Spatial: restrained tilt that answers the pointer ------------------------------- */
+  .hs-tilt {
+    transform: perspective(900px) rotate3d(var(--hs-tilt-axis, 0, 1, 0), var(--hs-tilt, 0deg));
+    transition: transform var(--duration-spring) var(--ease-spring);
+  }
+  :root[data-motion-state="full"] .hs-tilt[data-tilting] { transition-duration: var(--duration-follow); transition-timing-function: linear; }
+
+  /* ---- View transitions -------------------------------------------------------------------- */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--duration-state); }
+  ::view-transition-group(*) { animation-duration: var(--duration-scene); animation-timing-function: var(--ease-in-out); }
+  :root[data-motion-state="reduce"]::view-transition-group(*),
+  :root[data-motion-state="reduce"]::view-transition-old(*),
+  :root[data-motion-state="reduce"]::view-transition-new(*) { animation-duration: var(--duration-fast) !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+
+  /* ---- FLIP reorder helper (JS sets inline translate, then removes it) ----------------- */
+  .hs-flip { transition: translate var(--duration-scene) var(--ease-in-out), opacity var(--duration-fast) var(--ease-standard); }
+
+  /* ---- Interruption-safe press feedback for any custom control ------------------------- */
+  .hs-press { transition: scale var(--duration-feedback) var(--ease-standard); }
+  .hs-press:active { scale: var(--scale-press); }
+}

@@ -1,0 +1,196 @@
+/* html-style · base — document defaults, editorial typography, CJK rules,
+   focus and selection. Element selectors only (no classes) except .hs-flow. */
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--leading-body);
+    scroll-padding-top: var(--scroll-offset);
+    accent-color: var(--color-accent);
+  }
+  :root[data-motion-state="full"] { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    font-size: var(--text-base);
+    font-kerning: normal;
+    font-variant-numeric: proportional-nums;
+    overflow-wrap: break-word;
+    text-autospace: normal;              /* CJK ↔ Latin spacing (Baseline 2025) */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-canvas);
+  }
+
+  ::selection { background: var(--color-selection); color: var(--color-text-strong); }
+
+  /* Focus: one ring everywhere, drawn as outline so it is never clipped by state fills. */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius-xs);
+  }
+
+  /* ---- Headings ------------------------------------------------------- */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-strong);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 { font-size: var(--text-3xl); line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+  h4 { font-size: var(--text-lg); }
+  h5, h6 { font-size: var(--text-base); }
+  h6 { color: var(--color-text-muted); }
+  /* Han text is set solid in running text; section headings get a hair of air instead of Latin-style tightening. */
+  :is(h2, h3, h4):lang(zh) { letter-spacing: var(--tracking-cjk-heading); }
+
+  /* ---- Running text ------------------------------------------------------ */
+  p { text-wrap: pretty; }
+  strong, b { font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  em, i, cite, dfn { font-style: italic; }
+  /* Chinese has no italic: emphasis becomes weight; titles and defined terms stay upright. */
+  :is(em, i):lang(zh) { font-style: normal; font-weight: var(--weight-semibold); }
+  :is(cite, dfn):lang(zh) { font-style: normal; }
+  dfn { font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  small { font-size: var(--text-sm); }
+  sub, sup { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.5em; }
+  sub { bottom: -0.25em; }
+  abbr[title] { text-decoration: underline dotted var(--color-line-strong); text-underline-offset: 0.2em; cursor: help; }
+  mark { background: var(--color-mark); color: inherit; padding: 0.05em 0.2em; border-radius: var(--radius-xs); }
+  del { text-decoration-color: var(--color-danger); }
+  ins { text-decoration-color: var(--color-success); }
+  q { quotes: "“" "”" "‘" "’"; }
+
+  a {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color var(--duration-fast) var(--ease-standard), text-decoration-color var(--duration-fast) var(--ease-standard);
+  }
+  a:hover { color: var(--color-link-hover); text-decoration-color: currentColor; }
+  a:not([class]) { overflow-wrap: anywhere; }
+
+  /* ---- Lists -------------------------------------------------------------- */
+  ul, ol { padding-inline-start: 1.35em; }
+  li { padding-inline-start: 0.2em; }
+  li + li { margin-top: 0.35em; }
+  li::marker { color: var(--color-accent); }
+  ol > li::marker { font-variant-numeric: tabular-nums; font-weight: var(--weight-medium); }
+  dt { font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  dd { margin-inline-start: 0; color: var(--color-text-muted); }
+
+  /* ---- Code & keyboard ---------------------------------------------------- */
+  code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.875em; font-variant-ligatures: none; }
+  :not(pre) > code {
+    padding: 0.08em 0.36em;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-well);
+    color: var(--color-text-strong);
+    overflow-wrap: anywhere;
+    /* slice (the default), not clone: a cloned fragment that breaks at a space inside the code
+       hangs its end padding past the line edge (measured 1–3 px at 360–414 px in Chromium) */
+  }
+  kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.05em 0.4em;
+    border: var(--border-hairline) solid var(--color-line);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    font-size: 0.78em;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: 0.08em;
+  }
+  pre { line-height: var(--leading-code); tab-size: 2; }
+
+  /* ---- Quotes & rules ----------------------------------------------------- */
+  blockquote {
+    padding-inline-start: var(--space-5);
+    border-inline-start: var(--border-strong) solid var(--color-line);
+    font-family: var(--font-serif);
+    font-size: 1.06em;
+    color: var(--color-text);
+  }
+  hr {
+    border: 0;
+    height: 1px;
+    background: var(--color-line);
+    margin-block: var(--space-8);
+    margin-inline: 0;
+    inline-size: 100%;
+  }
+
+  /* ---- Tables (base; components add density & behaviours) ---------------- */
+  table { width: 100%; font-variant-numeric: tabular-nums lining-nums; font-size: var(--text-sm); line-height: var(--leading-snug); }
+  caption { caption-side: top; text-align: start; padding-bottom: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+  th { text-align: start; font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  th, td { padding: var(--space-2) var(--space-3); vertical-align: top; }
+  thead th { border-bottom: var(--border-hairline) solid var(--color-line-strong); vertical-align: bottom; }
+  tbody tr + tr > * { border-top: var(--border-hairline) solid var(--color-line-subtle); }
+
+  /* ---- Media ----------------------------------------------------------------- */
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+    max-width: var(--measure-caption);
+  }
+  svg { overflow: visible; }
+  math { font-family: var(--font-math); font-size: 1.08em; }
+  math[display="block"] { margin-block: var(--space-5); overflow-x: auto; overflow-y: hidden; padding-block: var(--space-1); }
+  /* Inline formula wider than its column scrolls inside its own box instead of pushing the page
+     sideways — in CSS alone, so it also holds without JS. The core script marks the ones that do
+     overflow with .hs-math-scroll and makes them focusable, named regions (WCAG 2.1.1). */
+  math:not([display="block"]) { max-inline-size: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; scrollbar-width: thin; }
+  /* MathML Core in Chromium ignores columnalign; map the common values to text-align per column.
+     Zero-specificity :where() groups in source order give MathML's precedence: mtd > mtr > mtable.
+     Physical left/right, as MathML defines them. */
+  :where(mtable[columnalign="left"] > mtr > mtd, mtable[columnalign^="left "] > mtr > mtd:nth-child(1),
+    mtable[columnalign="right left"] > mtr > mtd:nth-child(2), mtable[columnalign="left left"] > mtr > mtd:nth-child(2),
+    mtable[columnalign="right center left"] > mtr > mtd:nth-child(3), mtable[columnalign="right left right left"] > mtr > mtd:nth-child(2n)) { text-align: left; }
+  :where(mtable[columnalign="right"] > mtr > mtd, mtable[columnalign^="right "] > mtr > mtd:nth-child(1),
+    mtable[columnalign="left right"] > mtr > mtd:nth-child(2), mtable[columnalign="right left right left"] > mtr > mtd:nth-child(2n+1)) { text-align: right; }
+  :where(mtable[columnalign="center"] > mtr > mtd, mtable[columnalign="right center left"] > mtr > mtd:nth-child(2)) { text-align: center; }
+  :where(mtr[columnalign="left"] > mtd) { text-align: left; }
+  :where(mtr[columnalign="right"] > mtd) { text-align: right; }
+  :where(mtr[columnalign="center"] > mtd) { text-align: center; }
+  :where(mtd[columnalign="left"]) { text-align: left; }
+  :where(mtd[columnalign="right"]) { text-align: right; }
+  :where(mtd[columnalign="center"]) { text-align: center; }
+
+  /* ---- Disclosure ---------------------------------------------------------- */
+  summary { cursor: pointer; }
+  summary:focus-visible { outline-offset: 4px; }
+
+  /* ---- Form controls (base metrics; components style them) ------------------- */
+  input, select, textarea, button { min-height: var(--target-min); }
+  ::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+  /* ---- Vertical flow: one rhythm for every prose container ------------------
+     Applies to .hs-flow and to the article lane grid (grid items never collapse
+     margins, so only margin-top is used: the gap belongs to the later block). */
+  :is(.hs-flow, .hs-article, .hs-band, .hs-annotated > div) > * + * { margin-top: var(--space-flow); }
+  :is(.hs-flow, .hs-article, .hs-band) > :is(h2, h3, h4, h5, h6, .hs-section-head) { margin-top: var(--space-8); }
+  :is(.hs-flow, .hs-article, .hs-band) > h2 { margin-top: var(--space-9); }
+  :is(.hs-flow, .hs-article, .hs-band) > :is(h2, h3, h4, h5, h6) + * { margin-top: var(--space-4); }
+  :is(.hs-flow, .hs-article, .hs-band) > h2 + :is(h3, h4) { margin-top: var(--space-5); }
+  :is(.hs-flow, .hs-article, .hs-band) > :is(figure, pre, table, hr, .hs-plate, .hs-callout, .hs-figure, .hs-code, .hs-table-wrap, .hs-pullquote, .hs-quote, .hs-block, .hs-equation, .hs-steps, .hs-chart, .hs-kpis, .hs-summary, .hs-scrolly, .hs-workbench, .hs-terminal, .hs-gallery, .hs-annotated:has(> :is(figure, .hs-plate))) { margin-top: var(--space-block); }
+  :is(.hs-flow, .hs-article, .hs-band) > :is(figure, pre, table, .hs-plate, .hs-callout, .hs-figure, .hs-code, .hs-table-wrap, .hs-quote, .hs-block, .hs-equation, .hs-chart, .hs-kpis, .hs-summary, .hs-terminal) + :not(h2, h3, h4, h5, h6) { margin-top: var(--space-block); }
+  :is(.hs-flow, .hs-article, .hs-band) > :first-child { margin-top: 0; }
+}

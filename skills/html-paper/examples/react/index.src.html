@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script data-hs-boot></script>
+<meta name="color-scheme" content="light dark">
+<title>ReAct：语言模型中推理与行动的协同交互范式 · 论文精读</title>
+<meta name="description" content="ReAct 将自由语言推理与环境行动交错编入同一决策轨迹：增广动作空间、回退策略、四项基准与人工归因证据、局限边界与智能体谱系演进。">
+<link rel="stylesheet" href="html-style:assets/css/html-style.css">
+<style>
+@layer page {
+  /* 1. 全篇主线与关键结果：单一边界（纸面靠色差与画布分离，关键结果用凹陷底色 + 左强调竖条，不套双框）。 */
+  #map .hs-spine {
+    --hs-spine-w: 11.5rem;
+  }
+  #map .hs-spine > li {
+    align-items: baseline;
+    padding: var(--space-3) var(--space-3);
+    margin-inline: calc(var(--space-3) * -1);
+    border-radius: var(--radius-md);
+    transition: background var(--duration-fast) var(--ease-standard);
+  }
+  #map .hs-spine > li:hover {
+    background: var(--color-accent-wash);
+  }
+  #map .hs-spine__role {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-text-strong);
+    font-weight: var(--weight-semibold);
+  }
+  #map .hs-spine__role::before {
+    content: counter(hs-spine);
+    flex-shrink: 0;
+    min-inline-size: 1.25rem;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  #map .hs-spine__text {
+    color: var(--color-text);
+    line-height: var(--leading-body);
+  }
+  #map .hs-spine__text > strong:first-child {
+    display: inline-block;
+    padding: 0.04em var(--space-2);
+    margin-inline-end: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-surface);
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  #map .hs-spine__text > a[href^="#"] {
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    white-space: nowrap;
+  }
+  #map .hs-spine__text > a[href^="#"]:hover {
+    color: var(--color-accent-strong);
+    border-bottom-color: var(--color-accent-strong);
+  }
+  #map #key-result {
+    position: relative;
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + var(--border-accent));
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-well);
+  }
+  #map #key-result::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-3);
+    inset-inline-start: var(--space-3);
+    inline-size: var(--border-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+  @media print, (min-width: 768px) {
+    #map .hs-spine > li { gap: var(--space-3) var(--space-5); }
+  }
+
+  /* 2. 研究脉络标题行与关系徽章对齐。 */
+  #value-lineage ~ .hs-timeline .hs-timeline__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* 3. 作者与团队卡片：靠纸面色差立界、收窄字段标签栏、以细线分隔来源页脚，避免三栏挤压。 */
+  #authors ~ .hs-case,
+  #authors ~ * .hs-case {
+    padding: var(--space-5) var(--space-6);
+    gap: var(--space-4) var(--space-6);
+  }
+  #authors ~ .hs-case .hs-case__meta,
+  #authors ~ * .hs-case .hs-case__meta {
+    gap: var(--space-2);
+    line-height: var(--leading-snug);
+  }
+  #authors ~ .hs-case .hs-slots > div,
+  #authors ~ * .hs-case .hs-slots > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+  @media (min-width: 768px) {
+    #authors ~ .hs-case .hs-slots > div,
+    #authors ~ * .hs-case .hs-slots > div {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+  @media (min-width: 1024px) {
+    #authors ~ .hs-case,
+    #authors ~ * .hs-case {
+      grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr);
+    }
+    #authors ~ .hs-case .hs-case__meta,
+    #authors ~ * .hs-case .hs-case__meta {
+      padding-inline-end: var(--space-5);
+      border-inline-end: var(--border-hairline) solid var(--color-line-subtle);
+    }
+  }
+  #authors ~ .hs-case .hs-source,
+  #authors ~ * .hs-case .hs-source {
+    padding-top: var(--space-3);
+    border-top: var(--border-hairline) solid var(--color-line-subtle);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* 4. 图与图注对齐：自然尺寸原图放进占满文字栏宽的纸面衬底居中，图注与图框左右齐平；多面板图底边对齐、标签居中。 */
+  .hs-figure > figcaption { max-width: 100%; }
+  .hs-figure:not(.hs-figure--wide):not(.hs-figure--full) > .hs-figure__frame[data-fit="natural"] {
+    inline-size: 100%;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    display: grid;
+    place-items: center;
+  }
+  .hs-figure:not(.hs-figure--wide):not(.hs-figure--full) > .hs-figure__frame[data-fit="natural"] > :is(.hs-thumb, img) {
+    max-inline-size: min(100%, var(--hs-figure-max, 30rem));
+  }
+  .hs-figure .hs-panels .hs-panel { grid-template-rows: 1fr auto; align-items: center; justify-items: center; }
+  .hs-figure .hs-panels .hs-panel__tag { text-align: center; }
+  @media (min-width: 480px) {
+    .hs-statbar__row { grid-template-columns: minmax(10.5rem, max-content) minmax(0, 1fr) 4.2rem; }
+  }
+  table.hs-results td[colspan] { text-align: center; }
+  table.hs-matrix :is(th, td):last-child { text-align: start; }
+
+  /* 5. 三层阅读深度切换（略读 / 通读 / 细读）：宽屏放左侧边栏，窄屏放首屏之后；无 JS 与打印隐藏。 */
+  .paper-depth { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .paper-depth__label { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .paper-depth--rail { margin-bottom: var(--space-5); }
+  .paper-depth--rail .paper-depth__label { flex-basis: 100%; }
+  @media (min-width: 1024px) { .paper-depth--head { display: none; } }
+  :root:not(.hs-js) .paper-depth { display: none; }
+  @media print { .paper-depth { display: none; } }
+}
+</style>
+<script src="html-style:assets/js/html-style.js" defer></script>
+<script src="html-style:assets/js/hs-navigation.js" defer></script>
+<script src="html-style:assets/js/hs-reading.js" defer></script>
+<script src="html-style:assets/js/hs-media.js" defer></script>
+<script src="html-style:assets/js/hs-motion.js" defer></script>
+<script src="html-style:assets/js/hs-data.js" defer></script>
+</head>
+<body>
+<a class="hs-skip" href="#main">跳到正文</a>
+
+<header class="hs-header">
+  <div class="hs-header__inner">
+    <a class="hs-brand" href="#top"><span class="hs-brand__mark" aria-hidden="true">✦</span>论文精读</a>
+    <div class="hs-header__tools">
+      <button class="hs-command-trigger" type="button" data-hs-command-open aria-keyshortcuts="Control+K Meta+K /">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="hs-command-trigger__label">查找</span><kbd>⌘K</kbd>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-theme-toggle aria-label="主题：跟随系统（点击切换）">
+        <svg data-show="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg data-show="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg data-show="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hs-icon-button hs-toggle" type="button" data-hs-motion-toggle aria-pressed="false" aria-label="减少动态效果">
+        <svg data-show="full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M3 18c2.5-5 5.5-5 8 0" opacity=".45"/></svg>
+        <svg data-show="reduced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 17h10" opacity=".45"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hs-progress" data-hs="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="hs-main">
+<div class="hs-shell hs-shell--longform">
+  <div class="hs-rail hs-rail--sticky">
+    <div class="paper-depth paper-depth--rail" data-hs="depth" data-target="#paper" role="radiogroup" aria-labelledby="depth-label-rail">
+      <span class="paper-depth__label" id="depth-label-rail">阅读深度</span>
+      <div class="hs-segmented">
+        <label><input type="radio" name="depth-rail" value="skim"><span>略读</span></label>
+        <label><input type="radio" name="depth-rail" value="read"><span>通读</span></label>
+        <label><input type="radio" name="depth-rail" value="deep" checked><span>细读</span></label>
+      </div>
+    </div>
+    <nav aria-label="本文目录">
+      <p class="hs-rail__title">目录</p>
+      <div class="hs-toc" data-hs="toc"><ol data-toc="3"></ol></div>
+      <p class="hs-toc__meta">按 <kbd>/</kbd> 或 <kbd>⌘K</kbd> 检索全文</p>
+    </nav>
+  </div>
+
+  <article class="hs-article" id="paper" data-hs-anchors data-numbered>
+
+    <!-- ================================================= 快速层：文首 -->
+    <header class="hs-annotated" id="top">
+      <div>
+        <p class="hs-kicker"><span>论文精读</span><span>语言智能体</span></p>
+        <h1 class="hs-title">ReAct：<wbr>语言模型中推理与<wbr>行动的协同交互范式</h1>
+        <p class="hs-dek" lang="en">ReAct: Synergizing Reasoning and Acting in Language Models</p>
+        <dl class="hs-meta">
+          <div><dt>作者</dt><dd>Shunyu Yao（姚顺雨）、Jeffrey Zhao、Dian Yu、Nan Du、Izhak Shafran、Karthik Narasimhan、Yuan Cao（Princeton University 与 Google Research）</dd></div>
+          <div><dt>发表</dt><dd>ICLR 2023（Oral）</dd></div>
+          <div><dt>依据版本</dt><dd>arXiv 2210.03629v3（2023-03-10，ICLR 2023 终稿 TeX 源文件与 PDF，共 33 页）</dd></div>
+          <div><dt>阅读状态</dt><dd>正文 §1–§6、表 1–4、图 1–5、附录 A–B、项目页与官方仓库信息已核对；附录 C–D 提示词与轨迹长表仅抽查</dd></div>
+        </dl>
+      </div>
+      <aside class="hs-margin" aria-label="论文与多源资料">
+        <dl class="hs-meta">
+          <div><dt>论文</dt><dd><a href="https://arxiv.org/abs/2210.03629v3">arXiv 2210.03629v3</a></dd></div>
+          <div><dt>评审</dt><dd><a href="https://openreview.net/forum?id=WE_vluYUL-X">OpenReview（ICLR 2023 Oral）</a></dd></div>
+          <div><dt>项目页</dt><dd><a href="https://react-lm.github.io/">react-lm.github.io</a>（原文脚注 1）</dd></div>
+          <div><dt>官方代码</dt><dd><a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a>（MIT，GPT-3 提示）</dd></div>
+          <div><dt>作者解读</dt><dd><a href="https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/">Google Research 博客（2022-11）</a></dd></div>
+          <div><dt>引用</dt><dd><a href="#cite">BibTeX</a></dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <!-- ================================================= 快速层：TL;DR + 原文 Abstract -->
+    <section class="hs-abstract" id="overview" aria-labelledby="overview-label">
+      <span class="hs-abstract__label" id="overview-label">TL;DR</span>
+      <p>大语言模型的内部推理（如 Chain-of-Thought）缺乏外部信息接地，易发生事实幻觉与错误传播；纯行动规划（Act-only）则缺乏高层子目标分解与异常处理。ReAct 将自由语言推理轨迹并入智能体动作空间，令模型在同一条序列中交错生成 Thought、Action 与 Observation，以推理指导行动并以环境观测校正推理。在 PaLM-540B 上，ReAct 于 FEVER 将准确率由 CoT 的 56.3% 提至 60.9%（并将 HotpotQA 失败幻觉率由 56% 降至 0%），与 CoT-SC 结合后同时领先两项知识基准；在 ALFWorld 与 WebShop 上仅凭 1–2 条示例即较模仿/强化学习基线绝对提升 34% 与 10% 成功率，但冻结提示范式仍受限于上下文容量，微调亦仅在 HotpotQA 上完成初步验证。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </section>
+
+    <details id="original-abstract">
+      <summary>论文原文摘要（Original Abstract，保留英文原文）</summary>
+      <blockquote lang="en">
+        <p>While large language models (LLMs) have demonstrated impressive performance across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments.</p>
+        <p>We apply our approach, named ReAct, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines in addition to improved human interpretability and trustworthiness. Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generating human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples.</p>
+      </blockquote>
+    </details>
+
+    <!-- ================================================= 快速层：全篇主线 + 关键结果 -->
+    <section class="hs-summary" id="map" aria-labelledby="map-title">
+      <h2 id="map-title" data-unnumbered data-hs-no-anchor data-toc-skip>全篇主线</h2>
+      <ol class="hs-spine">
+        <li data-role="mechanism"><span class="hs-spine__role">增广动作空间</span><span class="hs-spine__text"><strong><span data-tex="\hat{\mathcal{A}}=\mathcal{A}\cup\mathcal{L}"></span></strong>将自由语言推理轨迹并入智能体动作空间，语言动作不改变环境状态而仅写回决策上下文，构成可观测工作记忆。<a href="#m-space">§2.1</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">交错调度与回退</span><span class="hs-spine__text"><strong>密集 / 稀疏 + 2 条回退</strong>知识任务密集交替并配步数与多数票置信度回退规则（ReAct + CoT-SC），长程决策由模型异步插入稀疏推理。<a href="#m-schedule">§2.2</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">跨域动作接口</span><span class="hs-spine__text"><strong>3 类文本环境</strong>以同一提示骨架分别对接最小化维基百科 API、ALFWorld 文本家务指令与 WebShop 网页操作，迫使模型显式规划。<a href="#m-primitives">§2.3</a></span></li>
+        <li data-role="mechanism"><span class="hs-spine__role">轨迹自举微调</span><span class="hs-spine__text"><strong>3,000 条正确轨迹</strong>以最终答案筛选 ReAct 生成轨迹微调 PaLM-8B / 62B，突破上下文示例容量上限并验证交互技能的可训练性。<a href="#m-finetune">§2.4</a></span></li>
+      </ol>
+      <div class="hs-insight" id="key-result">
+        <p class="hs-insight__figure">71% SR · 64.6% Acc</p>
+        <p class="hs-insight__text">在交互决策基准 ALFWorld 上，2-shot ReAct（best of 6）以 71% 成功率较 10 万条轨迹训练的 BUTLER（37%）绝对高出 34 个百分点；在知识事实验证 FEVER 上，ReAct 将 CoT 准确率由 56.3% 提至 60.9%，与 CoT-SC 组合进一步达 64.6%。<span class="hs-claim" data-claim="cited">引述</span></p>
+        <p class="hs-insight__basis">条件：PaLM-540B 贪心解码（CoT-SC 采样 21 条，温度 0.7）；ALFWorld 报告 6 组排列最优值（均值 57%）。依据：原文表 1 与表 3，见 <a href="#e-knowledge">§3.1</a> 与 <a href="#e-alfworld">§3.3</a>。</p>
+      </div>
+    </section>
+
+    <div class="paper-depth paper-depth--head" data-hs="depth" data-target="#paper" role="radiogroup" aria-labelledby="depth-label-head">
+      <span class="paper-depth__label" id="depth-label-head">阅读深度</span>
+      <div class="hs-segmented">
+        <label><input type="radio" name="depth-head" value="skim"><span>略读</span></label>
+        <label><input type="radio" name="depth-head" value="read"><span>通读</span></label>
+        <label><input type="radio" name="depth-head" value="deep" checked><span>细读</span></label>
+      </div>
+    </div>
+
+    <details class="hs-toc hs-toc--inline hs-rail--inline-only">
+      <summary>目录</summary>
+      <ol data-toc></ol>
+    </details>
+
+    <!-- ================================================= 1 背景与动机 -->
+    <h2 id="background">背景与动机</h2>
+    <p>在大语言模型（LLM）研究中，Chain-of-Thought（CoT，思维链）推理与 Action Plan Generation（动作规划生成）长期分轨发展：前者仅依赖模型内部参数表示推演，无法获取外部实时事实，易陷入事实幻觉与错误传播；后者虽能对接外部环境或工具，却缺少高层目标分解与工作记忆维护。本文提出将自由语言推理与任务动作交错编入同一决策序列，使两种能力形成闭环协同。<a class="hs-cite" href="#ref-paper">1，§1</a></p>
+
+    <div class="hs-source-pair hs-lane-wide" data-layer="read" data-fold="原文摘录与精读解读（§1：推理与行动的双向互补）">
+      <div class="hs-source-pair__original" data-label="原文摘录（§1）">
+        <p lang="en">However, this “chain-of-thought” reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world, which limits its ability to reason reactively or update its knowledge. […] In this work, we present ReAct, a general paradigm to combine reasoning and acting with language models […] which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. Wikipedia) to incorporate additional information into reasoning (act to reason).</p>
+      </div>
+      <div class="hs-source-pair__reading">
+        <p>这段原文点明了 ReAct 与“先规划再执行”流水线的根本区别：作者瞄准的是<strong>交错协同</strong>——<code>reason to act</code>（用语言追踪子目标、注入常识与处理异常）与 <code>act to reason</code>（用外部检索或交互观测更新推理前提）在同一条 token 轨迹中实时互馈。<span class="hs-claim" data-claim="inferred">推断</span></p>
+      </div>
+    </div>
+
+    <div class="hs-annotated" data-layer="read" data-fold="表 1 三类语言模型任务求解范式对比">
+      <div>
+        <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-paradigm-cap">
+          <table class="hs-table" id="tab-paradigm">
+            <caption id="tab-paradigm-cap"><span class="hs-label">表 1</span>语言模型任务求解的三类范式对比。<span class="hs-source">据原文 §1–§2 与 §5 整理。</span></caption>
+            <thead><tr><th scope="col">求解范式</th><th scope="col">外部信息获取</th><th scope="col">高层规划与纠错</th><th scope="col">典型失效模式</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CoT（仅推理）</th><td>无，局限于参数记忆</td><td>可分步推演内部知识</td><td>事实幻觉与错误沿推理链传播</td></tr>
+              <tr><th scope="row">Act-only（仅行动）</th><td>有，可调 API / 交互</td><td>隐式映射，缺子目标追踪</td><td>无效重复动作、忽略观测或误判终止</td></tr>
+              <tr><th scope="row">ReAct（推理 + 行动）</th><td>有，观测直接写回上下文</td><td>显式分解目标与动态调整</td><td>轨迹受格式约束易陷入重复循环或触及长度上限</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>相对此前最接近的闭环具身工作 Inner Monologue（将环境状态与目标进度反馈注入提示），作者强调其“独白”局限于复述外部状态，而 ReAct 允许模型自由生成高层分解、常识先验与异常恢复推理<a class="hs-noteref" href="#sn-blog">1</a>。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§1、§4</a></p>
+      </div>
+      <aside class="hs-sidenote" data-n="1" id="sn-blog">共同作者 Shunyu Yao 与 Yuan Cao 在 2022 年 11 月的 Google Research 官方博客中将 ReAct 动机类比为人类在厨房做菜时“边自言自语规划进度、边翻看冰箱或检索菜谱”的协同认知过程（作者解读语境，不替代正文实证）<a class="hs-cite" href="#ref-blog">2</a>。</aside>
+    </div>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-1" data-hs="lightbox">
+      <div class="hs-figure__frame">
+        <button class="hs-thumb" type="button"><img src="figures/fig1-teaser.png" width="1777" height="1466" alt="两类任务对比图。上半部分 HotpotQA 同一问题下四栏并列：(1a) Standard 直接误答 iPod；(1b) CoT 编造 Apple TV 导致错误答案；(1c) Act-Only 检索到 Front Row (software) 却无推理直接误答 yes；(1d) ReAct 经四步 Thought–Act–Obs 交替，从 Front Row 检索失败恢复并得出正确答案 keyboard function keys。下半部分 ALFWorld 找胡椒罐任务：(2a) Act-Only 反复在空水槽执行 take 失败；(2b) ReAct 先思考常见位置再按序检查并完成放置。"></button>
+      </div>
+      <figcaption><span class="hs-label">图 1</span>对照上下两组轨迹理解双向协同：上方 HotpotQA 展示 (1b) CoT 幻觉与 (1c) Act-only 无法从观测综合答案，而 (1d) ReAct 在检索未命中后靠 Thought 改写实体名得出正解；下方 ALFWorld 展示 (2b) ReAct 用两条稀疏 Thought 规划位置与转移子目标，避免了 (2a) Act-only 的重复无效动作。<span class="hs-source">图源：原文 Figure 1（arXiv 2210.03629v3，第 2 页），由 arXiv 源文件 <code>teaser-new.pdf</code> 渲染。</span></figcaption>
+    </figure>
+
+    <div class="hs-block" data-kind="question" id="rq">
+      <p class="hs-block__head"><span class="hs-block__kind">研究问题</span></p>
+      <div class="hs-block__body">
+        <p>将自由语言推理轨迹与任务特定动作交错生成，能否在知识密集型推理与交互式决策两类任务上系统超越仅推理（CoT）与仅行动（Act-only）基线，并提升决策过程的可解释性与可控性？</p>
+      </div>
+    </div>
+
+    <!-- ================================================= 2 方法与机制 -->
+    <h2 id="method">方法与机制</h2>
+    <p>ReAct 不改动大语言模型的网络结构或预训练目标，而是通过增广动作空间将自由语言推理并入智能体交互回路，并围绕该统一接口设计交错调度与回退策略、跨域文本动作原语以及小模型轨迹自举微调。<a class="hs-cite" href="#ref-paper">1，§2–§4</a></p>
+
+    <h3 id="m-space">增广动作空间</h3>
+    <p>在标准智能体交互中，策略须直接从观测—动作历史 <span data-tex="c_t"></span> 隐式映射下一步环境动作 <span data-tex="a_t \in \mathcal{A}"></span>。ReAct 将动作空间扩展为 <span data-tex="\hat{\mathcal{A}} = \mathcal{A} \cup \mathcal{L}"></span>，其中 <span data-tex="\mathcal{L}"></span> 为自然语言空间：语言动作（Thought）不作用于外部世界也不产生环境观测，而是通过对当前上下文组合推理并将结果写回上下文，为后续行动或推理提供显式工作记忆。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§2</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="定义 1、式 (1)–(2)、表 2 记号表与语言动作的五类功能">
+      <div class="hs-block" data-kind="definition" id="def-react">
+        <p class="hs-block__head"><span class="hs-block__kind">定义 1</span> <span class="hs-block__name">Augmented Action Space（增广动作空间）与语言动作</span></p>
+        <div class="hs-block__body">
+          <p>设环境动作集合为 <span data-tex="\mathcal{A}"></span>、自由语言空间为 <span data-tex="\mathcal{L}"></span>，ReAct 定义增广动作空间 <span data-tex="\hat{\mathcal{A}}=\mathcal{A}\cup\mathcal{L}"></span>。当策略采样到环境动作 <span data-tex="a_t\in\mathcal{A}"></span> 时触发外部执行并返回观测 <span data-tex="o_{t+1}"></span>；当采样到语言动作（Thought / Reasoning Trace）<span data-tex="\hat{a}_t\in\mathcal{L}"></span> 时不改变环境状态、不产生观测，仅将其追加至上下文 <span data-tex="c_{t+1}=(c_t,\hat{a}_t)"></span>。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§2</a></p>
+        </div>
+      </div>
+
+      <div class="hs-equation" id="eq-context">
+        <div data-tex="c_t = (o_1, a_1, \ldots, o_{t-1}, a_{t-1}, o_t), \qquad a_t \sim \pi(\cdot \mid c_t)" data-display="true"></div>
+        <span class="hs-equation__num">(1)</span>
+        <p class="hs-equation__note">据原文 §2 行内公式整理。决策上下文 <span data-tex="c_t"></span> 记录至时间步 <span data-tex="t"></span> 的观测与动作序列，当 <span data-tex="c_t \mapsto a_t"></span> 需要多步隐式计算时，直接学习策略十分困难。</p>
+      </div>
+
+      <div class="hs-equation" id="eq-augment">
+        <div data-tex="\hat{\mathcal{A}} = \mathcal{A} \cup \mathcal{L}, \qquad c_{t+1} = \begin{cases}(c_t,\, \hat{a}_t), &amp; \hat{a}_t \in \mathcal{L} \\ (c_t,\, a_t,\, o_{t+1}), &amp; a_t \in \mathcal{A}\end{cases}" data-display="true"></div>
+        <span class="hs-equation__num">(2)</span>
+        <p class="hs-equation__note">据原文 §2 增广动作空间定义整理。两条转移分支的不对称性使语言动作成为零环境副作用的显式中间计算。</p>
+      </div>
+
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-notation-cap">
+        <table class="hs-table hs-notation" id="tab-notation">
+          <caption id="tab-notation-cap"><span class="hs-label">表 2</span>ReAct 形式化记号说明。<span class="hs-source">据原文 §2。</span></caption>
+          <thead><tr><th scope="col">记号</th><th scope="col">含义</th><th scope="col">在本文中的实例化</th></tr></thead>
+          <tbody>
+            <tr><td><span data-tex="o_t \in \mathcal{O}"></span></td><td>环境观测（Observation）</td><td>维基百科摘要句、房间物件描述或商品页文本</td></tr>
+            <tr><td><span data-tex="a_t \in \mathcal{A}"></span></td><td>任务特定环境动作（Action）</td><td><code>Search</code> / <code>Lookup</code> / <code>Finish</code> 或家务/网页指令</td></tr>
+            <tr><td><span data-tex="\hat{a}_t \in \mathcal{L}"></span></td><td>语言动作（Thought / Reasoning Trace）</td><td>自由文本推理句，无外部副作用、不产生观测</td></tr>
+            <tr><td><span data-tex="c_t,\ \pi"></span></td><td>交互历史上下文与语言模型策略</td><td>冻结 PaLM-540B / GPT-3 少样本提示，或微调 PaLM-8B/62B</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>由于 <span data-tex="\mathcal{L}"></span> 空间不受预设模板束缚，提示示例中的<a class="hs-term" href="#def-react" data-hs-def="#def-react">语言动作</a>自然承担五类功能：分解任务目标并制定计划、注入与环境相关的常识先验、从冗长观测中抽取关键事实、追踪子目标进度与状态切换，以及在检索失败或动作受阻时调整策略。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§2</a></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="机理推演：语言分支无观测的结构后果与上下文增长约束">
+      <ol class="hs-derivation" id="deriv-space" aria-label="增广动作空间的三项结构后果">
+        <li><div class="hs-derivation__expr"><span data-tex="\pi(a_t \mid c_t) \;\longrightarrow\; \pi(\hat{a}_t \mid c_t),\quad \hat{a}_t \in \mathcal{A}\cup\mathcal{L}" data-display="true"></span></div><p class="hs-derivation__why">不引入额外策略头或新训练损失，借助冻结 LLM 的强语言先验与 1–6 条 In-Context 示例即可跨域运行</p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="\hat{a}_t \in \mathcal{L} \;\Longrightarrow\; o_{t+1} = \varnothing" data-display="true"></span></div><p class="hs-derivation__why">语言分支无环境验证信号，单条 Thought 仍可能出现幻觉（见 §3.3 图 4）；但因推理显式落盘，后续真实观测与人类编辑均可介入纠错</p></li>
+        <li><div class="hs-derivation__expr"><span data-tex="|c_{t+1}| = |c_t| + |\hat{a}_t| \;\uparrow" data-display="true"></span></div><p class="hs-derivation__why">上下文随交互步数与示例数量单调增长，大动作空间与超长程任务会迅速触及提示上下文长度上限（原文 §6）</p></li>
+      </ol>
+      <p>作者据此总结了 ReAct 的四项设计特性：直观易写（标注者在动作旁补写自然语言思路即可）、跨任务通用、少样本高效且对示例选取稳健，以及可解释且支持人类在线编辑 Thought 以实时纠偏。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§2</a></p>
+    </div>
+
+    <h3 id="m-schedule">交错调度与回退</h3>
+    <p>针对不同任务的推理密度，ReAct 区分两种交互节奏：在知识密集型问答与事实验证中强制每步密集交替（Thought → Action → Observation），并提出与 CoT-SC（Self-Consistency，自洽多数投票）互补的两条回退规则；在长程交互决策中则由模型自主决定何时插入稀疏推理，避免冗余思考拖慢数十步动作执行。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§2、§3.2</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="算法 1：知识密集型任务中的两条混合回退策略">
+      <figure class="hs-algorithm" id="alg-hybrid">
+        <figcaption><span class="hs-label">算法 1</span>ReAct 与 CoT-SC 结合的两条互补回退策略（据原文 §3.2 整理）</figcaption>
+        <div class="hs-algorithm__io">
+          <p><b>输入</b> 问题或声明 <span data-tex="q"></span>、最大交互步数 <span data-tex="T_{\max}"></span>（HotpotQA 为 7，FEVER 为 5）、CoT-SC 采样数 <span data-tex="n=21"></span>（温度 0.7）</p>
+          <p><b>输出</b> 最终答案（及对应轨迹）</p>
+        </div>
+        <ol tabindex="0" aria-label="算法 1：ReAct 与 CoT-SC 两条混合回退策略">
+          <li><span class="cm">// 策略 A：ReAct → CoT-SC（以步数预算兜底）</span></li>
+          <li>运行 ReAct 密集交替循环，至多 <span data-tex="T_{\max}"></span> 步</li>
+          <li><span class="kw">if</span> 出现 <code>Finish[answer]</code> <span class="kw">then</span> <span class="kw">return</span> <code>answer</code></li>
+          <li><span class="kw">else</span> 退回 CoT-SC：采样 <span data-tex="n"></span> 条 CoT 轨迹并 <span class="kw">return</span> 多数票答案 <span class="cm">// 仅 0.84% / 1.33% 正确轨迹达到上限步数</span></li>
+          <li><span class="cm">// 策略 B：CoT-SC → ReAct（以内部置信度门控外部检索）</span></li>
+          <li>先运行 CoT-SC 采样 <span data-tex="n"></span> 条轨迹，统计最高票答案频次 <span data-tex="m"></span></li>
+          <li><span class="kw">if</span> <span data-tex="m \ge n / 2"></span> <span class="kw">then</span> <span class="kw">return</span> 多数票答案 <span class="cm">// 模型内部知识一致性高</span></li>
+          <li><span class="kw">else</span> 启动 ReAct 外部检索循环并 <span class="kw">return</span> 最终答案 <span class="cm">// 内部知识不确定，转交外部查证</span></li>
+        </ol>
+      </figure>
+      <p>两条策略分别针对单范式的典型失败：策略 A 解决 ReAct 在弱检索接口下搜索受阻或陷入重复循环而无法在预算内终止的问题；策略 B 则用 <code>m &lt; n/2</code> 识别内部记忆分歧较高的样本，仅在需要外部事实核验时调用 ReAct，从而兼顾 CoT 的推理灵活性与 ReAct 的事实接地性。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="例 1：多跳检索失败时的 Thought 异常恢复轨迹（据原文 Figure 1d）">
+      <div class="hs-block" data-kind="example" id="ex-1">
+        <p class="hs-block__head"><span class="hs-block__kind">例 1</span> <span class="hs-block__name">维基检索未命中时的显式查询改写（HotpotQA）</span></p>
+        <div class="hs-block__body">
+          <p>面对问题 <span lang="en">“Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?”</span>（图 1d）：第 1 步 <code>Search[Apple Remote]</code> 获知目标程序为 <em>Front Row media center</em>；第 2 步 <code>Search[Front Row]</code> 返回未命中及候选列表 <code>['Front Row Seat to Earth', 'Front Row Motorsports', 'Front Row (software)', ...]</code>；第 3 步 Thought 显式识别并改写查询为 <code>Search[Front Row (software)]</code>；第 4 步从新观测中提取 <code>keyboard function keys</code> 完成作答。相同条件下，CoT 在第 1 步即幻觉出 Apple TV，Act-only 虽检索到正确条目却因无推理汇总而直接误输出 <code>Finish[yes]</code>。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，图 1</a></p>
+        </div>
+        <p class="hs-block__foot">直接核对自原文 Figure 1（arXiv v3，第 2 页）真实生成轨迹。</p>
+      </div>
+    </div>
+
+    <h3 id="m-primitives">跨域动作接口</h3>
+    <p>ReAct 在知识检索、文本模拟家庭环境与真实商品网页三个异质域中复用同一套提示骨架，仅替换域特定的动作原语与观测接口。在知识任务中，作者刻意将维基百科接口限制为仅支持精确条目检索与页内查找，以迫使模型通过显式语言推理组织检索策略。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.1、§4</a></p>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 3 三类任务域的动作原语、观测形态与提示预算">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-prim-cap">
+        <table class="hs-table" id="tab-prim">
+          <caption id="tab-prim-cap"><span class="hs-label">表 3</span>ReAct 在三类任务域中的动作原语、观测接口与提示配置。<span class="hs-source">据原文 §3.1–§3.2 与 §4 整理。</span></caption>
+          <thead><tr><th scope="col">任务域</th><th scope="col">环境动作原语 <span data-tex="\mathcal{A}"></span></th><th scope="col">观测反馈 <span data-tex="\mathcal{O}"></span></th><th scope="col">推理节奏与示例数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HotpotQA / FEVER</th><td><code>search[entity]</code>、<code>lookup[string]</code>、<code>finish[answer]</code></td><td>对应词条首 5 句（或 top-5 相似词条）；页内含关键词的下一句（模拟 Ctrl+F）</td><td>密集交替；6 例（HotpotQA）/ 3 例（FEVER）</td></tr>
+            <tr><th scope="row">ALFWorld</th><td><code>go to</code>、<code>open</code>、<code>take</code>、<code>use</code>、<code>heat</code>、<code>cool</code>、<code>clean</code>、<code>put</code> 等文本动作</td><td>房间物件与容器状态的自然语言描述（可超过 50 个位置）</td><td>稀疏异步；6 类任务各取 2 例（从 3 例池做 6 组排列）</td></tr>
+            <tr><th scope="row">WebShop</th><td><code>search[...]</code>、<code>choose[...]</code>（商品与属性选项）、<code>buy</code></td><td>真实 Amazon 商品标题、价格、描述与可点击属性按钮</td><td>稀疏异步；1-shot 示例（500 条测试指令）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="hs-callout" data-kind="info">
+      <p class="hs-callout__title"><span class="hs-callout__kind">代码—论文核对</span>官方仓库 ysymyth/ReAct 与论文主实验的模型及开源边界</p>
+      <p>核对原论文 Reproducibility Statement、项目页 <a href="https://react-lm.github.io/">react-lm.github.io</a> 与官方 MIT 仓库 <a href="https://github.com/ysymyth/ReAct">ysymyth/ReAct</a> 可知：（1）<strong>底层模型不开源</strong>：正文全部主表与微调实验均运行于未公开的 <strong>PaLM-540B / 62B / 8B</strong>，官方仓库提供的是对应附录 A.1 的 <strong>GPT-3（<code>text-davinci-002</code>）</strong> 交互式 Notebook（<code>hotpotqa.ipynb</code>、<code>fever.ipynb</code>、<code>alfworld.ipynb</code>、<code>webshop.ipynb</code>）；（2）<strong>提示词完整公开</strong>：四项基准的少样本提示全部收录于论文附录 C；（3）<strong>微调代码缺失</strong>：仓库不包含 3,000 条轨迹的自举微调脚本与权重。<span class="hs-claim" data-claim="fact">事实</span> <a class="hs-cite" href="#ref-code">3</a></p>
+    </aside>
+
+    <h3 id="m-finetune">轨迹自举微调</h3>
+    <p>为缓解少样本提示在复杂动作空间下受限于上下文长度且小模型难以靠示例同时习得推理与行动的问题，作者借鉴 STaR <a class="hs-cite" href="#ref-star">4</a> 的自举思路，在 HotpotQA 训练集上收集 3,000 条由 ReAct 生成且最终答案正确的完整轨迹，微调较小的 PaLM-8B 与 PaLM-62B 模型直接解码完整交互序列。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.2、附录 B.1</a></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="HotpotQA 自举微调训练配置（附录 B.1）">
+      <dl class="hs-setup" id="setup-ft" aria-label="HotpotQA 微调配置">
+        <div><dt>自举数据构造</dt><dd>分别用各方法在 HotpotQA 训练集生成并筛选 3,000 条最终答案匹配（EM 正确）的轨迹，解码目标包含全部 Thought、Action 与 Observation</dd></div>
+        <div><dt>训练步数与批量</dt><dd>统一批大小 64；ReAct 与 Act 在 8B / 62B 上均微调 4,000 步；Standard 与 CoT 在 8B 训 2,000 步、62B 训 1,000 步（步数增多即退化）</dd></div>
+        <div data-wide><dt>过滤与覆盖边界</dt><dd data-missing>筛选仅检查最终答案 EM，未过滤中间噪声推理步；微调实验仅覆盖 HotpotQA，未扩展至 FEVER、ALFWorld 或 WebShop</dd></div>
+      </dl>
+    </div>
+
+    <!-- ================================================= 3 实验与分析 -->
+    <h2 id="experiments">实验与分析</h2>
+    <p>实验横跨两类知识密集型推理基准（HotpotQA、FEVER）与两类交互式决策基准（ALFWorld、WebShop），主实验固定 PaLM-540B 以控制底层模型能力并隔离轨迹形态差异，另辅以 200 条轨迹人工归因、HotpotQA 规模微调与附录 GPT-3 跨模型检验。全章数值均核对自 arXiv v3 TeX 源表，未做本地重跑。<a class="hs-cite" href="#ref-paper">1，§3–§4、附录 A</a></p>
+
+    <div class="hs-table-wrap hs-lane-wide" role="region" tabindex="0" aria-labelledby="experiment-map-cap">
+      <table class="hs-table" id="experiment-map">
+        <caption id="experiment-map-cap">实验图谱：五组核心实验各自检验的命题、设置与结果。行与下方小节同名同序。</caption>
+        <thead><tr><th scope="col">实验问题</th><th scope="col">设置与对照</th><th scope="col">关键结果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#e-knowledge">知识问答与事实验证</a></th><td>PaLM-540B；HotpotQA EM 与 FEVER Acc，对比 5 种单形态与 2 种混合回退</td><td>单形态 FEVER 60.9 胜 CoT 56.3，HotpotQA 27.4 略低 29.4；混合回退分居双榜首（35.1 / 64.6）</td></tr>
+          <tr><th scope="row"><a href="#e-human">轨迹人工归因审计</a></th><td>随机抽样 200 条 HotpotQA 轨迹（ReAct 与 CoT 成功/失败各 50 条）人工标注</td><td>CoT 成功假阳 14%、失败幻觉 56%；ReAct 将两者分别压至 6% 与 0%</td></tr>
+          <tr><th scope="row"><a href="#e-alfworld">ALFWorld 文本决策</a></th><td>134 个未见家务游戏（6 类）；每类 2 例 6 组排列，对比 Act、ReAct-IM 与 BUTLER</td><td>ReAct 最优 71%（均值 57%，最差 48%），全面超过 Act（45%）、ReAct-IM（53%）与 BUTLER（37%）</td></tr>
+          <tr><th scope="row"><a href="#e-webshop">WebShop 网页购物</a></th><td>500 条测试指令（1.18M 商品）；1-shot 提示对比 IL（1,012 轨迹）与 IL+RL</td><td>ReAct 获 66.6 分 / 40.0% SR，较此前最优基线高逾 10 个百分点，但距人类专家（59.6%）仍差 19.6 点</td></tr>
+          <tr><th scope="row"><a href="#e-scaling">规模微调与跨模型</a></th><td>3,000 条轨迹微调 PaLM-8B/62B；附录 A.1 在 HotpotQA 子集与 ALFWorld 测 GPT-3</td><td>8B 微调 ReAct 超全部 62B 提示、62B 微调超全部 540B 提示；GPT-3 两项均优于 PaLM-540B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="e-knowledge">知识问答与事实验证</h3>
+    <p>在无支撑段落的 question-only 设定下，同一 PaLM-540B 上单形态 ReAct 在全部两项任务上均优于 Act-only；对照 CoT 时呈现清晰分化——FEVER 提升 4.6 个百分点（60.9% 对 56.3%），HotpotQA 略低 2.0 个百分点（27.4 对 29.4），而将两者结合的混合回退策略在两项基准上均取得提示组最高分。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.3，表 1</a></p>
+
+    <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-reasoning-cap">
+      <table class="hs-table hs-results" id="tab-reasoning">
+        <caption id="tab-reasoning-cap"><span class="hs-label">表 4</span>PaLM-540B 在 HotpotQA 与 FEVER 上的提示结果。▲ 表示提示组内该列最优；Supervised SOTA 为域内有监督上限参照，不参与提示组最优标记。<span class="hs-source">据原文 Table 1（arXiv v3，第 5 页）。</span></caption>
+        <thead><tr><th scope="col">提示方法</th><th scope="col" class="hs-num" data-align="decimal">HotpotQA EM ↑</th><th scope="col" class="hs-num" data-align="decimal">FEVER Acc (%) ↑</th></tr></thead>
+        <tbody>
+          <tr data-base><th scope="row">Standard</th><td class="hs-num">28.7</td><td class="hs-num">57.1</td></tr>
+          <tr><th scope="row">CoT</th><td class="hs-num">29.4</td><td class="hs-num">56.3</td></tr>
+          <tr><th scope="row">CoT-SC（21 采样）</th><td class="hs-num">33.4</td><td class="hs-num">60.4</td></tr>
+          <tr data-group-start><th scope="row">Act-only</th><td class="hs-num">25.7</td><td class="hs-num">58.9</td></tr>
+          <tr><th scope="row">ReAct</th><td class="hs-num">27.4</td><td class="hs-num">60.9</td></tr>
+          <tr><th scope="row">CoT-SC → ReAct</th><td class="hs-num">34.2</td><td class="hs-num" data-best>64.6</td></tr>
+          <tr><th scope="row">ReAct → CoT-SC</th><td class="hs-num" data-best>35.1</td><td class="hs-num">62.0</td></tr>
+          <tr data-group-start><th scope="row">Supervised SOTA（上限参照）</th><td class="hs-num">67.5</td><td class="hs-num">89.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="实验设置、图 2 采样缩放曲线与混合回退分析">
+      <dl class="hs-setup" id="setup-knowledge" aria-label="HotpotQA 与 FEVER 实验设置">
+        <div><dt>任务与设定</dt><dd>HotpotQA 多跳问答（Exact Match）与 FEVER 三分类事实验证（Accuracy）；均为 question-only，不提供支撑段落</dd></div>
+        <div><dt>提示与解码</dt><dd>HotpotQA 6 例 / 最大 7 步，FEVER 3 例 / 最大 5 步（原文脚注称增加示例无提升）；单轨迹采用贪心解码</dd></div>
+        <div><dt>对照消融</dt><dd>从同一批 ReAct 人工轨迹分别删去全部轨迹（Standard）、删去动作与观测（CoT）或删去 Thought（Act-only）构造受控对照</dd></div>
+        <div><dt>自洽采样</dt><dd>CoT-SC 与混合策略采用温度 0.7、最多 21 条采样取多数票</dd></div>
+        <div data-wide><dt>随机性</dt><dd data-missing>全表均为单次报告结果，原文未给出多种子标准差或统计显著性检验</dd></div>
+      </dl>
+
+      <figure class="hs-figure" id="fig-2" data-hs="lightbox">
+        <div class="hs-panels">
+          <figure class="hs-panel">
+            <button class="hs-thumb" type="button"><img src="figures/fig2a-cots-scale.png" width="766" height="760" alt="HotpotQA EM 随 CoT-SC 采样数（1 到 21）的变化曲线：橙线 ReAct→CoT-SC 与蓝线 CoT-SC→ReAct 全程高于绿线 CoT-SC，两条水平虚线分别为单次 CoT（29.4）与单次 ReAct（27.4）。"></button>
+            <figcaption class="hs-panel__tag">（a）HotpotQA EM</figcaption>
+          </figure>
+          <figure class="hs-panel">
+            <button class="hs-thumb" type="button"><img src="figures/fig2b-fever-cots-scale.png" width="756" height="746" alt="FEVER Acc 随 CoT-SC 采样数（1 到 21）的变化曲线：蓝线 CoT-SC→ReAct 在 7 次采样后拉开优势升至 64.6%，橙线 ReAct→CoT-SC 次之，绿线 CoT-SC 在 17 次采样后才追平红色虚线单次 ReAct。"></button>
+            <figcaption class="hs-panel__tag">（b）FEVER Accuracy</figcaption>
+          </figure>
+        </div>
+        <figcaption><span class="hs-label">图 2</span>横向对比两条实线混合策略与绿线 CoT-SC：在 HotpotQA（左）与 FEVER（右）上，混合策略仅用 3–5 次采样即可追平或超越 21 次采样的纯 CoT-SC；两条水平虚线为单次 CoT 与 ReAct 基线。<span class="hs-source">图源：原文 Figure 2（arXiv v3，第 5 页），由源文件 <code>cots_scale.pdf</code> 与 <code>fever_cots_scale.pdf</code> 渲染。</span></figcaption>
+      </figure>
+
+      <p data-hs-trace="#tab-reasoning, #fig-2">对比表 4 与图 2 可见两项关键规律：其一，两项基准的最优混合方向相反——HotpotQA 上 <code>ReAct → CoT-SC</code>（35.1）略高于 <code>CoT-SC → ReAct</code>（34.2），而 FEVER 上 <code>CoT-SC → ReAct</code>（64.6%）显著高于前者（62.0%），反映出事实验证更依赖在模型内部置信不足时精准触发外部核查；其二，所有冻结提示方法仍落后域内 Supervised SOTA（67.5 / 89.5）逾 25–32 个百分点，说明单靠少样本提示远未触及任务上限。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <aside class="hs-callout" data-kind="warning">
+      <p class="hs-callout__title"><span class="hs-callout__kind">比较口径提醒</span>摘要中的 “+34% / +10%” 仅指决策类基准，不可混用于知识类任务</p>
+      <p>原文摘要报告的 34% 与 10% 绝对成功率提升分别对应 ALFWorld（71% 对 BUTLER 37%）与 WebShop（40.0% 对 IL 29.1% / IL+RL 28.7%）的交互决策实验（<a href="#e-alfworld">§3.3</a>–<a href="#e-webshop">§3.4</a>），并非 HotpotQA 或 FEVER 的提升；在 HotpotQA 上单形态 ReAct 实际上比 CoT 低 2.0 EM。<span class="hs-claim" data-claim="fact">事实</span></p>
+    </aside>
+
+    <div class="hs-flow" data-layer="deep" data-fold="图 3：HotpotQA 过期标注案例（附录 A.2 原文 Figure 4）">
+      <figure class="hs-figure hs-figure--wide" id="fig-3" data-hs="lightbox">
+        <div class="hs-figure__frame">
+          <button class="hs-thumb" type="button"><img src="figures/fig4-date.png" width="1771" height="762" alt="HotpotQA 过期标签案例对比：数据集旧标签为 2,664（已过期）。(1a) Standard 误答 3,000；(1b) CoT 幻觉出 2,885 间房；(1c) Act-Only 检索到酒店名却误用 Lookup 导致无答案结束；(1d) ReAct 经三步检索读出 2,884 rooms and 220 suites 并相加给出实时正确答案 3,104。"></button>
+        </div>
+        <figcaption><span class="hs-label">图 3</span>HotpotQA 中约有部分题目因百科更新导致原始标签过时：此例原标签 2,664 已过期，Standard 与 CoT 均输出幻觉数字，Act-only 虽接入维基百科仍因错用 <code>Lookup</code> 陷入终止，唯 ReAct 检索到最新页面（2,884 间客房与 220 间套房）并推算出 3,104（却会因与旧标签不符在 EM 上记错）。<span class="hs-source">图源：原文 Figure 4（arXiv v3，第 14 页），由源文件 <code>date.pdf</code> 渲染。</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 id="e-human">轨迹人工归因审计</h3>
+    <p>为剖析 ReAct 与 CoT 在 HotpotQA 上的行为差异，作者随机抽取 ReAct 与 CoT 各自 50 条答对与 50 条答错轨迹（共 200 条）逐一人工归因：CoT 的“成功”样本中高达 14% 属于推理或事实编造的 False Positive（假阳），失败样本中 56% 源于幻觉；ReAct 将假阳率压至 6%，并将失败幻觉率降至 0%。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.3，表 2</a></p>
+
+    <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-human-cap">
+      <table class="hs-table hs-results" id="tab-human">
+        <caption id="tab-human-cap"><span class="hs-label">表 5</span>HotpotQA 上 200 条随机轨迹的人工成败模式归因（各组方法内占比 %）。ReAct 失败四项之和为 99% 系原文四舍五入。<span class="hs-source">据原文 Table 2（arXiv v3，第 6 页）。</span></caption>
+        <thead><tr><th scope="col">结果组</th><th scope="col">归因类别与定义</th><th scope="col" class="hs-num" data-align="decimal">ReAct (%)</th><th scope="col" class="hs-num" data-align="decimal">CoT (%)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">成功（各 50 条）</th><td>True Positive（推理轨迹与事实均正确）</td><td class="hs-num" data-best>94</td><td class="hs-num">86</td></tr>
+          <tr><th scope="row">成功（各 50 条）</th><td>False Positive（推理或事实存在幻觉，答案碰巧正确）</td><td class="hs-num" data-best>6</td><td class="hs-num">14</td></tr>
+          <tr data-group-start><th scope="row">失败（各 50 条）</th><td>Reasoning Error（推理错误，含无法跳出重复循环）</td><td class="hs-num">47</td><td class="hs-num">16</td></tr>
+          <tr><th scope="row">失败（各 50 条）</th><td>Search Result Error（检索返回空或无用信息）</td><td class="hs-num">23</td><td class="hs-num">—</td></tr>
+          <tr><th scope="row">失败（各 50 条）</th><td>Hallucination（推理或事实幻觉）</td><td class="hs-num" data-best>0</td><td class="hs-num">56</td></tr>
+          <tr><th scope="row">失败（各 50 条）</th><td>Label Ambiguity（预测实质合理但与标注字符串不完全匹配）</td><td class="hs-num">29</td><td class="hs-num">28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="互动预测与事实性—灵活性权衡分析">
+      <div class="hs-predict hs-plate hs-plate--outline" data-hs="predict" id="predict-failure"
+           data-right="判断准确：ReAct 将幻觉失败压至 0%，但结构约束使其失败的 47% 落在推理错误与重复动作循环，高于检索失败（23%）。"
+           data-wrong="实际占比最高的是推理与重复循环（47%）：ReAct 虽把幻觉降至 0%，但交替格式与贪心解码显著增加了推理僵化与重复步骤。">
+        <p><strong>先预测再对照</strong>：在 HotpotQA 失败轨迹人工归因中，ReAct 已将幻觉压至 0%，那么导致 ReAct 失败占比最高（47%）的主因是什么？</p>
+        <div class="hs-predict__options" role="group" aria-label="预测 ReAct 在 HotpotQA 上占比最高的失败原因">
+          <button class="hs-chip" type="button" data-option="hallucination">事实幻觉</button>
+          <button class="hs-chip" type="button" data-option="search">检索结果无效</button>
+          <button class="hs-chip" type="button" data-option="loop" data-correct>推理与重复循环</button>
+        </div>
+        <p class="hs-predict__verdict"></p>
+        <div class="hs-predict__reveal">
+          <p>见表 5：推理错误（47%，含重复生成相同 Thought/Action 无法跳出）远高于检索无效（23%），揭示了“事实接地性”与“推理灵活性”的内在权衡。</p>
+        </div>
+      </div>
+
+      <p data-hs-trace="#tab-human">表 5 精准解释了表 4 中 ReAct 单形态略逊于 CoT 的机理：强制交替检索虽彻底消除了失败样本中的事实幻觉（56% → 0%），却同时引入两项新误差源——一是结构约束与贪心解码诱发重复思考与动作循环（原文脚注 3 推测改用 Beam Search 可缓解，但未实测），占失败的 47%；二是弱维基接口返回无效信息后难以恢复改写，占失败的 23%。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.3</a></p>
+    </div>
+
+    <h3 id="e-alfworld">ALFWorld 文本决策</h3>
+    <p>在包含 6 类长程文本家务、134 个未见游戏的 ALFWorld 基准 <a class="hs-cite" href="#ref-alfworld">5</a> 上，仅给每类 2 条人工标注轨迹的 ReAct 在 6 组排列试验中取得 71% 最优成功率（均值 57%），不仅大幅领先去推理对照 Act-only（45%）与 10 万条专家轨迹模仿学习基线 BUTLER（37%），即便其最差单次试验（48%）亦高于两者的最优值。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§4，表 3</a></p>
+
+    <div class="hs-table-wrap hs-lane-wide" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-alfworld-cap">
+      <table class="hs-table hs-results" id="tab-alfworld">
+        <caption id="tab-alfworld-cap"><span class="hs-label">表 6</span>ALFWorld 六类文本家务任务成功率对照（% ↑）。▲ 表示该列最优；除 BUTLER 采用 Beam Search 外，其余方法均为贪心解码。<span class="hs-source">据原文 Table 3（arXiv v3，第 6 页）。</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text">方法</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Pick ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Clean ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Heat ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Cool ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Look ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Pick 2 ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">All ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-base><th scope="row">Act-only（best of 6）</th><td class="hs-num">88</td><td class="hs-num">42</td><td class="hs-num">74</td><td class="hs-num">67</td><td class="hs-num">72</td><td class="hs-num" data-best>41</td><td class="hs-num">45</td></tr>
+          <tr><th scope="row">ReAct（avg）</th><td class="hs-num">65</td><td class="hs-num">39</td><td class="hs-num">83</td><td class="hs-num">76</td><td class="hs-num">55</td><td class="hs-num">24</td><td class="hs-num">57</td></tr>
+          <tr><th scope="row">ReAct（best of 6）</th><td class="hs-num" data-best>92</td><td class="hs-num">58</td><td class="hs-num" data-best>96</td><td class="hs-num">86</td><td class="hs-num" data-best>78</td><td class="hs-num" data-best>41</td><td class="hs-num" data-best>71</td></tr>
+          <tr data-group-start><th scope="row">ReAct-IM（avg）</th><td class="hs-num">55</td><td class="hs-num">59</td><td class="hs-num">60</td><td class="hs-num">55</td><td class="hs-num">23</td><td class="hs-num">24</td><td class="hs-num">48</td></tr>
+          <tr><th scope="row">ReAct-IM（best of 6）</th><td class="hs-num">62</td><td class="hs-num" data-best>68</td><td class="hs-num">87</td><td class="hs-num">57</td><td class="hs-num">39</td><td class="hs-num">33</td><td class="hs-num">53</td></tr>
+          <tr data-group-start><th scope="row">BUTLER<sub>g</sub>（best of 8）</th><td class="hs-num">33</td><td class="hs-num">26</td><td class="hs-num">70</td><td class="hs-num">76</td><td class="hs-num">17</td><td class="hs-num">12</td><td class="hs-num">22</td></tr>
+          <tr><th scope="row">BUTLER（best of 8）</th><td class="hs-num">46</td><td class="hs-num">39</td><td class="hs-num">74</td><td class="hs-num" data-best>100</td><td class="hs-num">22</td><td class="hs-num">24</td><td class="hs-num">37</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="ALFWorld 受控试验设置、ReAct-IM 消融与均值/最优差分析">
+      <dl class="hs-setup" id="setup-alfworld" aria-label="ALFWorld 实验设置">
+        <div><dt>任务与规模</dt><dd>6 类文本家务共 134 个未见测试游戏，单实例可含逾 50 个地点、专家策略常超 50 步</dd></div>
+        <div><dt>受控 6 组排列</dt><dd>每类从训练集随机标 3 条轨迹、任取 2 条排列得 6 份提示；Act-only 由同轨迹删去 Thought 构成，跨 6 组试验相对 Act 增益 33%–90%（均值 62%）</dd></div>
+        <div><dt>内部推理 vs 外部反馈</dt><dd>ReAct-IM 按 Inner Monologue <a class="hs-cite" href="#ref-im">6</a> 风格改写同一轨迹，仅保留密集状态与当前目标复述，不含子目标完成判定与常识定位推理（附录 B.2）</dd></div>
+        <div><dt>基线选择说明</dt><dd>BUTLER 每类训练 10<sup>5</sup> 条专家轨迹；原文脚注 4 说明未纳入跨全任务微调 GPT-2 的 Micheli &amp; Fleuret 基线（因本文按分任务设定评测）</dd></div>
+      </dl>
+
+      <p data-hs-trace="#tab-alfworld">表 6 的两项对照最具诊断价值：一是 <strong>ReAct（71%）对 ReAct-IM（53%）</strong>在 6 类任务中胜出 5 类，证实增益并非来自“多写独白文本”，而来自稀疏高层目标分解与预训练常识定位；二是 <strong><code>best of 6</code>（71%）与 <code>avg</code>（57%）相差 14 个百分点</strong>（例如 Pick 2 均值仅 24%），提醒读者在引用 71% 时须注明其为 6 组提示排列的最优值而非跨示例期望值。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="图 4：ALFWorld 人在回路 Thought 实时纠偏（附录 A.3 原文 Figure 5）">
+      <figure class="hs-figure hs-figure--wide" id="fig-4" data-hs="lightbox">
+        <div class="hs-figure__frame">
+          <button class="hs-thumb" type="button"><img src="figures/fig5-edit.png" width="2024" height="807" alt="ALFWorld 人在回路编辑对照图。左侧 (a) ReAct 原轨迹在 Obs 16 仅看到抽屉 4 有 keychain 3 和 watch 2，却在 Act 17 幻觉认为第二把钥匙也在抽屉 4，导致 Act 23–26 回到抽屉 4 取空失败。右侧 (b) 人类仅删除 Act 17 的幻觉句，并在 Act 23 补充第二把钥匙可能在梳妆台/书架等处的提示，模型随即转向梳妆台 1 取得 keychain 2 并成功放入保险箱。"></button>
+        </div>
+        <figcaption><span class="hs-label">图 4</span>显式语言轨迹带来的可控性验证：(a) 原始 ReAct 轨迹在 Act 17 产生幻觉（误以为第二把钥匙也在抽屉 4），随后 Act 23–26 沿错误信念执行失败；(b) 人类无需修改权重或手写数十步动作，仅删除 Act 17 的幻觉句并在 Act 23 补入可能位置的提示，即可实时扭转后续全部动作直至完成任务（单案例定性展示）。<span class="hs-source">图源：原文 Figure 5（arXiv v3，第 15 页），由源文件 <code>human_edit.pdf</code> 渲染。</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 id="e-webshop">WebShop 网页购物</h3>
+    <p>在包含 118 万真实商品与 500 条测试指令的噪声网页环境 WebShop <a class="hs-cite" href="#ref-webshop">7</a> 上，1-shot Act-only 提示（30.1% 成功率）已与 1,012 条人工轨迹训练的模仿学习（IL，29.1%）及叠加 10,587 条指令强化学习的 IL+RL（28.7%）持平；加入稀疏推理后的 1-shot ReAct 将成功率提至 40.0%（属性覆盖得分 66.6），较此前最优方法高出逾 10 个百分点，但距人类专家（59.6%）仍有近 20 个百分点差距。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§4，表 4</a></p>
+
+    <div class="hs-table-wrap" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-webshop-cap">
+      <table class="hs-table hs-results" id="tab-webshop">
+        <caption id="tab-webshop-cap"><span class="hs-label">表 7</span>WebShop（500 条测试指令）属性覆盖得分与任务成功率对照。▲ 表示模型组最优；Human Expert 为人类上限参照。<span class="hs-source">据原文 Table 4（arXiv v3，第 6 页）。</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text">方法</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">Score ↑</th>
+            <th scope="col" class="hs-num" data-align="decimal" data-sort="num">SR (%) ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-base><th scope="row">Act-only（1-shot）</th><td class="hs-num">62.3</td><td class="hs-num">30.1</td></tr>
+          <tr><th scope="row">ReAct（1-shot）</th><td class="hs-num" data-best>66.6</td><td class="hs-num" data-best>40.0</td></tr>
+          <tr data-group-start><th scope="row">IL（1,012 条人工轨迹）</th><td class="hs-num">59.9</td><td class="hs-num">29.1</td></tr>
+          <tr><th scope="row">IL + RL（10,587 条训练指令）</th><td class="hs-num">62.4</td><td class="hs-num">28.7</td></tr>
+          <tr data-group-start><th scope="row">Human Expert（上限参照）</th><td class="hs-num">82.1</td><td class="hs-num">59.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hs-flow" data-layer="read" data-fold="WebShop 噪声观测优势与与人类差距归因">
+      <p data-hs-trace="#tab-webshop">WebShop 观测包含冗长的非结构化商品标题与多维属性约束（尺寸、颜色、价格上限）。轨迹检查表明，ReAct 的稀疏 Thought 能显式核对候选商品属性与用户需求的匹配度，从而在选品与选规格环节较 Act-only 提升 9.9 个百分点成功率；但相比人类专家会反复改写搜索词并跨商品比价，1-shot ReAct 一旦初次检索结果不佳，往往难以跳出当前结果页重新探索。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§4</a></p>
+    </div>
+
+    <h3 id="e-scaling">规模微调与跨模型</h3>
+    <p>在 HotpotQA 上跨 PaLM-8B、62B、540B 比较提示与 3,000 条正确轨迹微调，呈现显著的范式反转：少样本提示时，ReAct 在 8B 与 62B 上表现最差（小模型难以靠少量示例同时学会推理与行动）；但经微调后，ReAct 跃居全组最优——微调后的 PaLM-8B 超越全部 PaLM-62B 提示方法，微调后的 PaLM-62B 则超越全部 PaLM-540B 提示方法。<span class="hs-claim" data-claim="cited">引述</span> <a class="hs-cite" href="#ref-paper">1，§3.3，图 3</a></p>
+
+    <figure class="hs-figure hs-figure--wide" id="fig-5" data-hs="lightbox">
+      <div class="hs-figure__frame">
+        <button class="hs-thumb" type="button"><img src="figures/fig3-hotpot-finetune.png" width="2309" height="917" alt="双面板柱状图对比 HotpotQA EM：左侧 learning = prompt 下，8B 与 62B 规模的 ReAct 柱子最低，540B 下四种方法集中在 25–30 之间；右侧 learning = finetune 下，Standard 与 CoT 随微调几乎不升反停滞，而 Act 与 ReAct 显著抬升，8B ReAct 超过 62B 所有提示柱，62B ReAct 达约 33 并超过 540B 所有提示柱。"></button>
+      </div>
+      <figcaption><span class="hs-label">图 5</span>横向对比左侧 <code>learning = prompt</code> 与右侧 <code>learning = finetune</code>：微调使 ReAct 与 Act 随模型规模显著抬升，而 Standard 与 CoT 反而停滞或退化，印证微调让模型习得“如何检索与规划”而非死记易过时的内部事实。<span class="hs-source">图源：原文 Figure 3（arXiv v3，第 7 页），由源文件 <code>hotpot_finetune.pdf</code> 渲染。</span></figcaption>
+    </figure>
+
+    <div class="hs-flow" data-layer="read" data-fold="表 8 跨模型检验（PaLM-540B vs GPT-3）与微调外推边界">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-gpt3-cap">
+        <table class="hs-table hs-results" id="tab-gpt3">
+          <caption id="tab-gpt3-cap"><span class="hs-label">表 8</span>同一 ReAct 提示下 PaLM-540B 与 GPT-3（<code>text-davinci-002</code>，贪心解码）对比。▲ 表示该行最优；HotpotQA 为 500 题随机验证子集，ALFWorld 沿用 PaLM-540B 最优提示组。<span class="hs-source">据原文附录 A.1 表 5（arXiv v3，第 14 页）。</span></caption>
+          <thead><tr><th scope="col">基准与指标</th><th scope="col" class="hs-num" data-align="decimal">PaLM-540B</th><th scope="col" class="hs-num" data-align="decimal">GPT-3 (text-davinci-002)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HotpotQA EM（500 题子集）↑</th><td class="hs-num">29.4</td><td class="hs-num" data-best>30.8</td></tr>
+            <tr><th scope="row">ALFWorld SR（134 未见游戏，%）↑</th><td class="hs-num">70.9</td><td class="hs-num" data-best>78.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-hs-trace="#fig-5, #tab-gpt3">表 8 证实 ReAct 提示不绑定于 PaLM 家族——经指令微调的 GPT-3 在两项任务上均进一步领先 PaLM-540B（ALFWorld 达 78.4%）；但需注意该组实验的 ALFWorld 提示沿用 PaLM-540B 选出的最优组合，且 HotpotQA 微调尚未在 540B 模型或决策类任务上验证。<span class="hs-claim" data-claim="inferred">推断</span></p>
+    </div>
+
+    <!-- ================================================= 4 总结与讨论 -->
+    <h2 id="value">总结与讨论</h2>
+    <p>ReAct 以极简的增广动作空间将语言推理与环境交互编入同一序列，确立了大语言模型作为自主智能体的通用交互骨架：它用可控的上下文长度与格式约束换取了外部事实接地与人机可诊断性，但也因依赖闭源冻结模型、贪心线性轨迹与单任务微调，直接开启了此后关于自我反思、树搜索与智能体后训练的系统研究。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <h3 id="value-contribution">贡献边界与可复现性</h3>
+    <p>四项跨领域基准与 200 条人工轨迹归因确立了“推理—行动交错协同”的实证价值（本页未做本地重跑），但示例排列敏感性、纯文本评测范围与闭源底层模型构成了本文的核心有效性与复现边界。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-block" data-kind="limitation" id="limitations">
+      <p class="hs-block__head"><span class="hs-block__kind">局限与有效性威胁</span> <span class="hs-block__name">Threats to Validity</span></p>
+      <div class="hs-block__body">
+        <ul>
+          <li><strong>Internal Validity（内部效度）</strong>：ALFWorld 的 6 组试验仅源自每类 3 条随机标注轨迹的排列（<code>best-of-6</code> 71% 与 <code>avg</code> 57% 相差 14 个百分点，<a href="#e-alfworld">§3.3</a>）；7 步 / 5 步与 <span data-tex="n/2"></span> 多数票回退阈值缺少完整敏感性消融；主表均未报告多种子方差。</li>
+          <li><strong>External Validity（外部效度）</strong>：全部四项评测均为纯文本或受限检索环境，未验证真实物理具身、多模态输入或超大规模 API 工具集；大动作空间需更多示例，易触及上下文长度上限（原文 §6）；微调仅在 HotpotQA 上验证。</li>
+          <li><strong>Safety &amp; Evaluation Bounds（安全与评测边界）</strong>：原文伦理声明指出开放网页与物理交互存在隐私泄露与不可逆操作风险；200 条轨迹人工归因及附录图 4–5 案例未公开标注指南与标注者间一致性。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 9 REFORMS 可复现与透明性核查（Science Advances 2024 口径）">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-repro-cap">
+        <table class="hs-table hs-matrix" id="tab-repro">
+          <caption id="tab-repro-cap"><span class="hs-label">表 9</span>可复现与透明性核查（依据 REFORMS 报告规范 <a class="hs-cite" href="#ref-reforms">8</a>、AI 评测报告建议 <a class="hs-cite" href="#ref-burnell">9</a> 及官方仓库实查）。<span class="hs-source">据 [1, 3, 8–9] 实查整理。</span></caption>
+          <thead><tr><th scope="col">REFORMS 核查维度</th><th scope="col">透明状态</th><th scope="col">产物与披露核查</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">数据来源与划分透明</th><td><span class="hs-yes">完整</span></td><td>HotpotQA、FEVER、ALFWorld（134 未见实例）与 WebShop（500 测试指令）均为公开基准，附录 C 全文披露全部提示示例</td></tr>
+            <tr><th scope="row">模型、超参与算力披露</th><td><span class="hs-partial">部分</span></td><td>披露解码策略、步数上限、采样温度（0.7）与微调批量/步数（附录 B.1），但未报告 API 调用次数、token 成本与 PaLM 硬件开销</td></tr>
+            <tr><th scope="row">评测与不确定性报告</th><td><span class="hs-partial">部分</span></td><td>ALFWorld 同时报告 <code>avg</code>、<code>best</code> 与 <code>worst</code> 揭示提示敏感性，但知识类与 WebShop 主表均缺跨种子方差与置信区间</td></tr>
+            <tr><th scope="row">官方代码与产物公开</th><td><span class="hs-partial">部分</span></td><td>MIT 开源 <code>ysymyth/ReAct</code> 提供四基准 GPT-3 复现 Notebook，但主实验 PaLM 模型闭源且未公开自举微调脚本</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="value-review">创新模式与审稿评估</h3>
+    <p>从顶会审稿视角看，本文（ICLR 2023 Oral）以极简的形式化重构统一了两条割裂的研究脉络，并以同轨迹受控消融扎实验证了推理与行动的双向增益，但在解码重复循环、安慰剂长度对照与跨任务微调上留有明确的机制追问。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-flow" data-layer="read" data-fold="创新模式参照（ResearchStudio-Idea）与 ICLR 评审维度评估">
+      <div class="hs-block" data-kind="case" id="review-appraisal">
+        <p class="hs-block__head"><span class="hs-block__kind">评审视角</span> <span class="hs-block__name" lang="en">Innovation Pattern &amp; Peer-Review Appraisal</span></p>
+        <div class="hs-block__body">
+          <dl class="hs-slots">
+            <div><dt>创新模式</dt><dd><strong>Unify Heterogeneous Inputs into One Space + Design a Confound-Isolating Diagnostic</strong>（ResearchStudio-Idea 表 3 <a class="hs-cite" href="#ref-rsi">10</a>）：将自由语言推理并入智能体动作空间统一两类范式，并以同轨迹去 Thought（Act-only）与改写反馈（ReAct-IM）干净隔离稀疏推理净贡献（本文早于框架统计语料，属按定义事后对应，未核查表 7 数值故不作录用概率推断；ICLR 2023 Oral 系官方会议记录）</dd></div>
+            <div><dt>Originality</dt><dd>虽未发明新架构或训练损失，但正式提出 <span data-tex="\hat{\mathcal{A}}=\mathcal{A}\cup\mathcal{L}"></span> 交错序列范式，将语言推理从静态离线推演升级为与环境实时闭环交互的决策原语</dd></div>
+            <div><dt>Soundness</dt><dd>同一批标注轨迹派生的 Standard / CoT / Act / ReAct / ReAct-IM 消融极为干净，但知识类缺少等长无关思考的安慰剂对照，且闭源 PaLM 与未开源微调脚本限制了第三方独立复验</dd></div>
+            <div><dt>Significance</dt><dd>确立了 <code>Thought → Action → Observation</code> 这一简洁、可诊断、支持人机协同纠偏的通用语言智能体交互接口，成为后续工具调用与自主智能体系统的基础约定</dd></div>
+            <div><dt>PC vs Society</dt><dd><strong>偏向 Both（受控消融验证与通用智能体接口并重，社区复用影响力尤强）</strong>：PC 侧以极简动作空间统一与同轨迹去 Thought / ReAct-IM 消融、200 条人工归因（表 5：幻觉 56% → 0%）获评 ICLR 2023 Oral；Society 侧借 <code>Thought → Action → Observation</code> 回路与 MIT 开源 GPT-3 Notebook 成为 Reflexion、Tree of Thoughts、AgentTuning 与 SWE-agent 等语言智能体的通用底座（<a href="#value-lineage">§4.4</a>），但主实验 PaLM 闭源且微调未开源构成主要复现约束</dd></div>
+          </dl>
+        </div>
+        <p class="hs-block__foot">依据 ResearchStudio-Idea（arXiv 2607.04439，表 3）<a class="hs-cite" href="#ref-rsi">10</a> 与 NLPeer / ICLR 评审标准 <a class="hs-cite" href="#ref-nlpeer">11</a>。</p>
+      </div>
+    </div>
+
+    <div class="hs-flow" data-layer="deep" data-fold="审稿深度质询：贪心重复循环与跨任务微调外推">
+      <div class="hs-block" data-kind="case" id="peer-review-qa">
+        <p class="hs-block__head"><span class="hs-block__kind">审稿质询</span> <span class="hs-block__name">Peer-Review Stress-Test</span></p>
+        <div class="hs-block__body">
+          <dl class="hs-slots">
+            <div><dt>质询 1 · 循环失效与解码</dt><dd>HotpotQA 失败轨迹中 47% 源于推理错误与重复动作循环，若改用更强检索器或束搜索解码，ReAct 单形态能否在不依赖 CoT-SC 回退的情况下直接超越 CoT？核查：原文 §3.1 刻意弱化维基接口并在 §3.3 脚注 3 推测贪心解码诱发重复循环，但未实测 Beam Search 或强检索器对照，属原文留白。</dd></div>
+            <div><dt>质询 2 · 自举微调外推</dt><dd>3,000 条答案过滤轨迹在 HotpotQA 上令 PaLM-8B 超过 62B 提示，但未过滤中间噪声推理步且未测 ALFWorld / WebShop，该自举范式能否迁至稀疏奖励长程环境？核查：作者在 §6 坦承微调仅是初步探索，跨多任务扩展及与强化学习结合留待后续工作。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="value-writing">叙事结构与写作分析</h3>
+    <p>从科学写作与学术传播视角看，本文以首页四栏轨迹总图直建立觉、以极克制的形式化定义核心改动、并坦诚披露单形态短板与伦理风险；批判阅读时只需留意其对“可解释性与可信度”的定量支撑仍较有限。<span class="hs-claim" data-claim="inferred">推断</span></p>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 10 科学写作与论证规范分析（Troubling Trends / RIGOURATE / ML Communication Norms）">
+      <div class="hs-table-wrap" role="region" tabindex="0" aria-labelledby="tab-writing-cap">
+        <table class="hs-table hs-matrix" id="tab-writing">
+          <caption id="tab-writing-cap"><span class="hs-label">表 10</span>论文叙事结构、论断校准与写作规范分析（依据 Troubling Trends in ML Scholarship <a class="hs-cite" href="#ref-troubling">12</a>、RIGOURATE <a class="hs-cite" href="#ref-rigourate">13</a> 与 ML Communication Norms <a class="hs-cite" href="#ref-commnorms">14</a>）。<span class="hs-source">据原文精确英文措辞、图 1 与 §1–§6 核查。</span></caption>
+          <thead><tr><th scope="col">写作分析维度</th><th scope="col">表现</th><th scope="col">原文措辞与编排核对</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claim–Evidence Calibration</th><td><span class="hs-partial">需留意</span></td><td>性能数值（+34% / +10%）与 HotpotQA 略逊 CoT 均如实陈述；但摘要与 §1 所称 <span lang="en">“improved human interpretability, trustworthiness, and diagnosability”</span> 主要依托 200 条人工归因与附录图 5 单例，缺少正式用户实验验证</td></tr>
+            <tr><th scope="row">Narrative &amp; Visual Clarity</th><td><span class="hs-yes">清晰</span></td><td>图 1 以同一道 HotpotQA 题四栏并置（Standard/CoT/Act/ReAct）配 ALFWorld 对照，前两页即讲清核心对比；附录 C–D 完整公开全部提示词与典型成败轨迹</td></tr>
+            <tr><th scope="row">Formalism vs. Speculation</th><td><span class="hs-yes">克制</span></td><td>无装饰性“mathiness”：§2 仅用增广动作空间 <span data-tex="\hat{\mathcal{A}}=\mathcal{A}\cup\mathcal{L}"></span> 与状态转移精确定义方法，远景展望（<span lang="en">“could further unlock”</span>）严格收束于 §1 末与 §6 结论</td></tr>
+            <tr><th scope="row">Terminology &amp; Framing</th><td><span class="hs-yes">对齐</span></td><td><code>Thought / Action / Observation</code> 术语全篇一致，显式区分知识类的 <em>dense thought</em> 与决策类的 <em>sparse thought</em>，并在 §3.1 主动说明维基 API 故意弱于 SOTA 检索器</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="value-lineage">研究脉络与后续演进</h3>
+    <p>按引用功能与技术继承（SciCite <a class="hs-cite" href="#ref-scicite">15</a>）梳理，ReAct 汇合了 WebGPT / Inner Monologue 的环境交互路线与 CoT / CoT-SC 的语言推演路线，随后演化为工具学习与软件工程智能体的通用交互范式；而原文遗留的线性循环、不可跨轮学习、闭源提示与大工具集上下文瓶颈则由后续研究逐项突破。</p>
+
+    <ol class="hs-timeline hs-timeline--dated">
+      <li><time datetime="2021-12">2021</time><div><p class="hs-timeline__title">WebGPT（Nakano 等，OpenAI） <span class="hs-badge" data-tone="neutral">直接前驱</span></p><p class="hs-timeline__body">通过人类反馈强化学习训练语言模型操作浏览器检索问答，但未显式建模中间语言推理轨迹（原文 §5 对比）。<a class="hs-cite" href="#ref-webgpt">16</a></p></div></li>
+      <li><time datetime="2022-01">2022</time><div><p class="hs-timeline__title">CoT 与 CoT-SC（Wei 等；Wang 等） <span class="hs-badge" data-tone="neutral">直接前驱</span></p><p class="hs-timeline__body">确立少样本思维链推理与多数票自洽采样，但推理封闭于内部参数记忆；是表 4 的核心对照与混合回退组件。<a class="hs-cite" href="#ref-cot">17</a><a class="hs-cite" href="#ref-cotsc">18</a></p></div></li>
+      <li><time datetime="2022-07">2022</time><div><p class="hs-timeline__title">Inner Monologue（Huang 等，CoRL 2022） <span class="hs-badge" data-tone="neutral">同期前驱</span></p><p class="hs-timeline__body">首次将环境语言反馈注入具身规划闭环；本文 §4 以 ReAct-IM 消融表明其缺乏高层分解与常识推理。<a class="hs-cite" href="#ref-im">6</a></p></div></li>
+      <li aria-current="true"><time datetime="2022-10">2022–23</time><div><p class="hs-timeline__title">ReAct（本文，ICLR 2023 Oral） <span class="hs-badge">本文</span></p><p class="hs-timeline__body">提出增广动作空间 <span data-tex="\hat{\mathcal{A}}=\mathcal{A}\cup\mathcal{L}"></span>，以交错 Thought–Action–Observation 统一知识检索与交互决策。</p></div></li>
+      <li><time datetime="2023-02">2023</time><div><p class="hs-timeline__title">Toolformer（Schick 等，NeurIPS 2023） <span class="hs-badge" data-tone="neutral">工具自监督</span></p><p class="hs-timeline__body">让语言模型通过自监督过滤自主学会何时及如何插入外部 API 调用，从少样本提示迈向内置工具使用能力。<a class="hs-cite" href="#ref-toolformer">19</a></p></div></li>
+      <li><time datetime="2024-05">2024</time><div><p class="hs-timeline__title">SWE-agent（Yang 等，NeurIPS 2024） <span class="hs-badge" data-tone="neutral">工程落地</span></p><p class="hs-timeline__body">同团队核心作者（Yao、Narasimhan 等）沿 ReAct 交互回路提出面向软件工程的 Agent–Computer Interface（ACI），推动代码仓库级自主修补。<a class="hs-cite" href="#ref-sweagent">20</a></p></div></li>
+    </ol>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="表 11 原文未解瓶颈与后续改进对照表（与时间线互补）">
+      <div class="hs-table-wrap" data-hs="table" role="region" tabindex="0" aria-labelledby="tab-lineage-cap">
+        <table class="hs-table" id="tab-lineage">
+          <caption id="tab-lineage-cap"><span class="hs-label">表 11</span>ReAct 遗留的四项核心瓶颈及其后续实证改进方案（与上方历史时间线互补而不重复）。<span class="hs-source">据 [21–24] 各自原文整理。</span></caption>
+          <thead><tr><th scope="col" data-sort="text">本文未解瓶颈</th><th scope="col" class="hs-num" data-sort="num">年份</th><th scope="col" data-sort="text">后续改进工作</th><th scope="col" data-sort="text">改进机制与实证变化</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">贪心线性轨迹易陷重复循环（47% 推理错）</th><td class="hs-num" data-value="2023.1">2023</td><td>Tree of Thoughts（Yao 等，NeurIPS 2023）<a class="hs-cite" href="#ref-tot">21</a></td><td>将线性推理扩展为树状思考搜索，引入状态自评估与 BFS/DFS 回溯，突破贪心单路径死胡同</td></tr>
+            <tr><th scope="row">冻结模型无法跨试验从失败中学习</th><td class="hs-num" data-value="2023.2">2023</td><td>Reflexion（Shinn 等，NeurIPS 2023）<a class="hs-cite" href="#ref-reflexion">22</a></td><td>不更新权重而将环境反馈转化为语言反思存入情景记忆，显著提升多轮 ALFWorld、HotpotQA 与编程成功率</td></tr>
+            <tr><th scope="row">微调仅限单任务 HotpotQA、依赖闭源模型</th><td class="hs-num" data-value="2024.1">2024</td><td>AgentTuning（Zeng 等，ACL 2024 Findings）<a class="hs-cite" href="#ref-agenttuning">23</a></td><td>以 6 类智能体筛选轨迹（AgentInstruct，含 ALFWorld 与 WebShop）混合通用指令微调开源 Llama 2（AgentLM），系统验证多任务智能体微调的泛化能力</td></tr>
+            <tr><th scope="row">大工具集示例撑爆上下文长度（原文 §6）</th><td class="hs-num" data-value="2024.2">2024</td><td>Gorilla（Patil 等，NeurIPS 2024）<a class="hs-cite" href="#ref-gorilla">24</a></td><td>提出检索感知训练（RAT）与 APIBench，在数千 API 集合上按需检索文档生成准确调用并显著降低参数幻觉</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================================================= 资料：作者与团队 -->
+    <h2 id="authors" data-unnumbered>作者与团队</h2>
+    <p>本文由 Princeton University（普林斯顿大学计算机科学系）与 Google Research Brain 团队的 7 位研究者合作完成，第一作者 Shunyu Yao 的研究在 Google 实习期间开展（原文脚注 1）。原论文未附逐人贡献声明，以下仅据论文署名、官方博客与公开代表工作呈现，未核实项均如实标注。</p>
+
+    <div class="hs-flow hs-lane-wide" data-layer="read" data-fold="核心作者与 Princeton / Google Research 协作团队详卡">
+      <article class="hs-case hs-lane-wide" aria-labelledby="author-yao">
+        <div class="hs-case__meta">
+          <p><strong id="author-yao">Shunyu Yao（姚顺雨）</strong>发表时：Princeton University（于 Google Research 实习）</p>
+          <p>后续任职变动本页未核实</p>
+        </div>
+        <div class="hs-flow">
+          <p>本文第一作者，并与 Yuan Cao 联合撰写 Google Research 官方解读博客（原文无细化分工声明）。长期研究大语言模型推理、自主语言智能体与交互式决策环境。</p>
+          <dl class="hs-slots">
+            <div><dt>研究方向</dt><dd>语言智能体（Language Agents）、推理—行动协同、网页与软件工程交互</dd></div>
+            <div><dt>代表工作</dt><dd><a href="https://arxiv.org/abs/2207.01206">WebShop</a>（NeurIPS 2022）；<a href="https://arxiv.org/abs/2305.10601">Tree of Thoughts</a>（NeurIPS 2023）；<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a>（NeurIPS 2024，合作者）</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/2210.03629v3">原文署名与脚注 1</a>；<a href="https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/">Google Research 官方博客</a>。</p>
+        </div>
+      </article>
+
+      <article class="hs-case hs-lane-wide" aria-labelledby="author-narasimhan">
+        <div class="hs-case__meta">
+          <p><strong id="author-narasimhan">Karthik Narasimhan</strong>发表时：Princeton University</p>
+          <p>后续任职变动本页未核实</p>
+        </div>
+        <div class="hs-flow">
+          <p>普林斯顿大学 NLP 与强化学习方向指导合作者（原文无逐人分工声明），持续推动自然语言与交互式决策环境及语言智能体的交叉研究。</p>
+          <dl class="hs-slots">
+            <div><dt>研究方向</dt><dd>自然语言处理、强化学习、具身与交互式语言智能体</dd></div>
+            <div><dt>代表工作</dt><dd><a href="https://arxiv.org/abs/2207.01206">WebShop</a>（2022）；<a href="https://arxiv.org/abs/2303.11366">Reflexion</a>（NeurIPS 2023）；<a href="https://arxiv.org/abs/2405.15793">SWE-agent</a>（NeurIPS 2024）</dd></div>
+          </dl>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/2210.03629v3">原文署名与致谢</a>；各对应 arXiv 论文署名。</p>
+        </div>
+      </article>
+
+      <article class="hs-case hs-lane-wide" aria-labelledby="team-google">
+        <div class="hs-case__meta">
+          <p><strong id="team-google">Google Research（Brain Team）合作团队</strong>发表时：Google Research</p>
+          <p>2022–2023 年</p>
+        </div>
+        <div class="hs-flow">
+          <p>包括 Jeffrey Zhao、Dian Yu、Nan Du、Izhak Shafran 与 Yuan Cao（原文署名 Google Research, Brain team），其中 Yuan Cao 与 Shunyu Yao 共同撰写官方解读博客，Dian Yu 与 Jeffrey Zhao 随后继续合作完成了 Tree of Thoughts（2023）。原文未逐人披露细化分工，各成员后续任职本页未核实。</p>
+          <p class="hs-source">来源：<a href="https://arxiv.org/abs/2210.03629v3">原文署名与致谢</a>；<a href="https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/">Google Research 官方博客</a>。</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ================================================= 资料：原始来源 -->
+    <section class="hs-bibliography" aria-labelledby="sources">
+      <h2 id="sources">原始来源</h2>
+      <ol>
+        <li id="ref-paper">Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023). <span class="hs-ref__title" lang="en">ReAct: Synergizing Reasoning and Acting in Language Models</span>. <span class="hs-ref__venue" lang="en">ICLR 2023 (Oral)</span>. 本页依据 arXiv 2210.03629v3（2023-03-10）。<span class="hs-ref__links"><a href="https://arxiv.org/abs/2210.03629v3">arXiv v3</a><a href="https://openreview.net/forum?id=WE_vluYUL-X">OpenReview</a></span></li>
+        <li id="ref-blog">Yao, S., &amp; Cao, Y. (2022-11-08). <span class="hs-ref__title" lang="en">ReAct: Synergizing Reasoning and Acting in Language Models</span>. <span class="hs-ref__venue" lang="en">Google Research Blog</span>. 作者官方发布解读与语境资料。<span class="hs-ref__links"><a href="https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/">官方博客</a></span></li>
+        <li id="ref-code">Yao, S. (2022). <span class="hs-ref__title" lang="en">ReAct Official Code Repository and Project Page</span>. MIT 许可，提供 GPT-3 提示复现 Notebook 与示例。<span class="hs-ref__links"><a href="https://github.com/ysymyth/ReAct">GitHub</a><a href="https://react-lm.github.io/">项目页</a></span></li>
+        <li id="ref-star">Zelikman, E., Wu, Y., Mu, J., &amp; Goodman, N. D. (2022). <span class="hs-ref__title" lang="en">STaR: Bootstrapping Reasoning With Reasoning</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2022</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2203.14465">arXiv</a></span></li>
+        <li id="ref-alfworld">Shridhar, M., Yuan, X., Côté, M.-A., Bisk, Y., Trischler, A., &amp; Hausknecht, M. (2021). <span class="hs-ref__title" lang="en">ALFWorld: Aligning Text and Embodied Environments for Interactive Learning</span>. <span class="hs-ref__venue" lang="en">ICLR 2021</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2010.03768">arXiv</a></span></li>
+        <li id="ref-im">Huang, W., Xia, F., Xiao, T., 等 (2022). <span class="hs-ref__title" lang="en">Inner Monologue: Embodied Reasoning through Planning with Language Models</span>. <span class="hs-ref__venue" lang="en">CoRL 2022</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2207.05608">arXiv</a></span></li>
+        <li id="ref-webshop">Yao, S. 等 (2022). <span class="hs-ref__title" lang="en">WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2022</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2207.01206">arXiv</a></span></li>
+        <li id="ref-reforms">Kapoor, S., Cantrell, E. M., Peng, K., 等 &amp; Narayanan, A. (2024). <span class="hs-ref__title" lang="en">REFORMS: Consensus-based Recommendations for Machine-learning-based Science</span>. <span class="hs-ref__venue" lang="en">Science Advances, 10(18):eadk3452</span>.<span class="hs-ref__links"><a href="https://doi.org/10.1126/sciadv.adk3452">Science Advances</a><a href="https://arxiv.org/abs/2308.07832">arXiv</a></span></li>
+        <li id="ref-burnell">Burnell, R., Schellaert, W., Burden, J., 等 &amp; Hernandez-Orallo, J. (2023). <span class="hs-ref__title" lang="en">Rethink reporting of evaluation results in AI</span>. <span class="hs-ref__venue" lang="en">Science, 380(6641):136–138</span>.<span class="hs-ref__links"><a href="https://doi.org/10.1126/science.adf6369">Science</a></span></li>
+        <li id="ref-rsi">Zhao, Q. 等 (2026). <span class="hs-ref__title" lang="en">ResearchStudio-Idea: An Evidence-Grounded Research-Ideation Skill Suite from ML Conference Outcomes</span>. arXiv 2607.04439v1。<span class="hs-ref__links"><a href="https://arxiv.org/abs/2607.04439v1">arXiv</a></span></li>
+        <li id="ref-nlpeer">Dycke, N., Kuznetsov, I., &amp; Gurevych, I. (2023). <span class="hs-ref__title" lang="en">NLPeer: A Unified Resource for the Computational Study of Peer Review</span>. <span class="hs-ref__venue" lang="en">ACL 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2211.06651">arXiv</a></span></li>
+        <li id="ref-troubling">Lipton, Z. C., &amp; Steinhardt, J. (2019). <span class="hs-ref__title" lang="en">Troubling Trends in Machine Learning Scholarship</span>. <span class="hs-ref__venue" lang="en">ACM Queue, 17(1):45–77 (ICML 2018 Debates Workshop)</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1807.03341">arXiv</a></span></li>
+        <li id="ref-rigourate">James, J., Xiao, C., Li, Y., Moosavi, N. S., &amp; Lin, C. (2026). <span class="hs-ref__title" lang="en">RIGOURATE: Quantifying Scientific Exaggeration with Evidence-Aligned Claim Evaluation</span>. <span class="hs-ref__venue" lang="en">ACL 2026</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2601.04350">arXiv</a></span></li>
+        <li id="ref-commnorms">Rangarajan, A. M., &amp; Krishnan, J. (2026). <span class="hs-ref__title" lang="en">Machine Learning Research Has Outpaced Its Communication Norms and NeurIPS Should Act</span>. <span class="hs-ref__venue" lang="en">TMLR / arXiv 2605.08889</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2605.08889">arXiv</a></span></li>
+        <li id="ref-scicite">Cohan, A., Ammar, W., van Zuylen, M., &amp; Cady, F. (2019). <span class="hs-ref__title" lang="en">Structural Scaffolds for Citation Intent Classification in Scientific Publications</span>. <span class="hs-ref__venue" lang="en">NAACL-HLT 2019</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/1904.01608">arXiv</a></span></li>
+        <li id="ref-webgpt">Nakano, R., Hilton, J., Balaji, S., 等 (2021). <span class="hs-ref__title" lang="en">WebGPT: Browser-assisted question-answering with human feedback</span>. arXiv 2112.09332。<span class="hs-ref__links"><a href="https://arxiv.org/abs/2112.09332">arXiv</a></span></li>
+        <li id="ref-cot">Wei, J., Wang, X., Schuurmans, D., 等 (2022). <span class="hs-ref__title" lang="en">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2022</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2201.11903">arXiv</a></span></li>
+        <li id="ref-cotsc">Wang, X., Wei, J., Schuurmans, D., 等 (2023). <span class="hs-ref__title" lang="en">Self-Consistency Improves Chain of Thought Reasoning in Language Models</span>. <span class="hs-ref__venue" lang="en">ICLR 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2203.11171">arXiv</a></span></li>
+        <li id="ref-toolformer">Schick, T., Dwivedi-Yu, J., Dessì, R., 等 (2023). <span class="hs-ref__title" lang="en">Toolformer: Language Models Can Teach Themselves to Use Tools</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2302.04761">arXiv</a></span></li>
+        <li id="ref-sweagent">Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., &amp; Press, O. (2024). <span class="hs-ref__title" lang="en">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2024</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2405.15793">arXiv</a></span></li>
+        <li id="ref-tot">Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., &amp; Narasimhan, K. (2023). <span class="hs-ref__title" lang="en">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2305.10601">arXiv</a></span></li>
+        <li id="ref-reflexion">Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., &amp; Yao, S. (2023). <span class="hs-ref__title" lang="en">Reflexion: Language Agents with Verbal Reinforcement Learning</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2023</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2303.11366">arXiv</a></span></li>
+        <li id="ref-agenttuning">Zeng, A., Liu, M., Lu, R., 等 (2024). <span class="hs-ref__title" lang="en">AgentTuning: Enabling Generalized Agent Abilities for LLMs</span>. <span class="hs-ref__venue" lang="en">Findings of ACL 2024</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2310.12823">arXiv</a></span></li>
+        <li id="ref-gorilla">Patil, S. G., Zhang, T., Wang, X., &amp; Gonzalez, J. E. (2024). <span class="hs-ref__title" lang="en">Gorilla: Large Language Model Connected with Massive APIs</span>. <span class="hs-ref__venue" lang="en">NeurIPS 2024</span>.<span class="hs-ref__links"><a href="https://arxiv.org/abs/2305.15334">arXiv</a></span></li>
+      </ol>
+      <figure class="hs-code" id="cite">
+        <figcaption class="hs-code__head"><span class="hs-code__file">引用本文</span><span class="hs-code__lang">BibTeX</span><span class="hs-code__actions"><button class="hs-copy" type="button" data-hs-copy><span class="hs-copy__label">复制</span></button></span></figcaption>
+        <pre aria-label="BibTeX 引用格式"><code>@inproceedings{yao2023react,
+  title     = {ReAct: Synergizing Reasoning and Acting in Language Models},
+  author    = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and
+               Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2210.03629},
+  archivePrefix = {arXiv}
+}</code></pre>
+      </figure>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="hs-footer">
+  <div class="hs-footer__inner">
+    <p class="hs-footer__colophon">以 html-style 排版，用 html-paper 模板写成。本页依据 arXiv 2210.03629v3（ICLR 2023 Oral）TeX 源文件核对全部数值；图 1–5 取自 arXiv 源文件矢量 PDF 渲染并注明原文位置，仅用于学术精读。原文摘要与 §1 引文保留英文原文；主张标签区分引述、事实与笔记作者的推断。</p>
+  </div>
+</footer>
+<button class="hs-back-to-top" type="button" data-hs="back-to-top" data-state="hidden" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+</body>
+</html>

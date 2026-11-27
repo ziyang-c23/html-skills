@@ -1,0 +1,8 @@
+$ python3 run_steps.py roundtrip
+ok      0 字节 ->   0 个 token  ''
+ok     53 字节 ->  27 个 token  '分词器把文本切成 token：Hello, 世界！🙂'
+ok     20 字节 ->  15 个 token  'Wait... 1000 个 aaa'
+ok      6 字节 ->   5 个 token  'Hmm...'
+ok     57 字节 ->  39 个 token  '👋🏽 与 👩\u200d💻：一个字形，好几个码位'
+ok     41 字节 ->  22 个 token  'é 与 é 看起来一样，字节不同'
+6/6 条往返一致

@@ -1,0 +1,25 @@
+# Release-hygiene deny-list for scripts/check.py (rule `release/private-name`).
+#
+# Each line is the SHA-256 of one lowercase token that must not appear in any tracked or
+# untracked text file of the repository (node_modules/ and .git/ excepted). Tokens are compared
+# after lowercasing; a token matches a whole word (letters, digits, '-', '.', '_' boundaries).
+# The clear-text tokens are deliberately not stored here: they are private names (people,
+# accounts, private projects and hosts) that must not leak into a public repository, and this
+# file must not leak them either.
+#
+# To add a token:  python3 -c "import hashlib,sys; print(hashlib.sha256(sys.argv[1].lower().encode()).hexdigest())" TOKEN
+# Lines starting with '#' and blank lines are ignored.
+
+3abd72ec6352d6085d85e34f0478dca7d14ef8048f3c1986e28106d654713946
+9c8e74bea90af180d99448c0cf9d0e6b0a199c96e1a2bc56c93f96a032e97f4b
+517e233844949d0929d2a6c01cd1bef41f5dc3eacde0aa98c1a60699586fa25e
+0da04957123c7761e77505224efe11f2b037f1ec4368ec94d8012d1d313ae2a2
+051500e859418b0cdc18db70070358128c65d9f251b1fe7462e8cc14141e731b
+df188e4cbd0d623147fde16a8bf146e5c413e95790330cdb8c1594e7a2d447a2
+637e4ee6bc2e9735b1bea29c2cecd55585d19c9a89efa291cce305fd4d3c6e99
+d2921da641047330d3887d16d437bd7446700371ef1f1552bbbdec44c572795a
+e407244bd1a3a159ad6ad9cdc4520241ffe5fae41b35b3c33c13bb70359921ba
+b46252d3b9d2d958924813321086bd2e47c1a4a4f89ad5e4ad7779ec763efff7
+3aa6d74bbe2a5e07842200a94a96383060240605a33655929a4fa4d917185974
+5616189006ea85612e068dac5885bcb8ec60750f1a1f6cf0af01c1b600940fe0
+290ad87b6c59b6bad0c312e27d89653d78d24af3b6efc972e50b842f2f2b3459

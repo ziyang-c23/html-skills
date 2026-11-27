@@ -1,0 +1,236 @@
+/* html-style · components/research
+   One block grammar for reasoning units (.hs-block[data-kind]) plus the
+   evidence apparatus: equation, derivation, algorithm, setup card, results &
+   ablation tables, limitation, failure case, case study, research question.
+   Kinds: question motivation hypothesis insight method definition assumption
+          theorem lemma corollary proposition proof example counterexample
+          limitation failure case */
+@layer components {
+
+  /* Single-column grids in this file always declare an explicit minmax(0, 1fr)
+     track: an implicit `auto` track grows to the min-content width of a wide
+     descendant (a table with --hs-table-min inside .hs-table-wrap, display math,
+     a long identifier) and pushes the whole block past the viewport. */
+  .hs-block {
+    --hs-b: var(--color-accent);
+    --hs-b-surface: transparent;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--hs-b-surface);
+    min-width: 0;
+  }
+  .hs-block > * { margin: 0; }
+  .hs-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .hs-block__kind { color: var(--hs-b); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .hs-block__name { color: var(--color-text-strong); font-weight: var(--weight-medium); }
+  .hs-block__name::before { content: "（"; }
+  .hs-block__name::after { content: "）"; }
+  .hs-block__name:lang(en)::before { content: "("; }
+  .hs-block__name:lang(en)::after { content: ")"; }
+  .hs-block__body > * + * { margin-top: var(--space-3); }
+  .hs-block__foot { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  /* Formal statements: framed plates with an accent spine */
+  .hs-block:is([data-kind="definition"], [data-kind="assumption"]) {
+    --hs-b-surface: var(--color-surface);
+    --hs-surface: var(--hs-b-surface);
+    border: var(--border-hairline) solid var(--color-line-subtle);
+  }
+  .hs-block:is([data-kind="theorem"], [data-kind="lemma"], [data-kind="corollary"], [data-kind="proposition"]) {
+    --hs-b-surface: var(--color-surface);
+    --hs-surface: var(--hs-b-surface);
+    padding-inline-start: calc(var(--space-6) + var(--border-accent));
+  }
+  .hs-block:is([data-kind="theorem"], [data-kind="lemma"], [data-kind="corollary"], [data-kind="proposition"])::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-4);
+    inset-inline-start: var(--space-4);
+    inline-size: var(--border-accent);
+    border-radius: var(--radius-full);
+    background: var(--hs-b);
+  }
+  .hs-block:is([data-kind="theorem"], [data-kind="lemma"], [data-kind="corollary"], [data-kind="proposition"]) .hs-block__body:lang(en) { font-style: italic; }
+  .hs-block[data-kind="lemma"], .hs-block[data-kind="corollary"] { --hs-b: var(--color-accent-strong); }
+  .hs-block[data-kind="assumption"] { --hs-b: var(--color-info); }
+
+  /* Proof: unboxed, ends with a tombstone */
+  .hs-block[data-kind="proof"] { padding: 0 0 0 var(--space-5); border-radius: 0; border-inline-start: var(--border-hairline) solid var(--color-line); }
+  .hs-block[data-kind="proof"] .hs-block__kind { color: var(--color-text-strong); font-style: italic; }
+  .hs-block[data-kind="proof"] .hs-block__kind:lang(zh) { font-style: normal; font-weight: var(--weight-semibold); }
+  .hs-block[data-kind="proof"] > :last-child::after { content: "∎"; float: inline-end; margin-inline-start: var(--space-3); color: var(--color-text-muted); }
+
+  /* Reasoning units */
+  .hs-block[data-kind="question"] { padding: var(--space-6) 0; border-block: var(--border-hairline) solid var(--color-line); border-radius: 0; }
+  .hs-block[data-kind="question"] .hs-block__body { font-family: var(--font-serif); font-size: var(--text-xl); line-height: 1.45; color: var(--color-text-strong); text-wrap: balance; }
+  .hs-block[data-kind="motivation"] { --hs-b: var(--color-text-muted); padding: 0; }
+  .hs-block[data-kind="hypothesis"] {
+    --hs-b: var(--color-warning);
+    border: var(--border-rule) dashed var(--color-warning-line);
+  }
+  .hs-block[data-kind="insight"] {
+    --hs-b: var(--color-rose);
+    --hs-b-surface: color-mix(in oklab, var(--color-rose) 6%, var(--color-canvas));
+    --hs-surface: var(--hs-b-surface);
+    padding-inline-start: calc(var(--space-6) + var(--border-accent));
+  }
+  .hs-block[data-kind="insight"]::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-4);
+    inset-inline-start: var(--space-4);
+    inline-size: var(--border-accent);
+    border-radius: var(--radius-full);
+    background: var(--hs-b);
+  }
+  .hs-block[data-kind="insight"] .hs-block__body { font-size: var(--text-lg); line-height: 1.6; color: var(--color-text-strong); }
+  .hs-block[data-kind="method"] { --hs-b-surface: var(--color-surface); }
+  .hs-block[data-kind="example"] { --hs-b: var(--color-success); --hs-b-surface: var(--color-success-surface); }
+  .hs-block[data-kind="counterexample"] { --hs-b: var(--color-danger); --hs-b-surface: var(--color-danger-surface); }
+  .hs-block[data-kind="limitation"] { --hs-b: var(--color-warning); --hs-b-surface: var(--color-warning-surface); }
+  .hs-block[data-kind="failure"] { --hs-b: var(--color-danger); --hs-b-surface: var(--color-danger-surface); }
+  .hs-block[data-kind="case"] { --hs-b-surface: var(--color-surface); border: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-block:is([data-kind="method"], [data-kind="example"], [data-kind="counterexample"], [data-kind="limitation"], [data-kind="failure"], [data-kind="case"]) { --hs-surface: var(--hs-b-surface); }
+
+  /* Single framing: paper-backed blocks inside a paper plate or summary step down to well tone without an extra border */
+  :is(.hs-plate:not(.hs-plate--outline), .hs-summary) .hs-block:is([data-kind="definition"], [data-kind="assumption"], [data-kind="theorem"], [data-kind="lemma"], [data-kind="corollary"], [data-kind="proposition"], [data-kind="method"], [data-kind="case"]) {
+    --hs-b-surface: var(--color-surface-well);
+    --hs-surface: var(--hs-b-surface);
+    border: 0;
+  }
+
+  /* Slots: labelled fields inside a block (hypothesis prediction, failure anatomy …) */
+  .hs-slots { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin: 0; }
+  .hs-slots > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .hs-slots dt { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+  .hs-slots dd { color: var(--color-text); }
+  @media (min-width: 768px) {
+    .hs-slots > div { grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-4); }
+    .hs-slots dt { padding-top: 0.2em; }
+  }
+
+  /* ---- Research question set ---------------------------------------------- */
+  .hs-rq-list { counter-reset: hs-rq; list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .hs-rq-list > li { counter-increment: hs-rq; position: relative; padding: 0; padding-inline-start: 3.75rem; margin: 0; }
+  .hs-rq-list > li::before { content: "Q" counter(hs-rq); position: absolute; inset-inline-start: 0; inline-size: 3rem; color: var(--color-accent); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+
+  /* ---- Equation ------------------------------------------------------------- */
+  .hs-equation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-2);
+  }
+  .hs-equation > math, .hs-equation__body { min-width: 0; margin: 0; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); }
+  .hs-equation__num { color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+  .hs-equation:target { background: var(--color-accent-surface); border-radius: var(--radius-sm); }
+  .hs-equation__note { grid-column: 1 / -1; color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+
+  /* Notation table */
+  .hs-notation { font-size: var(--text-sm); }
+  .hs-notation td:first-child { inline-size: 1%; white-space: nowrap; font-family: var(--font-math); font-size: 1.05em; color: var(--color-text-strong); }
+
+  /* ---- Derivation: expression | justification -------------------------------- */
+  .hs-derivation { list-style: none; padding: 0; counter-reset: hs-step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hs-derivation > li {
+    counter-increment: hs-step;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) 0;
+    margin: 0;
+    border-top: var(--border-hairline) solid var(--color-line-subtle);
+  }
+  .hs-derivation > li:first-child { border-top: 0; }
+  .hs-derivation > li::before { content: counter(hs-step); color: var(--color-text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-sm); padding-top: 0.45em; }
+  .hs-derivation__expr { min-width: 0; overflow-x: auto; }
+  .hs-derivation__expr math { margin: 0; }
+  .hs-derivation__why { grid-column: 2; color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+  .hs-derivation__why strong { color: var(--color-accent); font-weight: var(--weight-medium); }
+  @media (min-width: 1024px) {
+    .hs-derivation > li { grid-template-columns: 2rem minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+    .hs-derivation__why { grid-column: 3; }
+  }
+
+  /* ---- Algorithm (pseudocode) ------------------------------------------------- */
+  .hs-algorithm { border-block: var(--border-rule) solid var(--color-text-strong); padding-block: var(--space-3); font-size: var(--text-sm); }
+  .hs-algorithm > figcaption { margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: var(--border-hairline) solid var(--color-line); color: var(--color-text-strong); max-width: none; font-size: var(--text-sm); }
+  .hs-algorithm__io { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); margin-bottom: var(--space-3); }
+  .hs-algorithm__io b { color: var(--color-text-strong); }
+  .hs-algorithm ol { list-style: none; padding: 0; counter-reset: hs-ln; font-family: var(--font-mono); font-size: var(--text-code); line-height: 1.75; overflow-x: auto; }
+  .hs-algorithm li { counter-increment: hs-ln; position: relative; display: block; margin: 0; padding: 0; padding-inline-start: 2.2rem; white-space: pre; min-inline-size: max-content; }
+  /* Algorithm line numbers are cited in prose ("lines 7–9"), so they are must-read text: muted, not faint. */
+  .hs-algorithm li::before { content: counter(hs-ln); position: absolute; inset-inline-start: 0; inline-size: 2.2rem; color: var(--color-text-muted); text-align: end; padding-inline-end: var(--space-3); user-select: none; }
+  .hs-algorithm .kw { color: var(--color-code-keyword); font-weight: var(--weight-semibold); }
+  .hs-algorithm .cm { color: var(--color-code-comment); font-style: italic; }
+  .hs-algorithm li[data-indent="1"] { padding-inline-start: calc(2.2rem + 1.5em); }
+  .hs-algorithm li[data-indent="2"] { padding-inline-start: calc(2.2rem + 3em); }
+  .hs-algorithm li[data-indent="3"] { padding-inline-start: calc(2.2rem + 4.5em); }
+  .hs-algorithm li > [data-indent="1"] { padding-inline-start: 1.5em; }
+  .hs-algorithm li > [data-indent="2"] { padding-inline-start: 3em; }
+  .hs-algorithm li > [data-indent="3"] { padding-inline-start: 4.5em; }
+
+  /* ---- Experiment setup card (all slots required; mark gaps explicitly) ------------ */
+  .hs-setup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: var(--border-hairline) solid var(--color-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    background: var(--color-surface);
+    --hs-surface: var(--color-surface);
+  }
+  .hs-setup > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) var(--space-4); border-bottom: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-setup dt { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+  .hs-setup dd { color: var(--color-text); }
+  .hs-setup dd[data-missing] { color: var(--color-warning); }
+  .hs-setup dd[data-missing]::before { content: "缺失："; font-weight: var(--weight-semibold); }
+  .hs-setup dd[data-missing]:lang(en)::before { content: "Missing: "; }
+  @media (min-width: 768px) {
+    .hs-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hs-setup > div:nth-child(odd) { border-inline-end: var(--border-hairline) solid var(--color-line-subtle); }
+    .hs-setup > [data-wide] { grid-column: 1 / -1; border-inline-end: 0; }
+  }
+
+  /* ---- Results & ablation tables ------------------------------------------------------- */
+  .hs-results td[data-best], .hs-results td[data-best] .hs-num { color: var(--color-text-strong); font-weight: var(--weight-semibold); }
+  .hs-results td[data-best]::after { content: " ▲"; color: var(--color-accent); font-size: 0.7em; }
+  .hs-results tr[data-base] > * { background: var(--color-accent-surface); }
+  .hs-results tr[data-group-start] > * { border-top: var(--border-rule) solid var(--color-line); }
+  .hs-results .hs-ci { color: var(--color-text-muted); font-size: 0.86em; }
+  .hs-ablation td[data-changed] { background: color-mix(in oklab, var(--color-warning) 12%, transparent); color: var(--color-text-strong); font-weight: var(--weight-medium); }
+  .hs-delta { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hs-delta[data-sign="+"] { color: var(--color-success); }
+  .hs-delta[data-sign="-"] { color: var(--color-danger); }
+  .hs-delta[data-sign="0"] { color: var(--color-text-muted); }
+  .hs-delta[data-sign="+"]::before { content: "+"; }
+
+  /* ---- Comparison (A vs B with aligned rows) -------------------------------------------- */
+  .hs-versus { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: var(--border-rule) solid var(--color-text-strong); }
+  .hs-versus__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2) var(--space-6); padding-block: var(--space-4); border-bottom: var(--border-hairline) solid var(--color-line-subtle); }
+  .hs-versus__row > :first-child { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .hs-versus__head { font-weight: var(--weight-semibold); color: var(--color-text-strong); }
+  @media (min-width: 768px) {
+    .hs-versus__row { grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  /* ---- Case study ------------------------------------------------------------------------- */
+  .hs-case { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface); --hs-surface: var(--color-surface); }
+  @media (min-width: 1024px) { .hs-case { grid-template-columns: minmax(12rem, 0.4fr) minmax(0, 1fr); } }
+  .hs-case__meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .hs-case__meta strong { display: block; color: var(--color-text-strong); font-size: var(--text-base); }
+}

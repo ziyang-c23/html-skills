@@ -1,0 +1,18 @@
+{
+ "file": "media/review-1440.webp",
+ "page": "examples/review/index.html",
+ "bytes": 61554,
+ "width": 1440,
+ "height": 900,
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "scheme": "light",
+ "settle_ms": 1200,
+ "webp_quality": 72,
+ "captured_at": "2026-11-26T00:23:51+08:00",
+ "chromium": "159.0.8154.6",
+ "playwright": "1.65.1",
+ "page_errors": []
+}
